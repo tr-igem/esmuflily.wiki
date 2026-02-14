@@ -48,3 +48,6 @@ ignores the ligature of sharp (U+E262) and trill (U+E566),
 and the segments of the trill span do not overlap.
 
     ![Drawing paths examples](https://github.com/user-attachments/assets/ae859b19-8216-4da6-b48d-33227e28cacc)
+
+
+    ![Drawing paths examples](../../docs/images.fonts-drawing-paths.svg)
