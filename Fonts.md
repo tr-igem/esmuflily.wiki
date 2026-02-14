@@ -47,4 +47,4 @@ The path (SVG) output
 ignores the ligature of sharp (U+E262) and trill (U+E566),
 and the segments of the trill span do not overlap.
 
-    ![Drawing paths examples](../images/fonts-drawing-paths.svg)
+    ![Drawing paths examples](images/fonts-drawing-paths.svg)
