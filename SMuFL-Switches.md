@@ -18,7 +18,7 @@ ARG is:
 These commands set/undo context and grob properties (usually the stencil)
 in the current bottom context, except for `colon` and `segno`.
 
-Any symbol except the following is silently ignored.
+Any other symbol except the following is silently ignored.
 
 | TYPE            | Graphical object |
 |-----------------|------------------|
@@ -93,4 +93,4 @@ which is turned on after that.
   }
 }
 ```
-![SMuFL switches example](./ex/smufl-switches.svg)
+![SMuFL switches example](images/smufl-switches.svg)
