@@ -7,8 +7,8 @@ always produce SMuFL output, independent of any [SMuFL switches](SMuFL-Switches)
 Other commands behave differently when the corresponding switch
 is turned off:
 
-- Ly:  Produces normal LilyPond output.
-- Err: Causes an error or produces useless output.
+- Some produce normal LilyPond output.
+- Others cause an error or produce useless output.
 
 Some commands and properties accept a [special value](Special-Values):
 
