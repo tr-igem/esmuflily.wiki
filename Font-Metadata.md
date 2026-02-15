@@ -1,6 +1,3 @@
-Font Metadata
-=============
-
 Esmuflily can use font-specific metadata provided
 by a [SMuFL](http://www.smufl.org/) compliant
 [JSON](https://www.json.org/json-en.html) file or by a cache file.
