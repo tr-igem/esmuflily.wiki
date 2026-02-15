@@ -1,6 +1,3 @@
-Musical Symbols
-===============
-
 A musical symbol supported by Esmuflily is defined with an
 [EXTEXT](Special-Values#EXTEXT) value. This is
 
