@@ -47,8 +47,19 @@ and calls `\ekmStyle`, `\language`, and `\ekmSmuflOn` (in the Score context).
 
 ### USE Examples
 
-- `ekmUse = 31`
-- `ekmUse = "english"`
-- `ekmUse = "5JI he"`
-- `ekmUse = #'(italiano go notehead)`
-- `ekmUse = #'(72 sims svenska - colon segno)`
+- Set tuning 31, Standard style, language `nederlands`, and all switches \
+  `ekmUse = 31`
+
+- Set tuning 24, Stein/Couper style, language `english`, and all switches \
+  `ekmUse = "english"`
+
+- Set tuning 5-limit JI, Extended Helmholtz-Ellis style, language `nederlands`,
+  and all switches \
+  `ekmUse = "5JI he"`
+
+- Set tuning 24, Gould style, language `italiano`, and switch for note heads \
+  `ekmUse = #'(italiano go notehead)`
+
+- Set tuning 72, Sims style, language `svenska`,
+  and all switches except for colon and segno bar lines \
+  `ekmUse = #'(72 sims svenska - colon segno)`

@@ -1,5 +1,7 @@
 These commands implement the underlying SMuFL output in Esmuflily.
 
+----
+
 ```
 \ekm-char CODEPOINT
 ```
@@ -10,6 +12,7 @@ Used properties:
 - `font-size` (0)
 - `font-name` (ekm:font-name)
 
+----
 
 ```
 \ekm-charf CODEPOINT FEATURES
@@ -46,6 +49,7 @@ Examples:
   ```
     ![ekm-charf examples](images/basic-markup-commands-ekm-charf.svg)
 
+----
 
 ```
 \ekm-str STRING
@@ -57,6 +61,7 @@ Used properties:
 - `font-size` (0)
 - `font-name` (ekm:font-name)
 
+----
 
 ```
 \ekm-chars CODEPOINT-LIST
@@ -80,6 +85,7 @@ Examples:
   ```
     ![ekm-chars examples](images/basic-markup-commands-ekm-chars.svg)
 
+----
 
 ```
 \ekm-text EXTEXT
@@ -103,6 +109,7 @@ Examples:
   \ekm-text #'(#xE260 #xE2B4 #xE2B2)
   ```
 
+----
 
 ```
 \ekm-concat EXTEXT-LIST
@@ -110,6 +117,7 @@ Examples:
 Draw the [EXTEXTs](Special-Values#EXTEXT) in the list
 stacked in a line without padding.
 
+----
 
 ```
 \ekm-line EXTEXT-LIST
@@ -133,6 +141,7 @@ Examples:
   ```
     ![ekm-line examples](images/basic-markup-commands-ekm-line.svg)
 
+----
 
 ```
 \ekm-combine CODEPOINT X Y CODEPOINT2
@@ -149,6 +158,7 @@ Examples:
   ```
     ![ekm-combine examples](images/basic-markup-commands-ekm-combine.svg)
 
+----
 
 ```
 \ekm-cchar CENTER CODEPOINT
@@ -157,6 +167,7 @@ Draw the glyph of CODEPOINT,
 centered horizontally if CENTER is `CX` or `CXY`,
 and vertically if CENTER is `CY` or `CXY`.
 
+----
 
 ```
 \ekm-ctext CENTER EXTEXT
@@ -168,6 +179,7 @@ Draw [EXTEXT](Special-Values#EXTEXT).
 
 This command is intended to draw symbols on stem.
 
+----
 
 ```
 \ekm-def MAP DEFINITION
@@ -205,6 +217,7 @@ Examples:
   ```
     ![ekm-def examples](images/basic-markup-commands-ekm-def.svg)
 
+----
 
 ```
 \ekm-number STYLE NUMBER
@@ -228,6 +241,7 @@ either as a sequence of decimal digit symbols or as a single number symbol (*).
 | `'serif`            | Calls `\roman` in 2.24, else `\serif`
 | `'typewriter`       | Calls `\typewriter`
 
+----
 
 ```
 \ekm-label ORIENTATION LABEL ARG
@@ -254,6 +268,7 @@ Examples:
   ```
     ![ekm-label examples](images/basic-markup-commands-ekm-label.svg)
 
+----
 
 ```
 \ekm-orient TYPE STYLE ORIENTATION
@@ -269,6 +284,7 @@ Examples:
   \ekm-orient #'beater #'timpani-medium #NE
   ```
 
+----
 
 ```
 \ekm-script STYLE DIRECTION

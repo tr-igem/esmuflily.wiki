@@ -1,10 +1,13 @@
 "cosmufl.ily" defines the following additional commands.
 
+----
+
 ```
 \ekm-tuning
 ```
 Draw the selected tuning as markup.
 
+----
 
 ```
 \ekm-combine-accidental ALTERATION-1 ALTERATION-2 ARG
@@ -26,6 +29,7 @@ Used properties:
 - `y-padding` (0.1)
 - `acc-size` (-1) relative to the font size.
 
+----
 
 ```
 \ekmScriptAccidental SCRIPT-NAME ALTERATION-1 ALTERATION-2
@@ -36,6 +40,7 @@ combined with the accidentals of ALTERATION-1 and 2.
 > This does not work if SCRIPT-NAME is different from the internal name,
 > such as `marcato` and `dmarcato`.
 
+----
 
 ```
 \ekmStartTrillSpanAccidental TEMPO ALTERATION

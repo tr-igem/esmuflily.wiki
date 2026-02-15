@@ -103,5 +103,7 @@ The commands `\ekm-arrow` and `\ekm-beater` support all 12 orientations.
 Missing symbols are completed by flipping or rotating.
 Missing bilateral symbols are substituted with the symbols
 for `N`, `NE`, `E`, `SE`.
-Currently, only the arrow style `simple` in Ekmelos has glyphs
-for all 12 orientations.
+
+> Currently, only the arrow style `simple` used with
+> [Ekmelos](https://github.com/tr-igem/ekmelos)
+> has glyphs for all 12 orientations.
