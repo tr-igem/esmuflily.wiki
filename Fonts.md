@@ -29,10 +29,6 @@ Such a file can be generated with
 See [ekmelos-paths.ily](https://github.com/tr-igem/ekmelos/blob/main/ly/ekmelos-paths.ily).
 for the Ekmelos font.
 
-> The [markup commands](Basic-Markup-Commands) `\ekm-charf` and `\ekm-str`
-> can draw paths independent of this global setting,
-> but still require `ekm-path-stencil`.
-
 Note that paths do not support:
 
 - Spaces and other glyphs without a contour.
@@ -45,6 +41,10 @@ Example:
 ```
 The path (SVG) output
 ignores the ligature of sharp (U+E262) and trill (U+E566),
-and the segments of the trill span do not overlap.
+and the side-bearing of the trill span segments, so they do not overlap.
 
     ![Drawing paths examples](images/fonts-drawing-paths.svg)
+
+> The [markup commands](Basic-Markup-Commands) `\ekm-charf` and `\ekm-str`
+> can draw paths independent of this global setting,
+> but still require `ekm-path-stencil`.
