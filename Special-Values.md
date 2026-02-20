@@ -63,14 +63,14 @@ and only the text created so far is drawn.
 These tokens are always applicable.
 Their default symbols emulate some Unicode whitespace.
 
-| Token   | Default symbol  | Unicode |
-|---------|-----------------|---------|
-| " "     | `\hspace #1`    | SPACE
-| "_"     | `\hspace #0.17` | HAIR SPACE
-| "__"    | `\hspace #0.78` | THIN SPACE
-| "___"   | `\hspace #2`    | EN SPACE
-| "____"  | `\hspace #4`    | EM SPACE
-| "'"     | `#f` (nothing)  | ZERO WIDTH NO-BREAK SPACE
+| Token     | Default symbol  | Unicode |
+|-----------|-----------------|---------|
+| \<space\> | `\hspace #1`    | SPACE
+| `_`       | `\hspace #0.17` | HAIR SPACE
+| `__`      | `\hspace #0.78` | THIN SPACE
+| `___`     | `\hspace #2`    | EN SPACE
+| `____`    | `\hspace #4`    | EM SPACE
+| `'`       | `#f` (nothing)  | ZERO WIDTH NO-BREAK SPACE
 
 
 Orientation

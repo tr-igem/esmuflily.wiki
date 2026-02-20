@@ -30,7 +30,7 @@ See also SMuFL 3.11. "Font-specific metadata locations".
 - PRIVATE_LOCATION \
   Can be specified either with the variable preceding the include file
   ```
-  ekmMetadata = PRIVATE_LOCATION
+  ekmMetadata = "PRIVATE_LOCATION"
   ```
   or with the command line option
   (produces a warning "no such internal option" which can be ignored)

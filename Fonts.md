@@ -3,12 +3,20 @@ Esmuflily requires a [SMuFL](http://www.smufl.org/) compliant font.
 It uses [Ekmelos](https://github.com/tr-igem/ekmelos) by default.
 Another font can be selected, either with the variable preceding the include file
 ```
-ekmFont = FONT
+ekmFont = "FONT"
 ```
 or with the command line option
 (produces a warning "no such internal option" which can be ignored)
 ```
 -dekmfont=FONT
+```
+
+Note that both, Esmuflily and [Ekmelily](https://github.com/tr-igem/ekmelily)
+select a font that way. \
+Separate fonts for graphical objects can be specified
+with the `font-name` property, such as
+```
+\override NoteHead.font-name = #"FONT"
 ```
 
 
