@@ -90,7 +90,7 @@ Examples:
 ```
 \ekm-text EXTEXT
 ```
-Draw [EXTEXT](Special-Values#EXTEXT).
+Draw [EXTEXT](Extended-Text).
 Depending on the argument type, it calls
 `\ekm-char`, `\ekm-charf`, or `\ekm-chars`,
 or it draws markup or the empty-stencil.
@@ -114,7 +114,7 @@ Examples:
 ```
 \ekm-concat EXTEXT-LIST
 ```
-Draw the [EXTEXTs](Special-Values#EXTEXT) in the list
+Draw the [EXTEXTs](Extended-Text) in the list
 stacked in a line without padding.
 
 ----
@@ -122,7 +122,7 @@ stacked in a line without padding.
 ```
 \ekm-line EXTEXT-LIST
 ```
-Draw the [EXTEXTs](Special-Values#EXTEXT) in the list
+Draw the [EXTEXTs](Extended-Text) in the list
 stacked in a line.
 
 Used properties:
@@ -172,7 +172,7 @@ and vertically if CENTER is `CY` or `CXY`.
 ```
 \ekm-ctext CENTER EXTEXT
 ```
-Draw [EXTEXT](Special-Values#EXTEXT).
+Draw [EXTEXT](Extended-Text).
 - Markup is centered like `\ekm-cchar`.
 - A list of code points is centered only horizontally.
 - A single code point (possibly with font features) is never centered.
@@ -184,29 +184,27 @@ This command is intended to draw symbols on stem.
 ```
 \ekm-def MAP DEFINITION
 ```
-Draw a text according to [DEFINITION](Special-Values#DEFINITION).
+Draw a text according to [DEFINITION](Definition-String).
 
-MAP is an alist of [EXTEXTs](Special-Values#EXTEXT)
+MAP is an alist of [EXTEXTs](Extended-Text)
 mapped onto tokens (strings).
 A token which is a prefix of other tokens must be arranged after them
 in MAP. So the correct order is "abc", "ab", "a".
-A shared token (" ", "_", etc.) can be overridden.
+A [shared token](Definition-String) can be overridden.
 The special value `#f` draws nothing, i.e. the token is simply ignored.
 
 Examples:
 - ```
   #(define my-map `(
-    ("beater/" .
-      ,(markup
-        #:ekm-beater 'timpani-hard NE))
+    ("beater/" . ,(markup
+                    #:ekm-beater 'timpani-hard NE))
     ("b" . #xE260)
     ("trb" . (#xE260 #xE566))
     ("tr" . #xE566)
     ("timp" . (#xE6D0 1))
-    ("/" .
-      ,(markup
-        #:override '(thickness . 2)
-        #:draw-line '(1 . 3)))
+    ("/" . ,(markup
+              #:override '(thickness . 2)
+              #:draw-line '(1 . 3)))
   ))
   ```
 - ```
@@ -238,7 +236,7 @@ either as a sequence of decimal digit symbols or as a single number symbol (*).
 | `'string`           | Guitar string U+E833-U+E83C, U+E84A-U+E84D (*)
 | `'scale`            | Scale degree U+EF00-U+EF08 (*)
 | `'sans`             | Calls `\sans`
-| `'serif`            | Calls `\roman` in 2.24, else `\serif`
+| `'serif`            | Calls `\roman` in LilyPond 2.24, else `\serif`
 | `'typewriter`       | Calls `\typewriter`
 
 ----
@@ -247,7 +245,7 @@ either as a sequence of decimal digit symbols or as a single number symbol (*).
 \ekm-label ORIENTATION LABEL ARG
 ```
 Combine markup ARG with another markup LABEL placed next to it
-according to [ORIENTATION](Special-Values#ORIENTATION),
+according to [ORIENTATION](Orientation),
 where `#f` ignores the label.
 
 Used properties:
@@ -273,7 +271,7 @@ Examples:
 ```
 \ekm-orient TYPE STYLE ORIENTATION
 ```
-Draw the symbol of TYPE and STYLE according to [ORIENTATION](Special-Values#ORIENTATION)
+Draw the symbol of TYPE and STYLE according to [ORIENTATION](Orientation)
 as markup.
 
 Examples:

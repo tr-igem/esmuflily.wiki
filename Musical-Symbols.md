@@ -1,5 +1,5 @@
 A musical symbol supported by Esmuflily is defined with an
-[EXTEXT](Special-Values#EXTEXT) value. This is
+[EXTEXT](Extended-Text) value. This is
 
 - a code point,
 - a list of code points,
@@ -11,9 +11,13 @@ See the Ekmelos include file
 [ekmelos-map.ily](https://github.com/tr-igem/ekmelos/blob/main/ly/ekmelos-map.ily)
 with definitions to access glyphs by name.
 
+
+Maintenance
+-----------
+
 Esmuflily maintains the musical symbols in hierarchical categories:
 
-- The main category is the *type* (usage).
+- The main category is the type.
   Most of the types correspond to LilyPond's graphical objects,
   like note heads, flags, rests, and clefs.
 
@@ -30,16 +34,15 @@ Esmuflily maintains the musical symbols in hierarchical categories:
 > See [Internals](Internals) for all types and the table structure.
 
 
-Examples
---------
+### Examples
 
-- The symbol noteheadXHalf (U+E0A8) is associated with
+- noteheadXHalf (U+E0A8) is associated with
   type `notehead`, style `cross`, and duration log `1`.
 
-- The symbol flag8thUp (U+E240) is associated with
+- flag8thUp (U+E240) is associated with
   type `flag`, style `default`, duration log `3`, and direction `UP`.
 
-- The symbol keyboardPedalSost (U+E659) is associated with
+- keyboardPedalSost (U+E659) is associated with
   type `pedal`, and token `"Sost."`.
 
 
@@ -58,10 +61,6 @@ A table (an alist) with custom musical symbols can be provided:
   ```
   for a single TYPE (a symbol).
 
-The table is merged with the default musical symbols, i.e.
-new symbols, styles, names, and tokens are added,
+The table is merged with the default musical symbols,
+i.e. new symbols, styles, names, and tokens are added,
 and already existing ones are replaced.
-
-> For note heads, clefs, and dynamics,
-> Esmuflily currently supports only code points,
-> not universal [EXTEXTs](Special-Values#EXTEXT).

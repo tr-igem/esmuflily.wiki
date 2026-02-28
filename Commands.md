@@ -10,10 +10,10 @@ is turned off:
 - Some produce normal LilyPond output.
 - Others cause an error or produce useless output.
 
-Some commands and properties accept a [special value](Special-Values):
+Some commands and properties accept a special value:
 
-- EXTEXT: A code point, a list of code points, or markup.
-- DEFINITION: A string of tokens.
-- ORIENTATION: Sum of axis and direction.
+- [EXTEXT](Extended-Text): A code point, a list of code points, or markup.
+- [DEFINITION](Definition-String): A string of tokens.
+- [ORIENTATION](Orientation): Sum of axis and direction.
 
 All commands have the prefix `ekm` or `ekm-`.

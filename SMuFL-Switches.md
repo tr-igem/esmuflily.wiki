@@ -10,7 +10,7 @@ Turn the SMuFL support on and off, respectively, for one or more types
 of graphical objects.
 
 ARG is:
-- a single symbol TYPE
+- a single symbol `TYPE`
 - a list of symbols `'(TYPE ...)`
 - a list of symbols `'(- TYPE ...)`
   meaning all types except for TYPE ...
@@ -58,38 +58,37 @@ Note that `\ekmTremolo` works independent of the `tremolo` switch
 which is turned on after that.
 
 ```lilypond
-\score {
-  \new Staff \with {
-    \ekmSmuflOn #'trill
-  }
-  \relative c'' {
-    \ekmSmuflOn #'notehead
-    \override NoteHead.style = #'triangle
-    c4 a
-    \ekmSmuflOff #'notehead
-    \revert NoteHead.style
+\new Staff \with {
+  \ekmSmuflOn #'trill
+}
+\relative c'' {
+  \ekmSmuflOn #'notehead
+  \override NoteHead.style = #'triangle
+  c4 a
+  \ekmSmuflOff #'notehead
+  \revert NoteHead.style
 
-    \autoBeamOff
-    a8
-    \override Flag.style = #'straight
-    a <a d> a16 <a d>
+  \autoBeamOff
+  a8
+  \override Flag.style = #'straight
+  a <a d> a16 <a d>
+  \revert Flag.style
 
-    \override Flag.style = #'default
-    \ekmPitchedTrill #'slash #'bracket
-    d2 \ekmStartTrillSpan #'(-4 . 0)
-    e d4 c8. a16
-    \stopTrillSpan
+  \ekmPitchedTrill #'slash #'bracket
+  d2 \ekmStartTrillSpan #'(-4 . 0)
+  e d4 c8. a16
+  \stopTrillSpan
 
-    \ekmTremolo unmeasured { c4:16 a: }
+  \ekmTremolo unmeasured
+  { c4:16 a: }
 
-    \ekmSmuflOn #'tremolo
-    { c4:16 a: }
-  }
-  \layout {
-    \context {
-      \Score
-      \ekmSmuflOn #'(flag dot)
-    }
+  \ekmSmuflOn #'tremolo
+  { c4:16 a: }
+}
+\layout {
+  \context {
+    \Score
+    \ekmSmuflOn #'(flag dot)
   }
 }
 ```

@@ -6,7 +6,6 @@ Another font can be selected, either with the variable preceding the include fil
 ekmFont = "FONT"
 ```
 or with the command line option
-(produces a warning "no such internal option" which can be ignored)
 ```
 -dekmfont=FONT
 ```

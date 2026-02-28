@@ -12,10 +12,8 @@ extracted from a JSON file,
 and additional data for font-specific [musical symbols](Musical-Symbols).
 
 
-Locations
----------
-
-### JSON file
+JSON file locations
+-------------------
 
 See also SMuFL 3.11. "Font-specific metadata locations".
 
@@ -33,7 +31,6 @@ See also SMuFL 3.11. "Font-specific metadata locations".
   ekmMetadata = "PRIVATE_LOCATION"
   ```
   or with the command line option
-  (produces a warning "no such internal option" which can be ignored)
   ```
   -dekmmetadata=PRIVATE_LOCATION
   ```
@@ -60,13 +57,14 @@ See also SMuFL 3.11. "Font-specific metadata locations".
   3.  "metadata.json"
 
 - FONT \
-  Font name in normal spelling, eg. "Bravura"
+  Font name in normal spelling, eg. `Bravura`
 
 - FNAME \
-  Font name in all lowercase, eg. "bravura"
+  Font name in all lowercase, eg. `bravura`
 
 
-### Cache file
+Cache file locations
+--------------------
 
 - EKMD_LOCATION/EKMD_NAME
 
@@ -79,7 +77,7 @@ See also SMuFL 3.11. "Font-specific metadata locations".
 
 - EKMD_NAME
 
-  - "ekmd-FNAME.scm":     Cache file for the font FNAME.
-  - "ekmd-template.scm":  Template cache file for new fonts.
-  - "types-FNAME.scm":    Types table for the font FNAME.
-  - "types-template.scm": Template types table for new fonts.
+  - "ekmd-FNAME.scm":     Cache file for the font FNAME
+  - "ekmd-template.scm":  Template cache file for new fonts
+  - "types-FNAME.scm":    Types table for the font FNAME
+  - "types-template.scm": Template types table for new fonts

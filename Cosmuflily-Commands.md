@@ -47,7 +47,7 @@ combined with the accidentals of ALTERATION-1 and 2.
 ```
 Start a trill span whose left edge symbol
 is combined with the accidental of ALTERATION. \
-Produces LilyPond output on `trill` [switch](SMuFL-Switches) off.
+Produces LilyPond output if `trill` [switch](SMuFL-Switches) is off.
 
 
 Example

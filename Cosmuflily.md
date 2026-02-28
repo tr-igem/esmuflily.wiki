@@ -15,7 +15,8 @@ and the main include file "ekmel-main.ily",
 as well as the [Esmuflily files](Usage)
 together with "cosmufl.ily".
 
-Add the following lines near the top of your LilyPond input file,
+Add the following lines near the top of your LilyPond input file
+(`ekmFont` and `ekmUse` are optional):
 ```
 ekmFont = "FONT"
 ekmUse = USE
@@ -24,11 +25,11 @@ ekmUse = USE
 
 USE is a sequence of tuning, notation style, and language
 (each is optional),
-followed by any number of [SMuFL switches](SMuFL-Switches),
+followed by any number of SMuFL [switches](SMuFL-Switches),
 either as a string separated by whitespace,
 or as a list of symbols or strings.
 
-Tuning can also be a number It must be the first item if any.
+Tuning can also be a number. It must be the first item if any.
 The default is 24 (includes "ekmel-24.ily").
 
 Style and language are recognized only if defined in the selected tuning.
@@ -47,19 +48,19 @@ and calls `\ekmStyle`, `\language`, and `\ekmSmuflOn` (in the Score context).
 
 ### USE Examples
 
-- Set tuning 31, Standard style, language `nederlands`, and all switches \
+- Set tuning 31, Standard style, language `nederlands`, and all switches. \
   `ekmUse = 31`
 
-- Set tuning 24, Stein/Couper style, language `english`, and all switches \
+- Set tuning 24, Stein/Couper style, language `english`, and all switches. \
   `ekmUse = "english"`
 
 - Set tuning 5-limit JI, Extended Helmholtz-Ellis style, language `nederlands`,
-  and all switches \
+  and all switches. \
   `ekmUse = "5JI he"`
 
-- Set tuning 24, Gould style, language `italiano`, and switch for note heads \
+- Set tuning 24, Gould style, language `italiano`, and switch for note heads. \
   `ekmUse = #'(italiano go notehead)`
 
 - Set tuning 72, Sims style, language `svenska`,
-  and all switches except for colon and segno bar lines \
+  and all switches except for colon and segno bar lines. \
   `ekmUse = #'(72 sims svenska - colon segno)`

@@ -7,8 +7,7 @@ or [Ekmelos](https://github.com/tr-igem/ekmelos).
 
 It provides [switches](SMuFL-Switches) to turn on the SMuFL support
 for individual types of graphical objects (clefs, note heads, flags, etc.)
-and it defines additional commands and styles for SMuFL glyphs
-which are not available in LilyPond.
+and it defines additional commands and styles for SMuFL glyphs.
 So scores can benefit from both, SMuFL's comprehensive character set
 and LilyPond's awesome Emmentaler font.
 
