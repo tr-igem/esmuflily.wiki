@@ -698,21 +698,35 @@ Clefs
 
 - CLEF-ENTRY:
 
-  - (NAME CLEF . CLEF-CHANGE)
-  - (NAME (CLEF CLEF-POSITION TRANSPOSITION C0-POSITION) . CLEF-CHANGE)
+  - (NAME SYMBOL-MAIN)
+  - (NAME SYMBOL-MAIN . SYMBOL-CHANGE)
 
 - NAME (string):
   "clefs.G", ...
 
-- CLEF (CP):
-  Normal clef symbol.
+- SYMBOL-MAIN:
 
-- CLEF-CHANGE (CP or #f):
-  Change clef symbol.
-  `#f` draws CLEF with a 2 steps smaller font size.
+  - CLEF-MAIN
+  - (CLEF-MAIN CLEF-POSITION TRANSPOSITION C0-POSITION)
+
+- SYMBOL-CHANGE:
+
+  - CLEF-CHANGE
+  - (CLEF-CHANGE CLEF-SIZE)
+  - #f
+
+  Draws CLEF-CHANGE with font size `(car ekm:clef-change-font-size)`
+  or CLEF-SIZE.
+  `#f` draws CLEF-MAIN with font size `(cdr ekm:clef-change-font-size)`.
+
+- CLEF-MAIN, CLEF-CHANGE (EXTEXT):
+  Main and change clef symbol.
 
 - CLEF-POSITION, TRANSPOSITION, C0-POSITION (integer):
   Position data for a new clef. Default is 0, 0, 0.
+
+- CLEF-SIZE (number):
+  Font size of the change clef symbol.
 
 A new font-specific clef can be added to LilyPond's list of supported clefs.
 
@@ -910,7 +924,7 @@ Dynamics
 - TOKEN (string):
   "p", "m", "f", "r", "s", "z", "n", "mp", ...
 
-- SYMBOL (CP):
+- SYMBOL (EXTEXT):
   Absolute dynamic symbol.
 
 This is actually an identifier table, not a token table.
