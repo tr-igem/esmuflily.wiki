@@ -100,6 +100,6 @@ STYLE: \
 note
 metronome
 ` \
-or one of the [note head](#note-heads) styles.
+or a note head style (see above).
 
 LOG is usually in the range -1 to 10.
