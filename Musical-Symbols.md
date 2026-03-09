@@ -30,10 +30,6 @@ Esmuflily maintains the musical symbols in hierarchical categories:
   maximum size,
   and others.
 
-> All musical symbols are assembled in a single internal table.
-> See [Internals](Internals) for all types and the table structure.
-
-
 ### Examples
 
 - noteheadXHalf (U+E0A8) is associated with
@@ -46,21 +42,23 @@ Esmuflily maintains the musical symbols in hierarchical categories:
   type `pedal`, and token `"Sost."`.
 
 
-Customize Musical Symbols
+Customize musical symbols
 -------------------------
 
-A table (an alist) with custom musical symbols can be provided:
+> All musical symbols are assembled in a single internal table.
 
-- in a font-specific [cache file](Font-Metadata),
-  "ekmd-FNAME.scm" or "types-FNAME.scm",
-  for one or more types.
+> The style `ekm` is reserved for special purpose
+  (with type accordion, number, arrow, etc.)
 
-- with the command
-  ```
-  \ekmMergeType TYPE TABLE
-  ```
-  for a single TYPE (a symbol).
-
-The table is merged with the default musical symbols,
-i.e. new symbols, styles, names, and tokens are added,
+```
+\ekmMergeType TYPE TABLE
+```
+Merge TABLE (an alist) with musical symbols for TYPE (a symbol)
+into the internal table,
+i.e. new musical symbols, styles, names, and tokens are added,
 and already existing ones are replaced.
+See [Internals](Internals) for all types and the table structure.
+
+If TYPE is `'defaults` or `'glyphs`,
+TABLE is merged into the respective metadata table.
+See [Internals of Metadata](Internals-of-Metadata).
