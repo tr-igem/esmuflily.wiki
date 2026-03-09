@@ -35,7 +35,7 @@ See also SMuFL 3.11. "Font-specific metadata locations".
   -dekmmetadata=PRIVATE_LOCATION
   ```
 
-  A trailing `%` in PRIVATE_LOCATION
+  A trailing `#` in PRIVATE_LOCATION
   forces creating a cache file even if it already exists.
 
 - USER_LOCATION
