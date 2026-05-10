@@ -252,11 +252,11 @@ in the style table STYLE in the type table TYPE.
 Return 0 if STYLE is not found or if no key ≥ SIZE found.
 
 ```scheme
-(ekm:assid TYPE KEY)
+(ekm:assid TYPE KEY (DIR #f))
 ```
-Return the value of KEY in the identifier table in the type table TYPE,
-or the whole identifier table if KEY is `#f`. In this case it skips
-the first entry `#t` (token table).
+Return the value according to DIR of KEY in the identifier table
+in the type table TYPE, or the whole identifier table if KEY is `#f`.
+In this case it skips the first entry `#t` (token table).
 
 ```scheme
 (ekm:tokens TABLE DEF TOKENS)
@@ -335,6 +335,7 @@ Types
 | fbass       | I   | N   | Figured bass
 | fbass-acc   | I   | N   | Figured bass accidentals
 | lyric       | I   | N   | Lyrics
+| chord       | I   | M   | Chord name symbols (normal, superscript)
 | analytics   | T   | N   | Analytics
 | func        | T   | N   | Function theory
 | arrow       | O   | N   | Arrows and arrow heads
@@ -1576,6 +1577,31 @@ Lyrics
 
 - SYMBOL (EXTEXT):
   Special lyric symbol.
+
+
+Chord name symbols
+------------------
+
+```scheme
+(chord (#t
+  CHORD-ENTRY
+  ...
+))
+```
+
+- CHORD-ENTRY:
+
+  - (NAME SYMBOL)
+  - (NAME SYMBOL . SYMBOL-SUPERSCRIPT)
+
+- NAME (char or string):
+  `o`, `h`, `7`, `+`, `-`, "\uHHHH", ...
+
+- HHHH:
+  Code point of an accidental, e.g. U+E260 (accidentalFlat).
+
+- SYMBOL (EXTEXT):
+  Chord name symbol.
 
 
 Analytics
