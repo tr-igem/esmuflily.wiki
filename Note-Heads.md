@@ -87,19 +87,40 @@ square
 `
 
 
-## Note Head Markup
+## Note Markup
 
 ```
-\ekm-note-by-number STYLE LOG DOTS DIRECTION
+\ekm-note DURATION DIRECTION
 ```
-Draw a note with augmentation dots as markup.
-It does not support stem lengths.
+Draw a note with DURATION and stem DIRECTION as markup.
+DIRECTION can be fractional for another stem length or 0 for no stem.
 
-STYLE: \
+The property `style` can be any style of a note head
+or of a precomposed note.
+In the latter case, no extra stem or flag is drawn,
+only the sign of DIRECTION is respected, and `flag-style` is ignored.
+
+Used properties:
+See `\ekm-note-by-number`.
+
+----
+
+```
+\ekm-note-by-number LOG DOT-COUNT DIRECTION
+```
+Draw a note with duration LOG, DOT-COUNT augmentation dots,
+and stem DIRECTION as markup.
+
+LOG is usually in the range -1 to 10.
+
+Used properties:
+- `font-size` (0)
+- `style` ('())
+- `flag-style` ('())
+- `dots-direction` (0)
+
+Precomposed note style: \
 `
 note
 metronome
-` \
-or a note head style (see above).
-
-LOG is usually in the range -1 to 10.
+`

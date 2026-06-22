@@ -21,8 +21,8 @@ An external table can be:
 - specified for a single type with the command `\ekmMergeType`.
 
 
-Table structues
----------------
+Table structures
+----------------
 
 The table `ekm:types` is an alist of type tables, each containing
 an alist of style tables, each defining related musical symbols,
@@ -132,7 +132,7 @@ A type table can have one or more style tables.
 ### Identifier table
 
 Special style table with the name `#t`.
-A type table with an identifier table has usually no other style tables.
+A type table with an identifier table has no other style tables.
 
 ```scheme
 (TYPE
@@ -294,59 +294,106 @@ Return the opposite direction, unless DIR is #f.
 Return 1 (for variant symbol) if VAR is true, else `MAIN`.
 
 
+Metadata
+--------
+
+See also [Internals of Metadata](Internals-of-Metadata).
+
+The metadata from a font-specific cache file "ekmd-FNAME.scm" are stored
+in two internal tables:
+
+- `ekmd:defaults`: \
+  An alist with the "engravingDefaults" data.
+
+- `ekmd:glyphs`: \
+  An alist with data of note head and flag glyphs from "glyphsWithAnchors".
+  The keys are code points.
+
+```scheme
+ekmd:glyphs (
+  ; note head glyphs
+  (NH CONVERTED STEM-ATTACH-DOWN STEM-ATTACH-UP)
+  ...
+  ; flag glyphs
+  (FLAG-DOWN (0 . EXTRA-LENGTH-DOWN) (#f . #f))
+  (FLAG-UP   (#f . #f) (0 . EXTRA-LENGTH-UP))
+  ...
+)
+```
+
+
+### Metadata access procedures
+
+```scheme
+(ekm:md KEY)
+```
+Return from `ekmd:defaults` the value of KEY.
+
+```scheme
+(ekm:md-glyph GROB-OR-STENCIL KEY)
+```
+Return from `ekmd:glyphs` the value of KEY or (car KEY) if KEY is a pair.
+If the first element in the value is `#f` (CONVERTED) the two following
+STEM-ATTACH elements are converted according to the extent of the glyph
+(either the stencil of NH with GROB, or STENCIL), and CONVERTED is set
+to `#t` for subsequent calls.
+
+
 Types
 -----
 
-| Type        | Structue | Forms | Description |
-|-------------|----------|-------|-------------|
-| notehead    | S   | Y   | Note heads
-| cluster     | S   | Y   | Note clusters
-| flag        | S   | Y   | Flags
-| rest        | S   | M   | Rests (normal, ledgered)
-| mmrest      | S   | X   | Multi-measure rests
-| dot         | S   | N   | Augmentation dots
-| script      | I   | Y   | Scripts, Expressive marks
-| clef        | I   | M   | Clefs (normal, change)
-| clef-mod    | I   | X,N | Clef modifiers
-| time        | I   | N   | Special time/cadenza signatures
-| time-sub    | I   | N   | Time signature sub-fractions
-| colon       | I   | N   | Colon bar glyphs and lines
-| segno       | I   | N   | Segno bar glyphs and lines
-| barline     | I   | N   | Staff dividers
-| separator   | L   | N   | System separator marks
-| dynamic     | T   | N   | Dynamics
-| systemstart | L   | X   | System start delimiter
-| spanner     | S   | X,W | Multi-segment spanner
-| fingering   | S   | N   | Fingering
-| pedal       | T   | N   | Piano pedals
-| harp        | T   | N   | Harp pedals
-| ottava      | T   | N   | Ottavation
-| ottavation  | S   | Y   | Ottavation styles
-| tuplet      | I   | N   | Tuplet number special symbols
-| tremolo     | S   | N   | Tremolo marks
-| stem        | I   | N   | Stem decorations
-| grace       | S   | Y   | Grace note slash
-| lv          | L   | Y   | Laissez vibrer
-| arpeggio    | S   | Y   | Arpeggios
-| percent     | I   | N   | Percent repeats
-| fret        | I   | M   | Fret diagrams
-| accordion   | S   | N   | Accordion registers
-| brass       | S   | Y   | Falls and doits
-| fbass       | I   | N   | Figured bass
-| fbass-acc   | I   | N   | Figured bass accidentals
-| lyric       | I   | N   | Lyrics
-| chord       | I   | M   | Chord name symbols (normal, superscript)
-| analytics   | T   | N   | Analytics
-| func        | T   | N   | Function theory
-| arrow       | O   | N   | Arrows and arrow heads
-| beater      | O   | N   | Percussion beaters
-| level       | S,L | N,M | Level display (empty, thumb)
-| misc        | I   | X,N | Miscellaneous symbols
-| number      | S   | N   | Numbers, Digits
-| parens      | S   | X   | Parentheses
-| shared      | T   | N   | Shared token table
+| Type        | Str. | Form | Description |
+|-------------|------|------|-------------|
+| notehead    | S    | Y    | Note heads
+| cluster     | S    | Y    | Note clusters
+| note        | S    | Y    | Precomposed notes
+| flag        | S    | Y    | Flags
+| rest        | S    | M    | Rests (normal, ledgered)
+| mmrest      | S    | X    | Multi-measure rests
+| dot         | S    | N    | Augmentation dots
+| script      | I    | Y    | Scripts, Expressive marks
+| clef        | I    | M    | Clefs (normal, change)
+| clef-mod    | I    | X,N  | Clef modifiers
+| time        | I    | N    | Special time/cadenza signatures
+| colon       | I    | N    | Colon bar glyphs and lines
+| segno       | I    | N    | Segno bar glyphs and lines
+| barline     | I    | N    | Staff dividers
+| separator   | L    | N    | System separator marks
+| dynamic     | T    | N    | Dynamics
+| systemstart | L    | X    | System start delimiter
+| spanner     | S    | X,W  | Multi-segment spanner
+| fingering   | S    | N    | Fingering
+| pedal       | T    | N    | Piano pedals
+| harp        | T    | N    | Harp pedals
+| ottava      | T    | N    | Ottavation
+| ottavation  | S    | Y    | Ottavation styles
+| tuplet      | I    | N    | Tuplet number special symbols
+| tremolo     | S    | N    | Tremolo marks
+| stem        | I    | N    | Stem decorations
+| grace       | S    | Y    | Grace note slash
+| lv          | L    | Y    | Laissez vibrer
+| arpeggio    | S    | Y    | Arpeggios
+| percent     | I    | N    | Percent repeats
+| fret        | I    | M    | Fret diagrams
+| accordion   | S    | N    | Accordion registers
+| brass       | S    | Y    | Falls and doits
+| fbass       | I    | N    | Figured bass
+| fbass-acc   | I    | N    | Figured bass accidentals
+| lyric       | I    | N    | Lyrics
+| chord       | I    | M    | Chord name symbols (normal, super)
+| analytics   | T    | N    | Analytics
+| func        | T    | N    | Function theory
+| arrow       | O    | N    | Arrows and arrow heads
+| beater      | O    | N    | Percussion beaters
+| level       | S,L  | N,M  | Level display (empty, thumb)
+| misc        | I    | X,N  | Miscellaneous symbols
+| number      | S    | N    | Numbers
+| sign        | S    | N    | Signs in numbers
+| fraction    | S    | N    | Precomposed fractions
+| parens      | S    | X    | Parentheses
+| shared      | T    | N    | Shared token table
 
-### Type table structue
+### Structure of the table(s) in a type table
 
 - S = Style tables
 - I = Identifier table
@@ -354,7 +401,7 @@ Types
 - L = Limit tables
 - O = Orientation table
 
-### Forms of symbols in the table entries
+### Form of the symbols in the table entries
 
 - X = LEFT and RIGHT
 - Y = DOWN and UP
@@ -491,6 +538,46 @@ Implements Henry Cowell's clusters.
 
 - STEM-POS (number):
   Added to the `stem-begin-position` property of stem down.
+
+
+Precomposed notes
+-----------------
+
+Notes consisting of note head, stem, and flags, like SMuFL individual notes
+and metronome marks.
+
+```scheme
+(note
+  (STYLE
+    NOTE-ENTRY
+    ...
+  )
+  ...
+)
+```
+
+- STYLE (symbol):
+  note, metronome
+
+- NOTE-ENTRY:
+
+  - (LOG . NOTE)
+  - (LOG SYMBOL)
+  - (LOG SYMBOL-DOWN . SYMBOL-UP)
+
+- LOG (integer):
+  Duration log, usually -1 to 10.
+
+- SYMBOL:
+
+  - NOTE
+  - (NOTE . NOTE-EMPTY)
+
+- NOTE (CP):
+  Note symbol.
+
+- NOTE-EMPTY (CP or #f):
+  Symbol to whiteout the background. Intended for note name note heads.
 
 
 Flags
@@ -642,7 +729,7 @@ Augmentation dots
 
 ```scheme
 (dot
-  (STYLE DOT PAD-3 PAD-4 PAD-5)
+  (STYLE DOT PAD ...)
   ...
 )
 ```
@@ -653,11 +740,10 @@ Augmentation dots
 - DOT (EXTEXT):
   Augmentation dot symbol.
 
-- PAD-3, PAD-4, PAD-5 (number):
-  Padding between a note of duration log 3, 4, 5, and the dot
-  in units of the dot width. PAD-5 applies also to higher logs.
-
-PAD and styles other than `default` and `note` are used only by `\ekm-note-by-number`.
+- PAD (number):
+  Padding between a note of duration log 3 or higher and the first dot
+  in units of the dot width. The last PAD applies also to higher logs.
+  This is used by `\ekm-note-by-number`.
 
 
 Scripts, Expressive marks
@@ -771,35 +857,25 @@ Number table with style `time`.
 
 ```scheme
 (time (#t
-  (NAME SYMBOL)
+  (NAME-OR-TIME SYMBOL)
   ...
 ))
 ```
 
 - NAME (string):
-  "C", "+", "/+", "X", ...
+  "C", "|C", "+", "/+", "X", ...
+
+- TIME (pair):
+  (4 . 4), (2 . 2)
 
 - SYMBOL (EXTEXT):
   Special time or cadenza signature symbol.
 
 
-### Sub-fractions
+### Procedures (OLD)
 
-```scheme
-(time-sub (#t
-  (FRACTION SYMBOL)
-  ...
-))
-```
-
-- FRACTION (rational):
-  Value of a sub-fraction to be part of a numerator.
-
-- SYMBOL (EXTEXT):
-  Precomposed fraction symbol.
-
-
-### Procedures
+These are part of Esmuflily's time signature implementation which is
+obsolete with LP 2.26.
 
 ```scheme
 (ekm-time-num LIST NUM)
@@ -827,8 +903,6 @@ is given, or if STYLE is 'single-digit.
 ```
 Return LIST with sub-fractions replaced by simple fractions required
 for Timing properties.
-
-See "scm\time-signature-settings.scm".
 
 
 Bar glyphs and Bar lines
@@ -1766,10 +1840,12 @@ Miscellaneous symbols
   `eyeglasses`, `metronome`
 
 
-Numbers, Digits
----------------
+Numbers
+-------
 
-Defines digits with index-tables and complete numbers with normal style tables.
+Numbers are either composed of digits from an index table,
+or precomposed symbols from a normal style table, or created with
+a markup procedure.
 
 ```scheme
 (number
@@ -1801,10 +1877,59 @@ Defines digits with index-tables and complete numbers with normal style tables.
   Symbol for NUMBER (not digit).
 
 - PROC (procedure):
-  Markup procedure applied on the decimal digit string of the specified number.
+  Markup procedure applied on the decimal digit string (from number->string)
+  of the specified number. Used for `serif`, `sans`, and `typewriter`.
 
 - DEFAULT-PROC (procedure):
   Markup procedure used if STYLE has no NUMBER = the specified number.
+
+
+### Signs in numbers
+
+```scheme
+(sign
+  (STYLE
+    SOLIDUS SMALL-SLASH LARGE-SLASH PLUS)
+  ...
+)
+```
+
+- STYLE (symbol):
+  serif, time
+
+- SOLIDUS (EXTEXT or #f):
+  Slash symbol for horizontal fractions.
+
+- SMALL-SLASH (EXTEXT or #f):
+  Slash symbol for small diagonal fractions.
+
+- LARGE-SLASH (EXTEXT or #f):
+  Slash symbol for large diagonal fractions.
+
+- PLUS (EXTEXT or #f):
+  Plus symbol for use between integer and fraction part (mixed number).
+
+
+### Precomposed fractions
+
+```scheme
+(fraction
+  (ekm)
+  (STYLE
+    (FRACTION . SYMBOL)
+    ...
+  )
+  ...
+)
+```
+
+- STYLE (symbol):
+  time
+
+- FRACTION (rational)
+
+- SYMBOL (EXTEXT):
+  Precomposed fraction symbol.
 
 
 Parentheses

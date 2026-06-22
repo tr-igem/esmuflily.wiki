@@ -47,8 +47,7 @@ Customize musical symbols
 
 > All musical symbols are assembled in a single internal table.
 
-> The style `ekm` is reserved for special purpose
-  (with type accordion, number, arrow, etc.)
+> The style `ekm` is reserved for special purpose.
 
 ```
 \ekmMergeType TYPE TABLE

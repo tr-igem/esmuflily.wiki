@@ -172,12 +172,66 @@ and vertically if CENTER is `CY` or `CXY`.
 ```
 \ekm-ctext CENTER EXTEXT
 ```
-Draw [EXTEXT](Extended-Text).
-- Markup is centered like `\ekm-cchar`.
-- A list of code points is centered only horizontally.
-- A single code point (possibly with font features) is never centered.
+Draw [EXTEXT](Extended-Text) centered like `\ekm-cchar`.
 
-This command is intended to draw symbols on stem.
+If CENTER is `STEMCX` or `STEMCXY` (intended to draw symbols on stem) then:
+- a list of code points is centered only horizontally.
+- a single code point (possibly with font features) is never centered.
+
+----
+
+```
+\ekm-number STYLE NUMBER
+```
+Draw NUMBER according to STYLE (a symbol),
+either composed of decimal digit symbols,
+or a precomposed number symbol (*),
+or created with a markup procedure.
+
+A non-integer number is drawn either as a common fraction
+or with integer and fraction part if `mixed` is true.
+A plus sign is inserted if `mixed` is `'plus`.
+
+Numerator and denominator of a fraction are aligned
+according to `fraction-style`:
+- `'default` or `'vertical`:
+  Vertical with a horizontal bar and `y-padding`.
+- `'none`:
+  Vertical with `y-padding` without a bar.
+- `'horizontal` or `'line`:
+  Horizontal with a solidus and `x-padding`.
+- `'diagonal` or `'slash`:
+  Oblique with a diagonal bar and `xy-padding`,
+  or a precomposed fraction.
+
+Used properties:
+- `font-size` (0)
+- `mixed` (#t)
+- `fraction-style` ('default)
+- `fraction-size` (-6) relative to the font size.
+- `fraction-align` (DOWN)
+- `bar-thickness` (0.15)
+- `x-padding` (0.2)
+- `xy-padding` (0.1)
+- `y-padding` (0.1)
+- `word-space`
+
+| STYLE | Description |
+|-------|-------------|
+| `'time`             | Time signature U+E080-U+E089
+|                     | Precomposed fraction U+E097-U+E09B
+| `'time-turned`      | Turned time signature U+ECE0-U+ECE9
+| `'time-reversed`    | Reversed time signature U+ECF0-U+ECF9
+| `'tuplet`           | Tuplet number U+E880-U+E889
+| `'fingering`        | Fingering U+ED10-U+ED15, U+ED24-U+ED27
+| `'fingering-italic` | Fingering italic U+ED80-U+ED89
+| `'fbass`            | Figured bass U+EA50 .. U+EA61
+| `'func`             | Function theory U+EA70-U+EA79
+| `'string`           | Guitar string U+E833-U+E83C, U+E84A-U+E84D (*)
+| `'scale`            | Scale degree U+EF00-U+EF08 (*)
+| `'sans`             | Calls `\sans`
+| `'serif`            | Calls `\roman` in LilyPond 2.24, else `\serif`
+| `'typewriter`       | Calls `\typewriter`
 
 ----
 
@@ -218,30 +272,6 @@ Examples:
 ----
 
 ```
-\ekm-number STYLE NUMBER
-```
-Draw NUMBER (an integer) according to STYLE (a symbol),
-either as a sequence of decimal digit symbols or as a single number symbol (*).
-
-| STYLE | Description |
-|-------|-------------|
-| `'time`             | Time signature U+E080-U+E089
-| `'time-turned`      | Turned time signature U+ECE0-U+ECE9
-| `'time-reversed`    | Reversed time signature U+ECF0-U+ECF9
-| `'tuplet`           | Tuplet number U+E880-U+E889
-| `'fingering`        | Fingering U+ED10-U+ED15, U+ED24-U+ED27
-| `'fingering-italic` | Fingering italic U+ED80-U+ED89
-| `'fbass`            | Figured bass U+EA50 .. U+EA61
-| `'func`             | Function theory U+EA70-U+EA79
-| `'string`           | Guitar string U+E833-U+E83C, U+E84A-U+E84D (*)
-| `'scale`            | Scale degree U+EF00-U+EF08 (*)
-| `'sans`             | Calls `\sans`
-| `'serif`            | Calls `\roman` in LilyPond 2.24, else `\serif`
-| `'typewriter`       | Calls `\typewriter`
-
-----
-
-```
 \ekm-label ORIENTATION LABEL ARG
 ```
 Combine markup ARG with another markup LABEL placed next to it
@@ -250,7 +280,7 @@ where `#f` ignores the label.
 
 Used properties:
 - `font-size` (0)
-- `label-size` (-4) relative to the font size
+- `label-size` (-4) relative to the font size.
 - `padding` (0.3)
 
 Examples:

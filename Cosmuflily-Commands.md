@@ -40,6 +40,8 @@ combined with the accidentals of ALTERATION-1 and 2.
 > This does not work if SCRIPT-NAME is different from the internal name,
 > such as `marcato` and `dmarcato`.
 
+See also [Scripts and Expressive Marks](Scripts-and-Expressive-Marks).
+
 ----
 
 ```
@@ -48,6 +50,8 @@ combined with the accidentals of ALTERATION-1 and 2.
 Start a trill span whose left edge symbol
 is combined with the accidental of ALTERATION. \
 Produces LilyPond output if `trill` [switch](SMuFL-Switches) is off.
+
+See also [Trill Spans and Pitches](Trill-Spans-and-Pitches).
 
 
 Example

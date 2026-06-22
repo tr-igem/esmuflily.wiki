@@ -16,10 +16,18 @@ z
 
 ## Rest Markup
 
+
 ```
-\ekm-rest-by-number LOG DOTS
+\ekm-rest DURATION
 ```
-Draw a rest with augmentation dots as markup.
+Draw either a rest or a multi-measure rest with DURATION as markup.
+
+----
+
+```
+\ekm-rest-by-number LOG DOT-COUNT
+```
+Draw a rest with duration LOG and DOT-COUNT augmentation dots as markup.
 The dots are vertically centered, contrary to `\rest-by-number`.
 
 LOG is in the range -3 to 10.
@@ -44,10 +52,3 @@ Used properties:
 - `word-space`
 - `width` (8)
 - `multi-measure-rest-number` (#t)
-
-----
-
-```
-\ekm-rest DURATION
-```
-Draw either a rest or a multi-measure rest as markup.
