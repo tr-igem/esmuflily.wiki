@@ -32,3 +32,130 @@ It determines the vertical positioning of the script.
 ```
 Create a script with a 3 steps smaller font size. \
 Produces LilyPond output if `script` [switch](SMuFL-Switches) is off.
+
+----
+
+| Articulations | |
+|-|-|
+| `\accent` | articAccentAbove |
+|  | articAccentBelow |
+| `\espressivo` | articSoftAccentAbove |
+|  | articSoftAccentBelow |
+| `\marcato` | articMarcatoAbove |
+|  | articMarcatoBelow |
+| `\tenuto` | articTenutoAbove |
+|  | articTenutoBelow |
+| `\portato` | articTenutoStaccatoAbove |
+|  | articTenutoStaccatoBelow |
+| `\staccato` | articStaccatoAbove |
+|  | articStaccatoBelow |
+| `\staccatissimo` | articStaccatissimoAbove |
+|  | articStaccatissimoBelow |
+
+![Scripts articulations: accent espressivo marcato tenuto portato staccato staccatissimo](images/scripts-articulations.svg)
+
+ 
+
+| Ornamentations | |
+|-|-|
+| `\trill` | ornamentTrill |
+| `\prall` | ornamentShortTrill |
+| `\prallprall` | ornamentTremblement |
+| `\mordent` | ornamentMordent |
+| `\prallmordent` | ornamentPrecompTrillWithMordent |
+| `\upprall` | ornamentBottomLeftConcaveStroke |
+| | 2 × ornamentZigZagLineNoRightEnd |
+| | ornamentZigZagLineWithRightEnd |
+| `\downprall` | ornamentPrecompMordentUpperPrefix |
+| `\upmordent` | ornamentPrecompSlideTrillBach |
+| `\downmordent` | ornamentPrecompInvertedMordentUpperPrefix |
+| `\prallup` | 3 × ornamentZigZagLineNoRightEnd |
+| | ornamentRightVerticalStroke |
+| `\pralldown` | ornamentPrecompTrillLowerSuffix |
+| `\lineprall` | ornamentPrecompAppoggTrill |
+| `\turn` | ornamentTurn |
+| `\reverseturn` | ornamentTurnInverted |
+| `\slashturn` | ornamentTurnSlash |
+| `\haydnturn` | ornamentHaydn |
+
+![Scripts ornamentations: trill prall prallprall mordent prallmordent upprall downprall upmordent downmordent prallup pralldown lineprall turn reverseturn slashturn haydnturn](images/scripts-ornamentations.svg)
+
+ 
+
+| Performance indications | |
+|-|-|
+| `\upbow` | stringsUpBow |
+|  | stringsUpBowTurned |
+| `\downbow` | stringsDownBow |
+|  | stringsDownBowTurned |
+| `\flageolet` | stringsHarmonic |
+| `\snappizzicato` | pluckedSnapPizzicatoAbove |
+|  | pluckedSnapPizzicatoBelow |
+| `\stopped` | pluckedLeftHandPizzicato |
+| `\heel` | keyboardPedalHeel1 |
+| `\varheel` | keyboardPedalHeel2 |
+| `\heelcircle` | keyboardPedalHeel3 |
+| `\toe` | keyboardPedalToe2 |
+| `\vartoe` | keyboardPedalToe1 |
+
+![Scripts performance: upbow downbow flageolet snappizzicato stopped heel varheel heelcircle toe vartoe](images/scripts-performance.svg)
+
+ 
+
+| Fermatas and Repeat signs | |
+|-|-|
+| `\fermata` | fermataAbove |
+|  | fermataBelow |
+| `\shortfermata` | fermataShortAbove |
+|  | fermataShortBelow |
+| `\longfermata` | fermataLongAbove |
+|  | fermataLongBelow |
+| `\veryshortfermata` | fermataVeryShortAbove |
+|  | fermataVeryShortBelow |
+| `\verylongfermata` | fermataVeryLongAbove |
+|  | fermataVeryLongBelow |
+| `\henzeshortfermata` | fermataShortHenzeAbove |
+|  | fermataShortHenzeBelow |
+| `\henzelongfermata` | fermataLongHenzeAbove |
+|  | fermataLongHenzeBelow |
+| `\segno` | segno |
+| `\coda` | coda |
+| `\varcoda` | codaSquare |
+
+![Scripts fermatas repeat: fermata shortfermata longfermata veryshortfermata verylongfermata henzeshortfermata henzelongfermata segno coda varcoda](images/scripts-fermatas-repeat.svg)
+
+ 
+
+
+## Examples
+
+```lilypond
+marcatoTenuto =
+  \ekmScript #'marcato #'(#xE4BC . #xE4BD)
+
+stringsChangeBowDirection =
+  \ekmScript #'downbow #'((#xE626 1))
+
+\new Staff \with {
+  \ekmSmuflOn #'script
+}
+\relative c'' {
+  c4 ^ \marcatoTenuto
+  a4 _ \marcatoTenuto
+
+  c4 ^ \ekmScript #'turn ##xE56A
+
+  c4 ^ \ekmScript #'upbow ##xE61C
+
+  % these scripts use Ekmelos glyphs
+
+  c4 ^ \stringsChangeBowDirection
+
+  c4 ^ \open
+
+  c4 ^ \halfopen
+
+  c4 ^ #(make-articulation 'halfopenvertical)
+}
+```
+![Scripts examples](images/scripts-example.svg)

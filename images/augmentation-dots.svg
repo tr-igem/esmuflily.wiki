@@ -1,0 +1,42 @@
+<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" width="6.34em" viewBox="8.5358 -0.0000 12.0000 5.0500">
+<style type="text/css">
+<![CDATA[
+* { fill:#1f2328 }
+line { stroke:#1f2328; stroke-linecap:round }
+
+@media(prefers-color-scheme:dark) {
+* { fill:#d0d8ec }
+line { stroke:#d0d8ec; stroke-linecap:round }
+
+}
+]]>
+</style>
+<g transform="translate(8.5358, 4.0500)">
+<line stroke-width="0.1000" x1="0.0500" y1="0" x2="11.9500" y2="0"/>
+</g>
+<g transform="translate(8.5358, 3.0500)">
+<line stroke-width="0.1000" x1="0.0500" y1="0" x2="11.9500" y2="0"/>
+</g>
+<g transform="translate(8.5358, 2.0500)">
+<line stroke-width="0.1000" x1="0.0500" y1="0" x2="11.9500" y2="0"/>
+</g>
+<g transform="translate(8.5358, 1.0500)">
+<line stroke-width="0.1000" x1="0.0500" y1="0" x2="11.9500" y2="0"/>
+</g>
+<g transform="translate(8.5358, 0.0500)">
+<line stroke-width="0.1000" x1="0.0500" y1="0" x2="11.9500" y2="0"/>
+</g>
+<g transform="translate(13.7737, 1.5500)">
+<path transform="scale(0.0040, -0.0040)" d="M217 136c56 0 109 -27 109 -89c0 -18 -5 -38 -13 -55c-31 -66 -113 -128 -204 -128c-56 0 -109 27 -109 89c0 18 5 38 13 55c31 66 113 128 204 128z"/>
+</g>
+<g transform="translate(15.5279, 1.5500)">
+<path d="M0.0000 -0.0000C0.0000 -0.1211 0.0938 -0.2148 0.2148 -0.2148C0.3359 -0.2148 0.4297 -0.1211 0.4297 -0.0000C0.4297 0.1211 0.3359 0.2148 0.2148 0.2148C0.0938 0.2148 0.0000 0.1211 0.0000 -0.0000z"/>
+</g>
+<g transform="translate(16.3872, 1.5500)">
+<path d="M0.0000 -0.0000C0.0000 -0.1211 0.0938 -0.2148 0.2148 -0.2148C0.3359 -0.2148 0.4297 -0.1211 0.4297 -0.0000C0.4297 0.1211 0.3359 0.2148 0.2148 0.2148C0.0938 0.2148 0.0000 0.1211 0.0000 -0.0000z"/>
+</g>
+<g transform="translate(13.8387, 2.0500)">
+<rect x="-0.0650" y="-0.3138" width="0.1300" height="3.3138" ry="0.0400"/>
+</g>
+</svg>

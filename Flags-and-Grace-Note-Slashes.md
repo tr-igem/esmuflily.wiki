@@ -3,9 +3,17 @@
 ```
 Draw SMuFL flags and grace note slashes with `\slashedGrace`.
 
-The style can be set with `\override Flag.style = #STYLE`.
+The style can be set with
+```
+\override Flag.style = #STYLE
+```
 
-STYLE: \
-`
-default
-`
+| STYLE | |
+|-|-|
+| `'default` | flag8thUp |
+|  | : |
+|  | flag1024thDown |
+|  | graceNoteSlashStemUp |
+|  | graceNoteSlashStemDown |
+
+![Flags and grace note slashes: default ](images/flags-and-grace-note-slashes.svg)

@@ -4,18 +4,61 @@
 Draw SMuFL rests and multi-measure rests,
 as well as SMuFL time signature digits for multi-measure rest numbers.
 
-The style can be set with `\override Rest.style = #STYLE`.
+The style can be set with
+```
+\override Rest.style = #STYLE
+```
 
-STYLE: \
-`
-default
-classical
-z
-`
+| STYLE | |
+|-|-|
+| `'default` | restMaxima |
+|  | : |
+|  | rest1024th |
+| `'classical` | restQuarterOld |
+|  | : |
+| `'z` | restQuarterZ |
+|  | : |
+
+![Rests: default classical z](images/rests.svg)
+
+ 
+
+
+## Examples
+
+Here, the multi-measure rest numbers are SMuFL glyphs,
+while the time signatures are from LilyPond's Emmentaler font.
+
+```lilypond
+\relative c'' {
+  \ekmSmuflOn #'rest
+  \compressMMRests {
+    \time 2/4
+    R2 R1 R\breve R\longa R\maxima
+  }
+}
+```
+![Rests example 1](images/rests-example-1.svg)
+
+```lilypond
+\relative c'' {
+  \ekmSmuflOn #'rest
+  \compressMMRests {
+    \time 3/4
+    R2.*3
+    R2.*7
+    R2.*10
+    \override MultiMeasureRest.space-increment = -2.5
+    R2.*30
+  }
+}
+```
+![Rests example 2](images/rests-example-2.svg)
+
+ 
 
 
 ## Rest Markup
-
 
 ```
 \ekm-rest DURATION

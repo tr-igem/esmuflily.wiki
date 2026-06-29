@@ -10,11 +10,11 @@ Draw SMuFL system start delimiters, using `\ekm-system-start`.
 ```
 Draw a system start delimiter of HEIGHT in staff units as markup.
 
-STYLE: \
-`
-brace
-bracket
-`
-
 Used property:
 - `font-size` (0)
+
+| STYLE | |
+|-|-|
+| `'brace` | brace |
+| `'bracket` | bracketTop |
+|  | bracketBottom |
