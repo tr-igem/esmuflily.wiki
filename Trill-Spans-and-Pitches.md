@@ -9,8 +9,8 @@ and SMuFL trill pitches.
 ```
 \ekmStartTrillSpan TEMPO
 ```
-Start a trill span with the style `trill`.
-See also [Multi Segment Spanner](Multi-Segment-Spanner). \
+Start a trill span with the style `'trill`.
+See also [Multi-segment Spanner](Multi-Segment-Spanner). \
 Produces LilyPond output if `trill` [switch](SMuFL-Switches) is off.
 
 TEMPO is a number or a pair of numbers (rounded to integer)
@@ -29,13 +29,54 @@ Requires `trill` [switch](SMuFL-Switches) on.
 
 NOTEHEAD-STYLE: See [Note Heads](Note-Heads).
 
-PARENS-STYLE: \
-`
-default
-bracket
-`
-
 For variable accidentals on AUXILIARY-NOTE see
 [Ekmelily](https://github.com/tr-igem/ekmelily).
 
 `\pitchedTrill` is equivalent to `\ekmPitchedTrill #'default #'default`.
+
+| PARENS-STYLE | |
+|-|-|
+| `'default` | accidentalParensLeft |
+|  | accidentalParensRight |
+| `'bracket` | accidentalBracketLeft |
+|  | accidentalBracketRight |
+
+![Trill spans and pitches parens: default bracket](images/trill-spans-and-pitches-parens.svg)
+
+
+## Example
+
+Draws a trill with a SMuFL accidental in three ways.
+
+```lilypond
+ekmUse = #'(trill)
+\include "cosmufl.ily"
+
+\relative c'' {
+  % use markup
+  c1 \ekmStartSpan
+      #'trill
+      #'(-4 . 2)
+      #`(,(markup #:concat
+            (#:ekm-char #xE566
+              #:general-align Y -0.7
+                #:fontsize -2
+                  #:ekm-char #xE262))
+          . 0)
+  c2. d4 \stopTrillSpan
+
+  % use a ligature
+  c1 \ekmStartSpan
+      #'trill
+      #'(-4 . 2)
+      #'((#xE262 #xE566) . 0)
+  c2. d4 \stopTrillSpan
+
+  % use a Cosmuflily command
+  c1 \ekmStartTrillSpanAccidental
+      #'(-4 . 2)
+      #1/2
+  c2. d4 \stopTrillSpan
+}
+```
+![Trill spans and pitches - accidentals example](images/trill-spans-and-pitches-accidentals-example.svg)
