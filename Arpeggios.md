@@ -3,13 +3,20 @@
 ```
 Draw SMuFL arpeggios.
 
-The style can be set with `\override Arpeggio.style = #STYLE`.
+The style can be set with
+```
+\override Arpeggio.style = #STYLE
+```
 
-STYLE: \
-`
-default
-swash
-`
+| STYLE | |
+|-|-|
+| `'default` | wiggleArpeggiatoUp |
+|  | wiggleArpeggiatoDown |
+|  | wiggleArpeggiatoUpArrow |
+|  | wiggleArpeggiatoDownArrow |
+| `'swash` | : |
+|  | wiggleArpeggiatoUpSwash |
+|  | wiggleArpeggiatoDownSwash |
 
 ----
 

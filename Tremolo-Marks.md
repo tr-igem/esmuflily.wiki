@@ -3,13 +3,23 @@
 ```
 Draw SMuFL tremolo marks on stems.
 
-The style can be set with `\override StemTremolo.shape = #STYLE`.
+The style can be set with
+```
+\override StemTremolo.shape = #STYLE
+```
 
-STYLE: \
-`
-beam-like
-fingered
-`
+| STYLE | |
+|-|-|
+| `'beam-like` |  |
+| :8 | tremolo1 |
+|  | : |
+| :128 | tremolo5 |
+| `'fingered` |  |
+| :8 | tremoloFingered1 |
+|  | : |
+| :128 | tremoloFingered5 |
+
+![Tremolo marks: beam-like fingered](images/tremolo-marks.svg)
 
 ----
 
@@ -22,11 +32,14 @@ and independent of the `tremolo` switch.
 A list of code points or a markup is centered horizontally, while
 a single code point is assumed being a centered stem decoration.
 
-Some strings are defined as names of symbols: \
-`
-buzzroll
-penderecki
-stockhausen
-unmeasured
-unmeasuredS
-`
+Some strings are defined as names of symbols:
+
+| | |
+|-|-|
+| `"buzzroll"` | buzzRoll |
+| `"penderecki"` | pendereckiTremolo |
+| `"stockhausen"` | stockhausenTremolo |
+| `"unmeasured"` | unmeasuredTremolo |
+| `"unmeasuredS"` | unmeasuredTremoloSimple |
+
+![Tremolo mark symbols: buzzroll penderecki stockhausen unmeasured unmeasuredS](images/tremolo-mark-symbols.svg)
