@@ -50,3 +50,91 @@ Set a sequence of function theory symbols as music expressions,
 for use in a `Lyrics` context.
 
 DEFINITION-LIST is a list of strings as for `\ekmFunc`.
+
+| | |
+|-|-|
+| `T` | functionTUpper |
+| `Tg` |  |
+| `Tp` |  |
+| `t` | functionTLower |
+| `D` | functionDUpper |
+| `/D` |  |
+| `Dp` |  |
+| `DD` | functionDD |
+| `/DD` | functionSlashedDD |
+| `d` | functionDLower |
+| `S` | functionSUpper |
+| `Sg` |  |
+| `Sp` |  |
+| `SS` | functionSSUpper |
+| `s` | functionSLower |
+| `ss` | functionSSLower |
+| `F` | functionFUpper |
+| `G` | functionGUpper |
+| `g` | functionGLower |
+| `I` | functionIUpper |
+| `i` | functionILower |
+| `K` | functionKUpper |
+| `k` | functionKLower |
+| `L` | functionLUpper |
+| `l` | functionLLower |
+| `M` | functionMUpper |
+| `m` | functionMLower |
+| `N` | functionNUpper |
+| `n` | functionNLower |
+| `P` | functionPUpper |
+| `p` | functionPLower |
+| `r` | functionRLower |
+| `V` | functionVUpper |
+| `v` | functionVLower |
+| `0` | functionZero |
+|  | : |
+| `9` | functionNine |
+| `<` | functionLessThan |
+| `>` | functionGreaterThan |
+| `-` | functionMinus |
+| `+` | functionPlus |
+| `o` | functionRing |
+| `(` | functionParensLeft |
+| `)` | functionParensRight |
+| `[` | functionBracketLeft |
+| `]` | functionBracketRight |
+| `{` | functionAngleLeft |
+| `}` | functionAngleRight |
+| `..` | functionRepetition1 |
+| `..+` | functionRepetition2 |
+| `b` | csymAccidentalFlat |
+| `#` | csymAccidentalSharp |
+| `bb` | csymAccidentalDoubleFlat |
+| `x` | csymAccidentalDoubleSharp |
+| `=` | csymAccidentalNatural |
+| `~` |  |
+
+`b # bb x = ` draw the standard accidentals for chord symbols.
+
+`~ ` draws a space with the dimensions of functionZero.
+This is useful for empty extra symbols.
+
+
+## Example
+
+Uses `\ekm-func` in text scripts to attach function theory symbols
+to chords and spacer rest.
+It sets `\textLengthOn` and `TextScript.staff-padding` for a consistent
+vertical alignment.
+
+```lilypond
+\relative c' {
+  \textLengthOn
+
+  \override TextScript.staff-padding = #6
+  <e g bes! c>1 _ \markup \ekm-func "(D,3^7)"
+
+  \override TextScript.staff-padding = #11
+  <c e g c>4 _ \markup \ekm-func "T___"
+  <g e' g c> _ \markup \ekm-func "D^4^6"
+  s _ \markup \ekm-func "^-^-"
+  <g d' g b> _ \markup \ekm-func "^3^5"
+}
+```
+![Function theory symbols example](images/function-theory-symbols-example-1.svg)
