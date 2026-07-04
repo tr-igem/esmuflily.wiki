@@ -6,6 +6,13 @@ Set the first formatting function below,
 so this switch is not required if one of these functions
 is set explicitly.
 
+| | |
+|-|-|
+| `0` | tuplet0 |
+|  | : |
+| `9` | tuplet9 |
+| `:` | tupletColon |
+
 ----
 
 ```
@@ -30,7 +37,7 @@ ekm-tuplet-number::calc-fraction-text
 (ekm-tuplet-number::non-default-fraction-with-notes NUM NUM-DURATION DENOM DENOM-DURATION)
 ```
 Tuplet formatting functions.
-The last three draw `metronome` style notes for the specified durations.
+The last three draw `'metronome` style notes for the specified durations.
 
 ----
 
@@ -47,3 +54,29 @@ i.e. they are equivalent to:
 (ekm-tuplet-number NUM 0)
 (ekm-tuplet-number NUM DENOM)
 ```
+
+## Examples
+
+```lilypond
+\relative c'' {
+  \cadenzaOn
+
+  \override TupletNumber.text =
+    #ekm-tuplet-number::calc-denominator-text
+  \tuplet 5/4 {
+    f8 e f
+    \tuplet 3/2 { e[ f g] }
+  }
+
+  \override TupletNumber.text =
+    #ekm-tuplet-number::calc-fraction-text
+  \tuplet 2/3 { e4 d }
+
+  \once \override TupletNumber.text =
+    #(ekm-tuplet-number::non-default-fraction-with-notes
+      12 (ly:make-duration 3 0)
+      4 (ly:make-duration 2 0))
+  \tuplet 3/2 { c4. b a g }
+}
+```
+![Tuplet numbers examples](images/tuplet-numbers-examples.svg)
