@@ -25,3 +25,30 @@ Used properties:
 - `font-size` (0)
 - `label-size` (-4) relative to the font size.
 - `padding` (0.3)
+
+| | |
+|-|-|
+| `\ekm-fader` | |
+| `0` | elecVolumeLevel0 |
+|  | : |
+| `100` | elecVolumeLevel100 |
+|  | elecVolumeFader |
+|  | elecVolumeFaderThumb |
+| `\ekm-midi` | |
+| `0` | elecMIDIController0 |
+|  | : |
+| `100` | elecMIDIController100 |
+
+
+## Examples
+
+```lilypond
+\markup {
+  \ekm-fader #60 #W
+  \hspace #2
+  \ekm-fader #-8 #SE
+  \hspace #2
+  \ekm-midi #20 #S
+}
+```
+![Electronic music symbols examples](images/electronic-music-symbols-examples.svg)

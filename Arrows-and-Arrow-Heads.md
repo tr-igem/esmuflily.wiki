@@ -6,18 +6,16 @@ Draw an arrow or arrow head of STYLE according to [ORIENTATION](Orientation) as 
 Arrows can have glyphs for several orientations.
 The remaining orientations are achieved by flipping or rotating
 through 90° or 45°.
+All following six styles have glyphs for the 8 orientations `N` … `NW`.
 
-STYLE: \
-`
-black
-white
-open
-black-head
-white-head
-open-head
-`
-
-These styles have glyphs for the 8 orientations `N` … `NW`.
+| STYLE | |
+|-|-|
+| `'black` | arrowBlackUp |
+| `'white` | arrowWhiteUp |
+| `'open` | arrowOpenUp |
+| `'black-head` | arrowheadBlackUp |
+| `'white-head` | arrowheadWhiteUp |
+| `'open-head` | arrowheadOpenUp |
 
 ----
 
