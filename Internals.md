@@ -52,7 +52,7 @@ slower/faster).
   The first STYLE of a type is the default.
 
   - `#t` names an identifier table or a token table.
-  - `ekm` is used for internal purposes (tremolo marks, arrows, etc.)
+  - `ekm` is used for internal purposes (precomposed notes, arrows, etc.)
 
 - SYMBOL-ENTRY (pair): \
   The last SYMBOL-ENTRY of a style is the default.
@@ -1347,17 +1347,22 @@ Tremolo marks
     (FLAGS SYMBOL)
     ...
   )
+  ...
 )
 ```
 
 - STYLE (symbol):
-  beam-like, fingered
+  beam-like, fingered, cue
 
 - FLAGS (integer):
   Number of flags for subdivision, usually 1 to 5.
 
-- SYMBOL (EXTEXT):
+- SYMBOL (EXTEXT or #f):
   Tremolo symbol.
+
+Style `cue` is used for cue notes, i.e. for smaller `beam-thickness`.
+If SYMBOL is `#f` the tremolo symbol is composed using the symbol
+with 1 flag of the current style, compressed according to `beam-thickness`.
 
 
 Stem decorations
