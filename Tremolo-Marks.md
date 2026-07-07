@@ -1,7 +1,12 @@
 ```
 \ekmSmuflOn #'tremolo
 ```
-Draw SMuFL tremolo marks on stems.
+Draw SMuFL tremolo marks on stems, except for beamed notes.
+
+For cue notes, the tremolo marks are taken from style `'cue`
+if provided by the selected font.
+Else they are composed using the symbol with 1 flag of the current style
+in a compressed shape.
 
 The style can be set with
 ```
@@ -18,8 +23,6 @@ The style can be set with
 | :8 | tremoloFingered1 |
 |  | : |
 | :128 | tremoloFingered5 |
-
-![Tremolo marks: beam-like fingered](images/tremolo-marks.svg)
 
 ----
 
@@ -43,3 +46,31 @@ Some strings are defined as names of symbols:
 | `"unmeasuredS"` | unmeasuredTremoloSimple |
 
 ![Tremolo mark symbols: buzzroll penderecki stockhausen unmeasured unmeasuredS](images/tremolo-mark-symbols.svg)
+
+
+## Examples
+
+```lilypond
+\new Staff \with {
+  \ekmSmuflOn #'tremolo
+}
+\relative c' {
+  d1:32
+  g4:32 b:16
+  c8:16 b:16
+  \ekmTremolo stockhausen g4:16
+  <<
+    {
+      \override MultiMeasureRest.staff-position = #2
+      R1*2
+    }
+    \new CueVoice \relative c' {
+      d1:32
+      g4:32 b:16
+      c8:16 b:16
+      \ekmTremolo stockhausen g4:16
+    }
+  >>
+}
+```
+![Tremolo marks examples](images/tremolo-marks-examples.svg)

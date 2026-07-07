@@ -136,10 +136,9 @@ marcatoTenuto =
 stringsChangeBowDirection =
   \ekmScript #'downbow #'((#xE626 1))
 
-\new Staff \with {
-  \ekmSmuflOn #'script
-}
 \relative c'' {
+  \ekmSmuflOn #'script
+
   c4 ^ \marcatoTenuto
   a4 _ \marcatoTenuto
 
@@ -147,14 +146,11 @@ stringsChangeBowDirection =
 
   c4 ^ \ekmScript #'upbow ##xE61C
 
-  % these scripts use Ekmelos glyphs
-
   c4 ^ \stringsChangeBowDirection
 
+  % use Ekmelos glyphs
   c4 ^ \open
-
   c4 ^ \halfopen
-
   c4 ^ #(make-articulation 'halfopenvertical)
 }
 ```
