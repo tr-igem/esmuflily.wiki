@@ -352,6 +352,7 @@ Types
 | mmrest      | S    | X    | Multi-measure rests
 | dot         | S    | N    | Augmentation dots
 | script      | I    | Y    | Scripts, Expressive marks
+| toeheel     | I    | N    | Toe-heel substitutes
 | clef        | I    | M    | Clefs (normal, change)
 | clef-mod    | I    | X,N  | Clef modifiers
 | time        | I    | N    | Special time/cadenza signatures
@@ -771,6 +772,42 @@ Scripts, Expressive marks
 Note: The command `\ekmScript` takes a pair of symbols in the reverse
 order (SYMBOL-UP . SYMBOL-DOWN) which is more intuitive, and compatible
 with former Esmuflily.
+
+
+Toe-heel substitutes
+--------------------
+
+Used by the commands `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
+
+```scheme
+(toeheel (#t
+  TOEHEEL-ENTRY
+  ...
+))
+```
+
+- TOEHEEL-ENTRY:
+
+  - (NAME SYMBOL . KERNING)
+  - (TOE-HEEL-STYLES . PRECOMPOSED)
+
+- NAME (symbol):
+  toe, vartoe, varheel, heel, heelcircle
+
+- SYMBOL (EXTEXT):
+  Toe or heel symbol.
+
+- KERNING (number):
+  The kerning of the combined symbols is the sum of their KERNING values.
+  Usually < 0 for toe and varheel, > 0 for vartoe and heel,
+  0 for heelcircle.
+
+- TOE-HEEL-STYLES (list):
+  The elements are entries (pairs) from the `toe-heel-styles` table,
+  e.g. `(heel . ,UP)`.
+
+- PRECOMPOSED (EXTEXT):
+  Combined toe-heel symbol.
 
 
 Clefs
