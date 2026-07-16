@@ -261,7 +261,7 @@ The tokens in MAP take precedence over [number and space tokens](Definition-Stri
 The special value `#f` draws nothing, i.e. the token is simply ignored.
 
 Used property:
-- `number-style` (#f), see [\\ekm-number](#\\ekm-number)
+- `number-style` (#f), see [\\ekm-number](#ekm-number)
 
 Examples:
 - ```lilypond
