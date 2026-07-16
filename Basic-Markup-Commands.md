@@ -1,8 +1,9 @@
 These commands implement the underlying SMuFL output in Esmuflily.
 
-----
 
-```
+## \\ekm-char
+
+```lilypond
 \ekm-char CODEPOINT
 ```
 Draw the glyph of CODEPOINT,
@@ -12,9 +13,10 @@ Used properties:
 - `font-size` (0)
 - `font-name` (ekm:font-name)
 
-----
 
-```
+## \\ekm-charf
+
+```lilypond
 \ekm-charf CODEPOINT FEATURES
 ```
 Draw the glyph of CODEPOINT with font features,
@@ -35,23 +37,24 @@ Used properties:
 - `font-name` (ekm:font-name)
 
 Examples:
-- ```
+- ```lilypond
   \ekm-charf ##xE242 #0
   ```
-- ```
+- ```lilypond
   \ekm-charf ##xE242 #'("salt 1")
   ```
-- ```
+- ```lilypond
   \ekm-charf ##xE242 #'(2)
   ```
-- ```
+- ```lilypond
   \ekm-charf ##xE242 #-20
   ```
-    ![ekm-charf examples](images/basic-markup-commands-ekm-charf.svg)
+  ![ekm-charf examples](images/basic-markup-commands-ekm-charf.svg)
 
-----
 
-```
+## \\ekm-str
+
+```lilypond
 \ekm-str STRING
 ```
 Draw STRING,
@@ -61,9 +64,10 @@ Used properties:
 - `font-size` (0)
 - `font-name` (ekm:font-name)
 
-----
 
-```
+## \\ekm-chars
+
+```lilypond
 \ekm-chars CODEPOINT-LIST
 ```
 Draw the glyphs of the CODEPOINTs in the list
@@ -74,20 +78,21 @@ Used property:
 - `font-size` (0)
 
 Examples:
-- ```
+- ```lilypond
   \ekm-chars #'(#xE260 #xE2B4 #xE2B2)
   ```
-- ```
+- ```lilypond
   \ekm-chars #'(#xE262 #xE566 #xEAA6 #xEAA5)
   ```
-- ```
+- ```lilypond
   \ekm-chars #'(#xE1F0 #xE1F7 #xE1FC #xE1F7 #xE1F4)
   ```
-    ![ekm-chars examples](images/basic-markup-commands-ekm-chars.svg)
+  ![ekm-chars examples](images/basic-markup-commands-ekm-chars.svg)
 
-----
 
-```
+## \\ekm-text
+
+```lilypond
 \ekm-text EXTEXT
 ```
 Draw [EXTEXT](Extended-Text).
@@ -96,30 +101,32 @@ Depending on the argument type, it calls
 or it draws markup or the empty-stencil.
 
 Examples:
-- ```
+- ```lilypond
   \ekm-text #'(#xE242 0)
   ```
-- ```
+- ```lilypond
   \ekm-text #'(#xE242 "salt 1")
   ```
-- ```
+- ```lilypond
   \ekm-text #'(#xE242 -20)
   ```
-- ```
+- ```lilypond
   \ekm-text #'(#xE260 #xE2B4 #xE2B2)
   ```
 
-----
 
-```
+## \\ekm-concat
+
+```lilypond
 \ekm-concat EXTEXT-LIST
 ```
 Draw the [EXTEXTs](Extended-Text) in the list
 stacked in a line without padding.
 
-----
 
-```
+## \\ekm-line
+
+```lilypond
 \ekm-line EXTEXT-LIST
 ```
 Draw the [EXTEXTs](Extended-Text) in the list
@@ -130,46 +137,49 @@ Used properties:
 - `text-direction`
 
 Examples:
-- ```
+- ```lilypond
   \ekm-line #'(#xE046 "al fine")
   ```
-- ```
+- ```lilypond
   \ekm-line #'(#xE6D0 "with" #xE78E)
   ```
-- ```
+- ```lilypond
   \ekm-line #'((#xE6D0 1) "with" #xE78E)
   ```
-    ![ekm-line examples](images/basic-markup-commands-ekm-line.svg)
+  ![ekm-line examples](images/basic-markup-commands-ekm-line.svg)
 
-----
 
-```
+## \\ekm-combine
+
+```lilypond
 \ekm-combine CODEPOINT X Y CODEPOINT2
 ```
 Combine the glyphs of CODEPOINT and CODEPOINT2,
 where CODEPOINT2 is translated scaled by X,Y.
 
 Examples:
-- ```
+- ```lilypond
   \ekm-combine ##xECA5 #-0.5 #1.0 ##xE56E
   ```
-- ```
+- ```lilypond
   \ekm-combine ##xEA7F #0.3 #0 ##xE87B
   ```
-    ![ekm-combine examples](images/basic-markup-commands-ekm-combine.svg)
+  ![ekm-combine examples](images/basic-markup-commands-ekm-combine.svg)
 
-----
 
-```
+## \\ekm-cchar
+
+```lilypond
 \ekm-cchar CENTER CODEPOINT
 ```
 Draw the glyph of CODEPOINT,
 centered horizontally if CENTER is `CX` or `CXY`,
 and vertically if CENTER is `CY` or `CXY`.
 
-----
 
-```
+## \\ekm-ctext
+
+```lilypond
 \ekm-ctext CENTER EXTEXT
 ```
 Draw [EXTEXT](Extended-Text) centered like `\ekm-cchar`.
@@ -178,12 +188,13 @@ If CENTER is `STEMCX` or `STEMCXY` (intended to draw symbols on stem) then:
 - a list of code points is centered only horizontally.
 - a single code point (possibly with font features) is never centered.
 
-----
 
-```
+## \\ekm-number
+
+```lilypond
 \ekm-number STYLE NUMBER
 ```
-Draw NUMBER according to STYLE (a symbol),
+Draw NUMBER (a number or string) according to STYLE (a symbol),
 either composed of decimal digit symbols,
 or a precomposed number symbol (*),
 or created with a markup procedure.
@@ -216,8 +227,9 @@ Used properties:
 - `y-padding` (0.1)
 - `word-space`
 
-| STYLE | Description |
+| STYLE |  |
 |-------|-------------|
+| `'default`          | Uses the current font (calls `\simple`)
 | `'time`             | Time signature U+E080-U+E089
 |                     | Precomposed fraction U+E097-U+E09B
 | `'time-turned`      | Turned time signature U+ECE0-U+ECE9
@@ -233,22 +245,26 @@ Used properties:
 | `'serif`            | Calls `\roman` in LilyPond 2.24, else `\serif`
 | `'typewriter`       | Calls `\typewriter`
 
-----
 
-```
+## \\ekm-def
+
+```lilypond
 \ekm-def MAP DEFINITION
 ```
 Draw a text according to [DEFINITION](Definition-String).
 
-MAP is an alist of [EXTEXTs](Extended-Text)
-mapped onto tokens (strings).
+MAP is an alist of [EXTEXTs](Extended-Text) mapped onto tokens (strings),
+or a type name (a symbol).
 A token which is a prefix of other tokens must be arranged after them
 in MAP. So the correct order is "abc", "ab", "a".
-A [shared token](Definition-String) can be overridden.
+The tokens in MAP take precedence over [number and space tokens](Definition-String).
 The special value `#f` draws nothing, i.e. the token is simply ignored.
 
+Used property:
+- `number-style` (#f), see [\\ekm-number](#\\ekm-number)
+
 Examples:
-- ```
+- ```lilypond
   #(define my-map `(
     ("beater/" . ,(markup
                     #:ekm-beater 'timpani-hard NE))
@@ -261,17 +277,18 @@ Examples:
               #:draw-line '(1 . 3)))
   ))
   ```
-- ```
+- ```lilypond
   \ekm-def #my-map #"trb__/tr'b"
   ```
-- ```
+- ```lilypond
   \ekm-def #my-map #"timpbeater//b"
   ```
-    ![ekm-def examples](images/basic-markup-commands-ekm-def.svg)
+  ![ekm-def examples](images/basic-markup-commands-ekm-def.svg)
 
-----
 
-```
+## \\ekm-label
+
+```lilypond
 \ekm-label ORIENTATION LABEL ARG
 ```
 Combine markup ARG with another markup LABEL placed next to it
@@ -284,37 +301,39 @@ Used properties:
 - `padding` (0.3)
 
 Examples:
-- ```
+- ```lilypond
   \ekm-label #SE
     \ekm-char ##xE836
     "G"
   ```
-- ```
+- ```lilypond
   \ekm-label #NW
     \ekm-beater #'timpani-hard #NE
     \ekm-char ##xE802
   ```
-    ![ekm-label examples](images/basic-markup-commands-ekm-label.svg)
+  ![ekm-label examples](images/basic-markup-commands-ekm-label.svg)
 
-----
 
-```
+## \\ekm-orient
+
+```lilypond
 \ekm-orient TYPE STYLE ORIENTATION
 ```
 Draw the symbol of TYPE and STYLE according to [ORIENTATION](Orientation)
 as markup.
 
 Examples:
-- ```
+- ```lilypond
   \ekm-orient #'arrow #'black #NW
   ```
-- ```
+- ```lilypond
   \ekm-orient #'beater #'timpani-medium #NE
   ```
 
-----
 
-```
+## \\ekm-script
+
+```lilypond
 \ekm-script STYLE DIRECTION
 ```
 Draw the musical symbol of TYPE and STYLE according to DIRECTION as markup,
@@ -325,9 +344,9 @@ where TYPE is:
 This command is intended to combine symbols with accidentals.
 
 Examples:
-- ```
+- ```lilypond
   \ekm-script #"dmarcato" #UP
   ```
-- ```
+- ```lilypond
   \ekm-script #'trill #UP
   ```

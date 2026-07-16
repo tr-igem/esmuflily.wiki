@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'notehead
 ```
 Draw SMuFL note heads.
@@ -6,7 +6,7 @@ The `harmonic` and `cross` glyphs are also used with commands
 like `\harmonic` and `\xNote`.
 
 The style can be set with
-```
+```lilypond
 \override NoteHead.style = #STYLE
 ```
 
@@ -157,14 +157,15 @@ The style can be set with
  
 
 
-## Shape Note Heads
+Shape Note Heads
+----------------
 
 All forms in LilyPond are supported, but some note heads of Feta
 don't have exact matches in SMuFL, e.g.
 the thin shapes of `\southernHarmonyHeads`
 and the reversed shapes for stem up of `\funkHeads`.
 
-```
+```lilypond
 \sacredHarpHeads
 ```
 | | |
@@ -185,7 +186,7 @@ and the reversed shapes for stem up of `\funkHeads`.
 |  | noteShapeDiamondWhite |
 |  | noteShapeDiamondBlack |
 
-```
+```lilypond
 \southernHarmonyHeads
 ```
 | | |
@@ -206,7 +207,7 @@ and the reversed shapes for stem up of `\funkHeads`.
 |  | noteShapeDiamondWhite |
 |  | noteShapeDiamondBlack |
 
-```
+```lilypond
 \funkHeads
 ```
 | | |
@@ -236,7 +237,7 @@ and the reversed shapes for stem up of `\funkHeads`.
 |  | noteShapeTriangleRoundLeftWhite |
 |  | noteShapeTriangleRoundLeftBlack |
 
-```
+```lilypond
 \walkerHeads
 ```
 | | |
@@ -266,7 +267,7 @@ and the reversed shapes for stem up of `\funkHeads`.
 |  | noteShapeIsoscelesTriangleWhite |
 |  | noteShapeIsoscelesTriangleBlack |
 
-```
+```lilypond
 \aikenHeads
 ```
 | | |
@@ -297,15 +298,16 @@ and the reversed shapes for stem up of `\funkHeads`.
 |  | noteShapeTriangleRoundBlack |
 
 
-## Note Name Note Heads
+Note Name Note Heads
+--------------------
 
 `\ekmNameHeads...` draw note heads with solfège (easy play) note names. \
 Require `notehead` [switch](SMuFL-Switches) on.
 
-```
+```lilypond
 \ekmNameHeads
 ```
-```
+```lilypond
 \ekmNameHeadsMinor
 ```
 | | |
@@ -332,10 +334,10 @@ Require `notehead` [switch](SMuFL-Switches) on.
 |  | noteSiHalf |
 |  | noteSiBlack |
 
-```
+```lilypond
 \ekmNameHeadsTi
 ```
-```
+```lilypond
 \ekmNameHeadsTiMinor
 ```
 | | |
@@ -347,9 +349,10 @@ Require `notehead` [switch](SMuFL-Switches) on.
 
 
 
-## Note Clusters
+Note Clusters
+-------------
 
-```
+```lilypond
 \ekmMakeClusters MUSIC
 ```
 Draw clusters instead of chords in MUSIC, consisting of a bottom
@@ -357,7 +360,7 @@ and a top note head, and ignoring inner notes of the chords
 ("Cowell clusters").
 
 The style can be set with
-```
+```lilypond
 \override NoteHead.style = #STYLE
 ```
 
@@ -437,9 +440,12 @@ The “appropriate number of middle segments” varies apparently
 depending on the font.
 
 
-## Note Markup
+Note Markup
+-----------
 
-```
+### \\ekm-note
+
+```lilypond
 \ekm-note DURATION DIRECTION
 ```
 Draw a note with DURATION and stem DIRECTION as markup.
@@ -453,9 +459,10 @@ only the sign of DIRECTION is respected, and `flag-style` is ignored.
 Used properties:
 See `\ekm-note-by-number`.
 
-----
 
-```
+### \\ekm-note-by-number
+
+```lilypond
 \ekm-note-by-number LOG DOT-COUNT DIRECTION
 ```
 Draw a note with duration LOG, DOT-COUNT augmentation dots,
@@ -469,8 +476,7 @@ Used properties:
 - `flag-style` ('())
 - `dots-direction` (0)
 
-
-### Precomposed notes
+Precomposed notes:
 
 | STYLE | |
 |-|-|
@@ -482,3 +488,67 @@ Used properties:
 |  | metNote1024thDown |
 
 ![Note precomposed: note metronome](images/note-precomposed.svg)
+
+
+### \\ekm-rhythm
+
+```lilypond
+\ekm-rhythm DEFINITION
+```
+Draw a rhythmic pattern according to [DEFINITION](Definition-String) as markup.
+Space between tokens is ignored.
+
+A pattern is composed of SMuFL beamed group notes
+and stem-up precomposed notes (see above),
+either the short stem beamed notes and `'metronome` style notes,
+or if DEFINITION has the prefix `*`, the long stem beamed notes and
+`'note` style notes.
+
+| | |
+|-|-|
+| `1` | metNoteWhole |
+| `2` | metNoteHalfUp |
+| `4` | metNoteQuarterUp |
+| `8` | metNote8thUp |
+| `16` | metNote16thUp |
+| `32` | metNote32ndUp |
+| `n` | textBlackNoteShortStem |
+| `.` | textAugmentationDot |
+| `8[` |  |
+| `8.[` |  |
+| `8..[` |  |
+| `8-` |  |
+| `16[` |  |
+| `16.[` |  |
+| `16-` |  |
+| `16+` |  |
+| `32[` |  |
+| `32-` |  |
+| `32+` |  |
+| `8]` | textBlackNoteFrac8thShortStem |
+| `16]` | textBlackNoteFrac16thShortStem |
+| `32]` | textBlackNoteFrac32ndLongStem |
+| `8_` | textCont8thBeamShortStem |
+| `16_` | textCont16thBeamShortStem |
+| `32_` | textCont32ndBeamLongStem |
+| `(` | textTupletBracketStartShortStem |
+| `3` | textTuplet3ShortStem |
+| `)` | textTupletBracketEndShortStem |
+| `~` | textTie |
+| `=` | timeSigEquals |
+
+`= ` draws the equal sign with space around.
+
+`(3 ` draws the two glyphs with a space in between.
+
+Examples:
+- ```lilypond
+  \ekm-rhythm "*8[ 16+ 32+ 32]"
+  ```
+- ```lilypond
+  \ekm-rhythm "8[ 8] = n (3 8 )"
+  ```
+- ```lilypond
+  \ekm-rhythm "16[ 8- 16]"
+  ```
+  ![Note heads \\ekm-rhythm examples](images/note-heads-ekm-rhythm-examples.svg)

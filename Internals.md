@@ -150,31 +150,28 @@ Special identifier table with the first entry `#t`.
 This entry is only crucial for the correct merger of the predefined table
 with a font-specific table.
 
-A DEFINITION string, i.e. a sequence of one or more tokens,
-draws the corresponding SYMBOLs stacked in a line.
+The keys are tokens (strings) whose order is significant.
+A token which is a prefix of other tokens in the same table
+must be arranged after them, i.e. the correct order is "abc", "ab", "a".
+Else the other tokens will be ignored.
+
+A DEFINITION string is a sequence of one or more tokens whose
+corresponding symbols are stacked in a line.
 
 ```scheme
 (TYPE
   (#t #t
-    (TOKEN . SYMBOL)
+    SYMBOL-ENTRY
     ...
   )
 )
 ```
 
-- TOKEN (string): \
-  A token which is a prefix of other tokens in the same table
-  must be arranged after them, i.e. the correct order is "abc", "ab", "a".
-  Else the other keys will be ignored.
-
-- SYMBOL (EXTEXT): \
-  Musical symbol.
-  `#f` ignores TOKEN in DEFINITION strings.
 
 #### Shared token table
 
-The type `shared` defines additional tokens that are always applicable
-in DEFINITION strings.
+The type `shared` defines additional space tokens that are always
+applicable in DEFINITION strings.
 
 
 ### Limit table
@@ -259,12 +256,14 @@ in the type table TYPE, or the whole identifier table if KEY is `#f`.
 In this case it skips the first entry `#t` (token table).
 
 ```scheme
-(ekm:tokens TABLE DEF TOKENS)
+(ekm:tokens TABLE STYLE DIR DEF TOKENS)
 ```
-Return a list of markups of the musical symbols corresponding to
-the tokens in the string DEF, according to the token table TABLE.
-The first element of the list is a list of the tokens in DEF
-if TOKENS is true (used only by ekm-harp-pedal), else it is `()`.
+Return a list of markups of the musical symbols corresponding to the
+tokens in the string DEF, according to the token table TABLE and DIR.
+A sequence of one or more digits in DEF which is not part of a token
+creates a markup with `\ekm-number` and STYLE.
+If TOKENS is true, the first element of the returned list is a list
+of the tokens in DEF (used only by `\ekm-harp-pedal`).
 
 ```scheme
 (ekm:assq TABLE KEY)
@@ -347,6 +346,7 @@ Types
 | notehead    | S    | Y    | Note heads
 | cluster     | S    | Y    | Note clusters
 | note        | S    | Y    | Precomposed notes
+| rhythm      | T    | M    | Rhythmic patterns (short, long)
 | flag        | S    | Y    | Flags
 | rest        | S    | M    | Rests (normal, ledgered)
 | mmrest      | S    | X    | Multi-measure rests
@@ -363,7 +363,7 @@ Types
 | dynamic     | T    | N    | Dynamics
 | systemstart | L    | X    | System start delimiter
 | spanner     | S    | X,W  | Multi-segment spanner
-| fingering   | S    | N    | Fingering
+| fingering   | T    | M    | Fingering (normal, italic)
 | pedal       | T    | N    | Piano pedals
 | harp        | T    | N    | Harp pedals
 | ottava      | T    | N    | Ottavation
@@ -579,6 +579,28 @@ and metronome marks.
 
 - NOTE-EMPTY (CP or #f):
   Symbol to whiteout the background. Intended for note name note heads.
+
+
+Rhythmic patterns
+-----------------
+
+```scheme
+(rhythm (#t #t
+  RHYTHM-ENTRY
+  ...
+))
+```
+
+- RHYTHM-ENTRY:
+
+  - (TOKEN SYMBOL)
+  - (TOKEN SYMBOL-SHORT . SYMBOL-LONG)
+
+- TOKEN (string):
+  "4", "8", "8[", "8]", ...
+
+- SYMBOL (EXTEXT):
+  Rhythmic pattern symbol.
 
 
 Flags
@@ -1250,20 +1272,19 @@ Fingering
 ---------
 
 ```scheme
-(fingering
-  (STYLE
-    (NAME SYMBOL)
-    ...
-  )
+(fingering (#t #t
+  FINGERING-ENTRY
   ...
-)
+))
 ```
 
-- STYLE (symbol):
-  default, italic
+- FINGERING-ENTRY:
 
-- NAME (string):
-  "1", "2", "th", ...
+  - (TOKEN SYMBOL)
+  - (TOKEN SYMBOL . SYMBOL-ITALIC)
+
+- TOKEN (string):
+  "th", "p", "i", ...
 
 - SYMBOL (EXTEXT):
   Fingering symbol.
@@ -1907,7 +1928,7 @@ a markup procedure.
 ```
 
 - STYLE (symbol):
-  time, tuplet, fingering, fbass, func, string, ...
+  default, time, tuplet, fingering, fbass, func, string, ...
 
 - DIGIT (CP):
   Symbol for digit 0.
@@ -1920,7 +1941,7 @@ a markup procedure.
 
 - PROC (procedure):
   Markup procedure applied on the decimal digit string (from number->string)
-  of the specified number. Used for `serif`, `sans`, and `typewriter`.
+  of the specified number. Used by `default`, `serif`, `sans`, and `typewriter`.
 
 - DEFAULT-PROC (procedure):
   Markup procedure used if STYLE has no NUMBER = the specified number.
