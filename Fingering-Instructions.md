@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'fingering
 ```
 Draw SMuFL fingering instructions specified with a digit or with `\finger`,
@@ -8,24 +8,18 @@ both using `\ekm-finger`.
 > The `\thumb` command always produces normal LilyPond output.
 > Use `\finger "th"` to draw the corresponding SMuFL glyph.
 
-----
 
-```
+## \\ekm-finger
+
+```lilypond
 \ekm-finger DEFINITION
 ```
 Draw a fingering instruction according to [DEFINITION](Definition-String) as markup.
-If the first character is `*` the `'italic` style symbols are drawn,
-else the `'default` symbols.
+If DEFINITION has the prefix `*` the italic style of some symbols
+(digits and brackets) is drawn.
 
 | | |
 |-|-|
-| `'default` | |
-| `0` | fingering0 |
-|  | : |
-| `5` | fingering5 |
-| `6` | fingering6 |
-|  | : |
-| `9` | fingering9 |
 | `(` | fingeringLeftParenthesis |
 | `)` | fingeringRightParenthesis |
 | `[` | fingeringLeftBracket |
@@ -55,24 +49,14 @@ else the `'default` symbols.
 | `RE` | keyboardPlayWithRHEnd |
 | `L` | keyboardPlayWithLH |
 | `LE` | keyboardPlayWithLHEnd |
-| `'italic` | |
-| `0` | fingering0Italic |
-|  | : |
-| `9` | fingering9Italic |
-| `(` | fingeringLeftParenthesisItalic |
-| `)` | fingeringRightParenthesisItalic |
-| `[` | fingeringLeftBracketItalic |
-| `]` | fingeringRightBracketItalic |
-| `.` | fingeringSeparatorMiddleDot |
-| `,` | fingeringSeparatorMiddleDotWhite |
-| `/` | fingeringSeparatorSlash |
-| `~~` | fingeringSubstitutionAbove |
-| `~` | fingeringSubstitutionBelow |
-| `-` | fingeringSubstitutionDash |
 
-----
+See [\\ekm-number](Basic-Markup-Commands#ekm-number)
+for fingering digits.
 
-```
+
+## \\ekmPlayWith
+
+```lilypond
 \ekmPlayWith HAND START MUSIC
 ```
 Draw the symbol for the fingering token `R`, `RE`, `L`, or `LE`

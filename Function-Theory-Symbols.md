@@ -1,4 +1,6 @@
-```
+## \\ekm-func
+
+```lilypond
 \ekm-func DEFINITION
 ```
 Draw a function theory symbol according to [DEFINITION](Definition-String) as markup.
@@ -20,9 +22,10 @@ Used properties:
 - `func-skip` (2.5) for vertical distances.
 - `func-space` (0.3) for horizontal space around the function symbol.
 
-----
 
-```
+## \\ekmFunc
+
+```lilypond
 \ekmFunc DEFINITION
 ```
 Set a function theory symbol as a music expression,
@@ -41,9 +44,10 @@ with a further optional suffix:
 > The `Lyrics` context requires the `Text_spanner_engraver`
 > to draw extender lines.
 
-----
 
-```
+## \\ekmFuncList
+
+```lilypond
 \ekmFuncList DEFINITION-LIST
 ```
 Set a sequence of function theory symbols as music expressions,
@@ -87,9 +91,6 @@ DEFINITION-LIST is a list of strings as for `\ekmFunc`.
 | `r` | functionRLower |
 | `V` | functionVUpper |
 | `v` | functionVLower |
-| `0` | functionZero |
-|  | : |
-| `9` | functionNine |
 | `<` | functionLessThan |
 | `>` | functionGreaterThan |
 | `-` | functionMinus |
@@ -114,6 +115,9 @@ DEFINITION-LIST is a list of strings as for `\ekmFunc`.
 
 `~ ` draws a space with the dimensions of functionZero.
 This is useful for empty extra symbols.
+
+See [\\ekm-number](Basic-Markup-Commands#ekm-number)
+for function theory digits.
 
 
 ## Example

@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'time
 ```
 Draw SMuFL time signatures.
@@ -9,9 +9,10 @@ Draw SMuFL time signatures.
 >
 > See `\ekmCompoundMeter` further below.
 
-----
 
-```
+## \\ekm-compound-meter
+
+```lilypond
 \ekm-compound-meter TIME-SIGNATURE
 ```
 Draw a numeric time signature as markup.
@@ -49,13 +50,14 @@ Used properties:
 | slash | timeSigFractionalSlash |
 |  | timeSigSlash |
 
-See the [basic markup command](Basic-Markup-Commands) `\ekm-number`
+See [\\ekm-number](Basic-Markup-Commands#ekm-number)
 for time signature digits and precomposed fractions,
 and for the properties `bar-thickness` and `xy-padding`.
 
-----
 
-```
+## \\ekmCompoundMeter
+
+```lilypond
 \ekmCompoundMeter TIME-SIGNATURE
 ```
 Set a numeric time signature.
@@ -69,11 +71,11 @@ as a single number without a plus sign.
 > and the beaming behavior are different.
 
 The same output as with
-```
+```lilypond
 \ekmCompoundMeter #'((2 4) ((1 . 1/2) 4))
 ```
 can be achieved for LilyPond 2.26 with
-```
+```lilypond
 \override Timing.TimeSignature.nested-fraction-orientation =
   #'diagonal
 \time #'((2 . 4) (3/2 . 4))
@@ -125,9 +127,10 @@ can be achieved for LilyPond 2.26 with
 ![Time signatures example 2](images/time-signatures-example-2.svg)
 
 
-## Cadenza Signatures
+Cadenza Signatures
+------------------
 
-```
+```lilypond
 \ekmCadenzaOn STYLE
 ```
 Start a cadenza like `\cadenzaOn` and set a SMuFL signature.
