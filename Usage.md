@@ -17,7 +17,7 @@ For some fonts, a cache file is already available:
 
 Add the following lines near the top of your LilyPond input file
 (`ekmFont` is optional):
-```
+```lilypond
 ekmFont = "FONT"
 \include "esmufl.ily"
 ```

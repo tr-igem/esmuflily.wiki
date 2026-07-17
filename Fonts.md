@@ -2,7 +2,7 @@ Esmuflily requires a [SMuFL](http://www.smufl.org/) compliant font.
 
 It uses [Ekmelos](https://github.com/tr-igem/ekmelos) by default.
 Another font can be selected, either with the variable preceding the include file
-```
+```lilypond
 ekmFont = "FONT"
 ```
 or with the command line option
@@ -14,7 +14,7 @@ Note that both, Esmuflily and [Ekmelily](https://github.com/tr-igem/ekmelily)
 select a font that way. \
 Separate fonts for graphical objects can be specified
 with the `font-name` property, such as
-```
+```lilypond
 \override NoteHead.font-name = #"FONT"
 ```
 
@@ -43,14 +43,14 @@ Note that paths do not support:
 - Side-bearing.
 
 Example:
-```
+```lilypond
 \ekm-chars #'(#xE262 #xE566 #xEAA6 #xEAA5)
 ```
 The path (SVG) output
 ignores the ligature of sharp (U+E262) and trill (U+E566),
 and the side-bearing of the trill span segments, so they do not overlap.
 
-    ![Drawing paths examples](images/fonts-drawing-paths.svg)
+  ![Drawing paths examples](images/fonts-drawing-paths.svg)
 
 > The [markup commands](Basic-Markup-Commands) `\ekm-charf` and `\ekm-str`
 > can draw paths independent of this global setting,

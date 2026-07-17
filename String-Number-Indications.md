@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'stringnumber
 ```
 Draw SMuFL string number indications specified with `\NUMBER`,
@@ -8,9 +8,10 @@ using `\ekm-string-number`.
 > so that reverting with `\arabicStringNumbers`
 > produces normal LilyPond output.
 
-----
 
-```
+## \\ekm-string-number
+
+```lilypond
 \ekm-string-number ARG
 ```
 Draw a string number indication as markup.
@@ -21,11 +22,5 @@ either the defined symbol
 or the number with the `\sans` font and a circle around is drawn.
 Any other string, e.g. a Roman numeral, is drawn in italic style.
 
-| | |
-|-|-|
-| `0` | guitarString0 |
-|  | : |
-| `9` | guitarString9 |
-| `10` | guitarString10 |
-|  | : |
-| `13` | guitarString13 |
+See [\\ekm-number](Basic-Markup-Commands#ekm-number)
+for string number (guitar string) symbols.

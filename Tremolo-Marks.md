@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'tremolo
 ```
 Draw SMuFL tremolo marks on stems, except for beamed notes.
@@ -9,7 +9,7 @@ Else they are composed using the symbol with 1 flag of the current style
 in a compressed shape.
 
 The style can be set with
-```
+```lilypond
 \override StemTremolo.shape = #STYLE
 ```
 
@@ -24,9 +24,10 @@ The style can be set with
 |  | : |
 | :128 | tremoloFingered5 |
 
-----
 
-```
+## \\ekmTremolo
+
+```lilypond
 \ekmTremolo EXTEXT MUSIC
 ```
 Draw a tremolo mark from [EXTEXT](Extended-Text) on the stems

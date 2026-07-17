@@ -1,16 +1,17 @@
-```
+```lilypond
 \ekmSmuflOn #'script
 ```
 Draw SMuFL scripts for expressive marks
 like articulations, ornamentations, performance indications,
 fermatas, repeat signs, etc.
 
-----
 
-```
+## \\ekmScript
+
+```lilypond
 \ekmScript SCRIPT-NAME #'(EXTEXT-UP . EXTEXT-DOWN)
 ```
-```
+```lilypond
 \ekmScript SCRIPT-NAME EXTEXT
 ```
 Create a script from [EXTEXT](Extended-Text),
@@ -22,12 +23,13 @@ SCRIPT-NAME is the symbol of an existing script like
 `accent`, `marcato`, `trill`, `turn`, `upbow`, `open`, `segno`, etc.
 It determines the vertical positioning of the script.
 
-----
 
-```
+## \\ekmScriptSmall
+
+```lilypond
 \ekmScriptSmall SCRIPT-NAME #'(EXTEXT-UP . EXTEXT-DOWN)
 ```
-```
+```lilypond
 \ekmScriptSmall SCRIPT-NAME EXTEXT
 ```
 Create a script with a 3 steps smaller font size. \

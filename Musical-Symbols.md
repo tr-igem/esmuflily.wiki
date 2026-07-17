@@ -49,7 +49,7 @@ Customize musical symbols
 
 > The style `ekm` is reserved for special purpose.
 
-```
+```lilypond
 \ekmMergeType TYPE TABLE
 ```
 Merge TABLE (an alist) with musical symbols for TYPE (a symbol)

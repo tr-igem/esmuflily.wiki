@@ -21,7 +21,8 @@ An unsupported value is substituted with `N`.
 | `EW`   | -3    | X    | -3
 | `SENW` | -3.5  | -0.5 | -3
 
-The commands `\ekm-arrow` and `\ekm-beater` support all 12 orientations.
+The commands [\\ekm-arrow](Arrows-and-Arrow-Heads#ekm-arrow)
+and [\\ekm-beater](Percussion-Symbols#ekm-beater) support all 12 orientations.
 Missing musical symbols are completed by flipping or rotating.
 Missing bilateral musical symbols are substituted with those
 for `N`, `NE`, `E`, `SE`.

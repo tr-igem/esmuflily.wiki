@@ -27,7 +27,7 @@ See also SMuFL 3.11. "Font-specific metadata locations".
 
 - PRIVATE_LOCATION \
   Can be specified either with the variable preceding the include file
-  ```
+  ```lilypond
   ekmMetadata = "PRIVATE_LOCATION"
   ```
   or with the command line option

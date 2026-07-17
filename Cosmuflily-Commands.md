@@ -1,15 +1,17 @@
 "cosmufl.ily" defines the following additional commands.
 
-----
 
-```
+## \\ekm-tuning
+
+```lilypond
 \ekm-tuning
 ```
 Draw the selected tuning as markup.
 
-----
 
-```
+## \\ekm-combine-accidental
+
+```lilypond
 \ekm-combine-accidental ALTERATION-1 ALTERATION-2 ARG
 ```
 Combine markup ARG with the accidentals of ALTERATION-1 and 2
@@ -29,9 +31,10 @@ Used properties:
 - `y-padding` (0.1)
 - `acc-size` (-1) relative to the font size.
 
-----
 
-```
+## \\ekmScriptAccidental
+
+```lilypond
 \ekmScriptAccidental SCRIPT-NAME ALTERATION-1 ALTERATION-2
 ```
 Create a script from SCRIPT-NAME
@@ -42,9 +45,10 @@ combined with the accidentals of ALTERATION-1 and 2.
 
 See also [Scripts and Expressive Marks](Scripts-and-Expressive-Marks).
 
-----
 
-```
+## \\ekmStartTrillSpanAccidental
+
+```lilypond
 \ekmStartTrillSpanAccidental TEMPO ALTERATION
 ```
 Start a trill span whose left edge symbol
@@ -54,8 +58,7 @@ Produces LilyPond output if `trill` [switch](SMuFL-Switches) is off.
 See also [Trill Spans and Pitches](Trill-Spans-and-Pitches).
 
 
-Example
--------
+## Example
 
 Uses the default tuning 24 and language "nederlands".
 Selects the Stein/Zimmermann notation style (`stz`),

@@ -17,7 +17,7 @@ together with "cosmufl.ily".
 
 Add the following lines near the top of your LilyPond input file
 (`ekmFont` and `ekmUse` are optional):
-```
+```lilypond
 ekmFont = "FONT"
 ekmUse = USE
 \include "cosmufl.ily"

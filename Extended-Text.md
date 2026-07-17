@@ -1,10 +1,11 @@
-Some commands accept an EXTEXT value, or a pair or list of EXTEXT values. \
+Some commands accept an EXTEXT value, or a pair or list of EXTEXT values.
+
 EXTEXT can be:
 
 - A single code point (integer).
   Calls `\ekm-char`.
 
-  ```
+  ```lilypond
   #xE046
   ```
 
@@ -19,7 +20,7 @@ EXTEXT can be:
 
   Calls `\ekm-charf`.
 
-  ```
+  ```lilypond
   '(#xE242 "salt 2")
   '(#xE242 2)
   '(#xE242 -1)
@@ -28,7 +29,7 @@ EXTEXT can be:
 - A list of one or more code points.
   Calls `\ekm-chars`.
 
-  ```
+  ```lilypond
   '(#xE262 #xE566 #xEAA6 #xEAA5)
   ```
 
@@ -37,7 +38,7 @@ EXTEXT can be:
   > The commands `\ekmTremolo` and `\ekmStem`
   > interpret some strings as names of symbols.
 
-  ```
+  ```lilypond
   "poco a poco"
   (markup #:box #:ekm-char #xED19)
   ```

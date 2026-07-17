@@ -1,4 +1,6 @@
-```
+## \\ekm-beater
+
+```lilypond
 \ekm-beater STYLE ORIENTATION
 ```
 Draw a percussion beater of STYLE according to [ORIENTATION](Orientation) as markup.

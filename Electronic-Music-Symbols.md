@@ -1,7 +1,9 @@
-```
+## \\ekm-fader, \\ekm-midi
+
+```lilypond
 \ekm-fader LEVEL ORIENTATION
 ```
-```
+```lilypond
 \ekm-midi LEVEL ORIENTATION
 ```
 Draw a fader (volume control) and a MIDI controller, respectively,

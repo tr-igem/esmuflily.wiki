@@ -1,4 +1,6 @@
-```
+## \\ekm-arrow
+
+```lilypond
 \ekm-arrow STYLE ORIENTATION
 ```
 Draw an arrow or arrow head of STYLE according to [ORIENTATION](Orientation) as markup.
@@ -17,9 +19,10 @@ All following six styles have glyphs for the 8 orientations `N` … `NW`.
 | `'white-head` | arrowheadWhiteUp |
 | `'open-head` | arrowheadOpenUp |
 
-----
 
-```
+## \\ekm-arrow-head
+
+```lilypond
 \ekm-arrow-head AXIS DIRECTION FILLED
 ```
 Draw an arrow head as markup, i.e. `black-head` if FILLED is a true value,

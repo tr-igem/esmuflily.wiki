@@ -1,11 +1,11 @@
-```
+## \\ekmSmuflOn, \\ekmSmuflOff
+
+```lilypond
 \ekmSmuflOn ARG
 ```
-
-```
+```lilypond
 \ekmSmuflOff ARG
 ```
-
 Turn the SMuFL support on and off, respectively, for one or more types
 of graphical objects.
 
@@ -49,8 +49,7 @@ Any other symbol except the following is silently ignored.
 | `chord`         | Chord name symbols
 
 
-Example
--------
+## Example
 
 Demonstrates possible places for SMuFL switches:
 a `\with` block, a `\layout` block, and in the music stream.
