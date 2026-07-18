@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'clef
 ```
 Draw SMuFL clefs and clef modifiers.
@@ -59,7 +59,7 @@ special symbols, i.e. not with precomposed clef glyphs.
 They are drawn either with a special glyph
 or with the normal glyph but smaller.
 The relative font size for change clefs can be set with:
-```
+```lilypond
 #(set! ekm:clef-change-font-size '(SPECIAL-SIZE . NORMAL-SIZE))
 ```
 The standard value is `(1.5 . -2)`.

@@ -1,11 +1,12 @@
-```
+```lilypond
 \ekmSmuflOn #'dynamic
 ```
 Draw SMuFL absolute dynamic marks, using `\ekm-dynamic`.
 
-----
 
-```
+## \\ekm-dynamic
+
+```lilypond
 \ekm-dynamic DEFINITION
 ```
 Draw a dynamic symbol according to [DEFINITION](Definition-String) as markup.
@@ -44,9 +45,10 @@ of definition strings.
 | `rf` | dynamicRinforzando1 |
 | `rfz` | dynamicRinforzando2 |
 
-----
 
-```
+## \\ekmParensDyn
+
+```lilypond
 \ekmParensDyn STYLE DYNAMIC-MARK
 ```
 Draw DYNAMIC-MARK (an event) parenthesized with the normal text font.
@@ -58,9 +60,10 @@ Draw DYNAMIC-MARK (an event) parenthesized with the normal text font.
 | `'brace` | *{ }* |
 | `'angle` | *< >* |
 
-----
 
-```
+## \\ekmParensHairpin
+
+```lilypond
 \ekmParensHairpin STYLE
 ```
 Draw the subsequent hairpin parenthesized.

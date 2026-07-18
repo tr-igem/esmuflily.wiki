@@ -1,11 +1,11 @@
-```
+```lilypond
 \ekmSmuflOn #'rest
 ```
 Draw SMuFL rests and multi-measure rests,
 as well as SMuFL time signature digits for multi-measure rest numbers.
 
 The style can be set with
-```
+```lilypond
 \override Rest.style = #STYLE
 ```
 
@@ -58,16 +58,20 @@ while the time signatures are from LilyPond's Emmentaler font.
  
 
 
-## Rest Markup
+Rest Markup
+-----------
 
-```
+### \\ekm-rest
+
+```lilypond
 \ekm-rest DURATION
 ```
 Draw either a rest or a multi-measure rest with DURATION as markup.
 
-----
 
-```
+### \\ekm-rest-by-number
+
+```lilypond
 \ekm-rest-by-number LOG DOT-COUNT
 ```
 Draw a rest with duration LOG and DOT-COUNT augmentation dots as markup.
@@ -80,9 +84,10 @@ Used properties:
 - `ledgers` ('(-1 0 1))
 - `style` ('())
 
-----
 
-```
+### \\ekm-multi-measure-rest-by-number
+
+```lilypond
 \ekm-multi-measure-rest-by-number MEASURES
 ```
 Draw a multi-measure rest as markup,

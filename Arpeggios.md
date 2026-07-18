@@ -1,10 +1,10 @@
-```
+```lilypond
 \ekmSmuflOn #'arpeggio
 ```
 Draw SMuFL arpeggios.
 
 The style can be set with
-```
+```lilypond
 \override Arpeggio.style = #STYLE
 ```
 
@@ -18,15 +18,16 @@ The style can be set with
 |  | wiggleArpeggiatoUpSwash |
 |  | wiggleArpeggiatoDownSwash |
 
-----
 
-```
+## \\ekmArpeggio...
+
+```lilypond
 \ekmArpeggioNormal
 ```
-```
+```lilypond
 \ekmArpeggioArrowUp
 ```
-```
+```lilypond
 \ekmArpeggioArrowDown
 ```
 Use these commands instead of `\arpeggioNormal` etc.

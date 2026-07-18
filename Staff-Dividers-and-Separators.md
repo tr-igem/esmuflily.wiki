@@ -1,4 +1,6 @@
-```
+## \\ekmStaffDivider
+
+```lilypond
 \ekmStaffDivider DIRECTION
 ```
 Draw the next barline with an indicator to split or recombine
@@ -10,9 +12,10 @@ the staff and set a `\break`.
 | `UP` | staffDivideArrowUp |
 | `CENTER` | staffDivideArrowUpDown |
 
-----
 
-```
+## \\ekmSlashSeparator
+
+```lilypond
 system-separator-markup = \ekmSlashSeparator SIZE
 ```
 Draw a system separator mark, corresponding to SIZE
