@@ -1,4 +1,6 @@
-```
+## \\ekm-fret-diagram-terse
+
+```lilypond
 \ekm-fret-diagram-terse DEFINITION
 ```
 Draw a fret diagram according to [DEFINITION](Definition-String) as markup.

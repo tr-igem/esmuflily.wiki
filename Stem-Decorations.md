@@ -1,4 +1,6 @@
-```
+## \\ekmStem
+
+```lilypond
 \ekmStem EXTEXT MUSIC
 ```
 Draw a symbol from [EXTEXT](Extended-Text) vertically centered

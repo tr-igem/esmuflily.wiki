@@ -1,11 +1,12 @@
-```
+```lilypond
 \ekmSmuflOn #'lv
 ```
 Draw SMuFL laissez vibrer ties.
 
-----
 
-```
+## \\ekmLaissezVibrer
+
+```lilypond
 \ekmLaissezVibrer SIZE
 ```
 Draw a laissez vibrer tie after a note, corresponding to SIZE. \

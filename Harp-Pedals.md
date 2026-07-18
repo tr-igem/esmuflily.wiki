@@ -1,4 +1,6 @@
-```
+## \\ekm-harp-pedal
+
+```lilypond
 \ekm-harp-pedal DEFINITION
 ```
 Draw a harp pedal diagram according to [DEFINITION](Definition-String) as markup.
@@ -14,9 +16,10 @@ Space between tokens is ignored.
 | `ov` | |
 | `|` | harpPedalDivider |
 
-----
 
-```
+## \\ekm-harp-change
+
+```lilypond
 \ekm-harp-change EXTEXT Y
 ```
 Draw [EXTEXT](Extended-Text) as markup with an ellipse translated vertically by Y.

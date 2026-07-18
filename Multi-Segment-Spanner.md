@@ -1,26 +1,18 @@
-```
+```lilypond
 \ekmSmuflOn #'textspan
 ```
 Draw text spans assembled from SMuFL multi-segment glyphs.
 
-----
 
-```
-\ekmSmuflOn #'trill
-```
-Draw trill spans assembled from SMuFL multi-segment glyphs,
-and SMuFL trill pitches. \
-See also [Trill Spans](Trill-Spans-and-Pitches).
+## \\ekmStartSpan
 
-----
-
-```
+```lilypond
 \ekmStartSpan STYLE TEMPO ATTACHMENT
 ```
-Start a text span or trill span. \
+Start a text span or [trill span](Trill-Spans-and-Pitches). \
 Produces LilyPond output if `textspan` [switch](SMuFL-Switches) is off.
 
-STYLE `'trill` starts a [trill span](Trill-Spans-and-Pitches).
+STYLE `'trill` starts a trill span.
 A second style can be added to draw other glyphs, e.g. `'trill-vibrato-large`.
 Any other style starts a text span.
 An undefined style like `'dashed-line` produces normal LilyPond output.
@@ -42,9 +34,10 @@ It must be specified in a pair if itself is a list.
 `#f` draws the standard glyph on the left and right edge
 according to the style.
 
-----
 
-```
+## \\ekmStartSpanMusic
+
+```lilypond
 \ekmStartSpanMusic STYLE TEMPO ATTACHMENT MUSIC
 ```
 Start a text span or trill span at MUSIC. \

@@ -1,17 +1,13 @@
-```
+```lilypond
 \ekmSmuflOn #'colon
 ```
-Draw SMuFL colon bar lines.
-
-----
-
-```
+```lilypond
 \ekmSmuflOn #'segno
 ```
-Draw SMuFL segno bar lines.
+Draw SMuFL colon and segno bar lines, respectively.
 
-Note that both, `colon` and `segno`
-are set independently of a context and cannot be turned off.
+> Both [switches](SMuFL-Switches) are set independently of a context
+> and cannot be turned off.
 
 | | |
 |-|-|

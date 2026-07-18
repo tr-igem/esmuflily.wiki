@@ -1,5 +1,5 @@
 The ottavation style can be set with
-```
+```lilypond
 \set Staff.ottavationMarkups = #(ekm-ottavation STYLE)
 ```
 
@@ -92,9 +92,10 @@ The ottavation style can be set with
 > The recommended abbreviation for "8va bassa" is "8ba" as in
 > `'numbers-ba` and `'ordinals-ba`.
 
-----
 
-```
+## \\ekm-ottavation
+
+```lilypond
 \ekm-ottavation DEFINITION
 ```
 Draw an ottavation text according to [DEFINITION](Definition-String) as markup.

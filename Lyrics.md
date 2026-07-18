@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'lyric
 ```
 Draw the words in a lyric input mode (`\lyricmode` etc.)
@@ -7,9 +7,10 @@ with `\ekm-tied-lyric`.
 > The characters `_` and `%` must be quoted
 > in order to be passed on to this command.
 
-----
 
-```
+## \\ekm-tied-lyric
+
+```lilypond
 \ekm-tied-lyric STRING
 ```
 Draw STRING as markup, replacing tokens with the corresponding glyphs.

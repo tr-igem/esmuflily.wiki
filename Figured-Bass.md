@@ -1,4 +1,4 @@
-```
+```lilypond
 \ekmSmuflOn #'fbass
 ```
 Draw SMuFL bass figures with `\figuremode`.
@@ -7,16 +7,6 @@ which ignore the property `figuredBassPlusDirection`.
 
 | | |
 |-|-|
-| `0` | figbass0 |
-| `1` | figbass1 |
-| `2` | figbass2 |
-| `3` | figbass3 |
-| `4` | figbass4 |
-| `5` | figbass5 |
-| `6` | figbass6 |
-| `7` | figbass7 |
-| `8` | figbass8 |
-| `9` | figbass9 |
 | `!` | figbassNatural |
 | `-` | figbassFlat |
 | `+` | figbassSharp |
@@ -38,6 +28,9 @@ which ignore the property `figuredBassPlusDirection`.
 | `7\\` | figbass7Raised2 |
 | `7/` | figbass7Diminished |
 | `9\\` | figbass9Raised |
+
+See [\\ekm-number](Basic-Markup-Commands#ekm-number)
+for figured bass digits.
 
 
 ## Examples

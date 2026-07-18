@@ -1,4 +1,6 @@
-```
+## \\ekmBendAfter
+
+```lilypond
 \ekmBendAfter STYLE DIRECTION
 ```
 Draw a fall or doit (lift) symbol after a note.
@@ -30,9 +32,10 @@ Only the sign of DIRECTION is respected, contrary to `\bendAfter`.
 
 ![Falls and doits: bend rough smooth](images/falls-and-doits.svg)
 
-----
 
-```
+## \\ekmScoop
+
+```lilypond
 \ekmScoop DIRECTION MUSIC
 ```
 Draw a scoop or plop symbol to the left of each note in MUSIC.

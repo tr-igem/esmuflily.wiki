@@ -1,4 +1,6 @@
-```
+## \\ekmRicochet
+
+```lilypond
 \ekmRicochet NUMBER
 ```
 Draw a ricochet symbol as an expressive mark (script). \
@@ -12,9 +14,10 @@ Produces LilyPond output if `script` [switch](SMuFL-Switches) is off.
 | `5` | accdnRicochet5 |
 | `6` | accdnRicochet6 |
 
-----
 
-```
+## \\ekmStemRicochet
+
+```lilypond
 \ekmStemRicochet NUMBER MUSIC
 ```
 Draw a ricochet symbol vertically centered on the stems in MUSIC.
