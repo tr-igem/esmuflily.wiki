@@ -17,7 +17,7 @@ using `\ekm-string-number`.
 Draw a string number indication as markup.
 
 ARG is a number or string.
-For a number or a string representing a number, either the defined symbol
+For a number or a string representing a number, either the precomposed symbol
 or the number according to `style` with a circle around is drawn.
 Any other string, e.g. a Roman numeral, is drawn in italic style.
 
