@@ -18,17 +18,7 @@ The style can be set with
 |  | wiggleArpeggiatoUpSwash |
 |  | wiggleArpeggiatoDownSwash |
 
-
-## \\ekmArpeggio...
-
-```lilypond
-\ekmArpeggioNormal
-```
-```lilypond
-\ekmArpeggioArrowUp
-```
-```lilypond
-\ekmArpeggioArrowDown
-```
-Use these commands instead of `\arpeggioNormal` etc.
-which turn off the SMuFL support.
+> The commands `\ekmArpeggioArrowUp`, `\ekmArpeggioArrowDown`,
+> and `\ekmArpeggioNormal` are deprecated.
+> The corresponding LilyPond commands `\arpeggioArrowUp` etc.
+> now support SMuFL output.

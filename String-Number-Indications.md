@@ -17,10 +17,12 @@ using `\ekm-string-number`.
 Draw a string number indication as markup.
 
 ARG is a number or string.
-For a number or a string representing a number,
-either the defined symbol
-or the number with the `\sans` font and a circle around is drawn.
+For a number or a string representing a number, either the defined symbol
+or the number according to `style` with a circle around is drawn.
 Any other string, e.g. a Roman numeral, is drawn in italic style.
 
+Used property:
+- `style` ('sans), any number style except `'string`.
+
 See [\\ekm-number](Basic-Markup-Commands#ekm-number)
-for string number (guitar string) symbols.
+for string number (guitar string) symbols and for number styles.
