@@ -16,37 +16,38 @@ ARG is:
   meaning all types except for TYPE ...
 
 These commands set/undo context and grob properties (usually the stencil)
-in the current bottom context, except for `colon` and `segno`.
+in the current bottom context, except for `colon` and `segno`
+which cannot be turned off.
 
 Any other symbol except the following is silently ignored.
 
 | TYPE            | Graphical object |
 |-----------------|------------------|
 | `all`           | All following types
-| `clef`          | Clefs and clef modifiers
-| `time`          | Time signatures
-| `notehead`      | Note heads
-| `dot`           | Augmentation dots
-| `flag`          | Flags and grace note slashes
-| `rest`          | Rests and multi-measure rests
-| `systemstart`   | System start delimiters
-| `dynamic`       | Absolute dynamic marks
-| `script`        | Scripts
-| `textspan`      | Text span
-| `trill`         | Trill span and trill pitch
-| `lv`            | Laissez vibrer
-| `colon`         | Colon bar lines (cannot be turned off)
-| `segno`         | Segno bar lines (cannot be turned off)
-| `percent`       | Percent repeats
-| `tremolo`       | Tremolos
-| `arpeggio`      | Arpeggios
-| `tuplet`        | Tuplet numbers
-| `fingering`     | Fingering instructions
-| `stringnumber`  | String number indications
-| `pedal`         | Piano pedals
-| `fbass`         | Figured bass
-| `lyric`         | Lyric text
-| `chord`         | Chord name symbols
+| `systemstart`   | [System start delimiters](System-Start-Delimiters)
+| `colon`         | [Colon bar lines](Colon-and-Segno-Bar-Lines)
+| `segno`         | [Segno bar lines](Colon-and-Segno-Bar-Lines)
+| `clef`          | [Clefs and clef modifiers](Clefs)
+| `time`          | [Time signatures](Time-Signatures)
+| `notehead`      | [Note heads](Note-Heads)
+| `dot`           | [Augmentation dots](Augmentation-Dots)
+| `flag`          | [Flags and grace note slashes](Flags-and-Grace-Note-Slashes)
+| `rest`          | [Rests and multi-measure rests](Rests)
+| `script`        | [Scripts and expressive marks](Scripts-and-Expressive-Marks)
+| `dynamic`       | [Absolute dynamic marks](Dynamics)
+| `lv`            | [Laissez vibrer](Laissez-Vibrer)
+| `tremolo`       | [Tremolo marks](Tremolo-Marks)
+| `arpeggio`      | [Arpeggios](Arpeggios)
+| `percent`       | [Percent repeats](Percent-Repeats)
+| `textspan`      | [Text spans](Multi-Segment-Spanner)
+| `trill`         | [Trill spans and pitches](Trill-Spans-and-Pitches)
+| `tuplet`        | [Tuplet numbers](Tuplet-Numbers)
+| `fingering`     | [Fingering instructions](Fingering-Instructions)
+| `stringnumber`  | [String number indications](String-Number-Indications)
+| `pedal`         | [Piano pedals](Piano-Pedals)
+| `fbass`         | [Figured bass](Figured-Bass)
+| `lyric`         | [Lyric text](Lyrics)
+| `chord`         | [Chord name symbols](Chord-Name-Symbols)
 
 
 ## Example
