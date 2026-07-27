@@ -15,8 +15,9 @@ and the main include file "ekmel-main.ily",
 as well as the [Esmuflily files](Usage)
 together with "cosmufl.ily".
 
-Add the following lines near the top of your LilyPond input file
-(`ekmFont` and `ekmUse` are optional):
+Add the following lines near the top of your LilyPond input file.
+`ekmFont` and `ekmUse` are optional but must be placed before `\include`.
+
 ```lilypond
 ekmFont = "FONT"
 ekmUse = USE

@@ -15,8 +15,9 @@ For some fonts, a cache file is already available:
 - "ekmd-petaluma.scm"
 - "ekmd-sebastian.scm"
 
-Add the following lines near the top of your LilyPond input file
-(`ekmFont` is optional):
+Add the following lines near the top of your LilyPond input file.
+`ekmFont` is optional but must be placed before `\include`.
+
 ```lilypond
 ekmFont = "FONT"
 \include "esmufl.ily"

@@ -737,8 +737,10 @@ Multi-measure rests
 
 - DRAW (boolean):
 
-  - `#t` draws HBAR-MID stretched, i.e. scales the stencil horizontally.
-    The height remains unchanged. This is the default.
+  - `#t` draws one or more middle symbols adjoined in X direction.
+    The symbols are stretched (scaled horizontally) as needed
+    to fit the desired length with a whole number of symbols.
+    This is the default.
 
   - `#f` draws a horizontal bar with the Y extent of HBAR-MID,
     or with metadata `hBarThickness` if HBAR-MID is `#f`.
