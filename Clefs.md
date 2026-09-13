@@ -44,9 +44,23 @@ Draw SMuFL clefs and clef modifiers.
 
 ## Clef modifiers
 
+```lilypond
+\ekmLigaClefsOn
+```
+```lilypond
+\ekmLigaClefsOff
+```
+Turn the ligated mode for normal, change, and cue clefs on and off,
+respectively.
+
+In the ligated mode, a clef is drawn including the modifier,
+either a precomposed glyph or the modifier is combined with a clef
+which is either a special glyph for ligating or the pure clef glyph.
+Else, clef and modifier are drawn separately as usual in LilyPond.
+
 Transposition and style are drawn with the fingering italic symbols
 for digits, parentheses, and brackets, and with the following
-special symbols, i.e. not with precomposed clef glyphs.
+special symbols.
 
 | | |
 |-|-|
@@ -71,3 +85,47 @@ The standard value is `(1.5 . -2)`.
 | `"C"` | cClefChange |
 
 ![Change clefs: G F C](images/clefs-change.svg)
+
+
+Clef Markup
+-----------
+
+### \\ekm-clef
+
+```lilypond
+\ekm-clef NAME MODE
+```
+Draw a clef with or without a modifier according to NAME (a string)
+and MODE (a symbol) as markup.
+
+NAME is one of:
+
+  - "GLYPHNAME"
+  - "GLYPHNAME_change"
+  - "GLYPHNAME_TRANSPOSITION_STYLE"
+  - "GLYPHNAME_TRANSPOSITION_STYLE_change"
+
+GLYPHNAME is the glyph name of the clef, e.g. `clefs.G` (not G).
+
+STYLE is the parenthesis style of the modifier,
+see [\\ekm-clef-modifier](#ekm-clef-modifier).
+
+MODE is the ligated mode:
+
+  - `'default` ignores TRANSPOSITION and STYLE in NAME and draws a pure clef glyph.
+  - `'liga` draws a ligated clef.
+
+
+### \\ekm-clef-modifier
+
+```lilypond
+\ekm-clef-modifier TRANSPOSITION STYLE
+```
+Draw a clef modifier with TRANSPOSITION (a number or string)
+and STYLE (a symbol) as markup.
+
+| STYLE |  |
+|-------|-----------|
+| `'default`        | No parentheses
+| `'parenthesized`  | `(  )`
+| `'bracketed`      | `[  ]`

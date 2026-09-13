@@ -231,6 +231,7 @@ Type table with index-tables.
 ```
 Return the value according to DIR of KEY in the style table STYLE
 in the type table TYPE or in TABLE,
+or in the first style table if STYLE is not found,
 or in the style table TABLE if STYLE is `#f`.
 Return the value of the last entry if KEY is not found.
 
@@ -238,7 +239,7 @@ Return the value of the last entry if KEY is not found.
 (ekm:assld TABLE GROB LOG DIR)
 ```
 Like `(ekm:asst)` but for the GROB properties `style`, `duration-log`,
-and `Stem.direction`, or for LOG or DIR if true.
+and `Stem.direction`, or for LOG or DIR if these are true values.
 If GROB is not a grob it must be a style, and LOG and DIR must be true values.
 
 ```scheme
@@ -275,7 +276,7 @@ if KEY is not found.
 (ekm:asstl TYPE STYLE)
 ```
 Return the style table STYLE in the type table TYPE,
-or `#f` if STYLE is not found.
+or the first style table if STYLE is not found.
 
 ```scheme
 (ekm:sym VAL DIR)
@@ -290,7 +291,7 @@ Return the opposite direction, unless DIR is #f.
 ```scheme
 (ekm:mv VAR)
 ```
-Return 1 (for variant symbol) if VAR is true, else `MAIN`.
+Return 1 (for variant symbol) if VAR is true, else `MAIN` (-1).
 
 
 Metadata
@@ -354,7 +355,6 @@ Types
 | script      | I    | Y    | Scripts, Expressive marks
 | toeheel     | I    | N    | Toe-heel substitutes
 | clef        | I    | M    | Clefs (normal, change)
-| clef-mod    | I    | X,N  | Clef modifiers
 | time        | I    | N    | Special time/cadenza signatures
 | colon       | I    | N    | Colon bar glyphs and lines
 | segno       | I    | N    | Segno bar glyphs and lines
@@ -837,6 +837,16 @@ Used by the commands `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
 Clefs
 -----
 
+A clef is either a pure clef symbol which is drawn separately from the
+modifier, or a ligated clef including the modifier, either precomposed
+or combined with the modifier. The latter is either a special symbol
+for ligating, else the pure clef symbol.
+
+A new font-specific clef can be added to LilyPond's list of supported clefs.
+
+- A NAME with the prefix "clefs." or "_" (ligated clef) is ignored.
+- It requires position data. Default is 0, 0, 0.
+
 ```scheme
 (clef (#t
   CLEF-ENTRY
@@ -850,12 +860,52 @@ Clefs
   - (NAME SYMBOL-MAIN . SYMBOL-CHANGE)
 
 - NAME (string):
-  "clefs.G", ...
+
+  - "CLEFNAME"
+  - "_CLEFNAME_TRANSPOSITION_STYLE"
+  - "_CLEFNAME_-1_MODE"
+  - "_CLEFNAME_1_MODE"
+
+- CLEFNAME:
+  clefs.G, clefs.F, clefs.C, semipitched, ...
+
+- TRANSPOSITION:
+  Transposition of the modifier of a precomposed clef:
+  -8, 8, -15, 15, ...
+
+- STYLE:
+  Parenthesis style of the modifier of a precomposed clef:
+  default, parenthesized, bracketed, ...
+
+- MODE:
+  Denotes a clef symbol for ligating with modifiers whose transposition
+  sign is -1 and 1, respectively.
+  `liga` is currently the only value.
 
 - SYMBOL-MAIN:
 
   - CLEF-MAIN
-  - (CLEF-MAIN CLEF-POSITION TRANSPOSITION C0-POSITION)
+  - (CLEF-MAIN MODIFIER-DOWN MODIFIER-UP)
+  - (CLEF-MAIN CLEF-POSITION TRANSPOSITION C0-POSITION MODIFIER-DOWN MODIFIER-UP)
+
+- MODIFIER-DOWN, MODIFIER-UP:
+
+  - (MODIFIER-X MODIFIER-X-OFFSET MODIFIER-Y-OFFSET)
+
+- MODIFIER-X (number):
+  The X alignment of the modifier (CENTER, LEFT, RIGHT).
+  Default is CENTER (0).
+
+  The Y alignment is UP for modifier transposition < 0, else DOWN.
+
+- MODIFIER-X-OFFSET, MODIFIER-Y-OFFSET (number):
+  Offset of the modifier relative to the clef's bottom edge
+  (for MODIFIER-DOWN) or top edge (for MODIFIER-UP),
+  in units of half the clef’s width and height, respectively.
+  Default is 0, 0.
+
+- CLEF-POSITION, TRANSPOSITION, C0-POSITION (integer):
+  Position data for a new clef. Default is 0, 0, 0.
 
 - SYMBOL-CHANGE:
 
@@ -870,40 +920,8 @@ Clefs
 - CLEF-MAIN, CLEF-CHANGE (EXTEXT):
   Main and change clef symbol.
 
-- CLEF-POSITION, TRANSPOSITION, C0-POSITION (integer):
-  Position data for a new clef. Default is 0, 0, 0.
-
 - CLEF-SIZE (number):
   Font size of the change clef symbol.
-
-A new font-specific clef can be added to LilyPond's list of supported clefs.
-
-- Its NAME must not have the prefix "clefs."
-- It requires position data. Default is 0, 0, 0.
-
-
-### Clef modifiers
-
-```scheme
-(clef-mod (#t
-  CLEF-MOD-ENTRY
-  ...
-))
-```
-
-- CLEF-MOD-ENTRY:
-
-  - (NAME SYMBOL)
-  - (PARENS SYMBOL-LEFT . SYMBOL-RIGHT)
-
-- NAME (string):
-  "8", "15", ...
-
-- PARENS (symbol):
-  parenthesized, bracketed
-
-- SYMBOL (EXTEXT):
-  Clef modifier or modifier parenthesis symbol.
 
 
 Time / Cadenza signatures
@@ -1909,7 +1927,7 @@ Numbers
 -------
 
 Numbers are either composed of digits from an index table,
-or precomposed symbols from a normal style table, or created with
+or precomposed symbols from a normal style table, and/or created with
 a markup procedure.
 
 ```scheme
@@ -1920,17 +1938,14 @@ a markup procedure.
   (STYLE
     (NUMBER . SYMBOL)
     ...
+    (ekm FALL-BACK-STYLE . FALL-BACK-PROC)
   )
   ...
-  (ekm
-    (STYLE . DEFAULT-PROC)
-    ...
-  )
 )
 ```
 
 - STYLE (symbol):
-  default, time, tuplet, fingering, fbass, func, string, ...
+  default, time, tuplet, fingering, clef-modifier, fbass, func, string, ...
 
 - DIGIT (CP):
   Symbol for digit 0.
@@ -1942,11 +1957,17 @@ a markup procedure.
   Symbol for NUMBER (not digit).
 
 - PROC (procedure):
-  Markup procedure applied on the decimal digit string (from number->string)
-  of the specified number. Used by `default`, `serif`, `sans`, and `typewriter`.
+  Markup procedure applied on the decimal digit string (from `number->string`)
+  of the specified number.
+  STYLE `default` uses `\ekm-lily` to draw with LilyPond fonts.
 
-- DEFAULT-PROC (procedure):
-  Markup procedure used if STYLE has no NUMBER = the specified number.
+- FALL-BACK-STYLE (symbol):
+  Style used by a recursive `\ekm-number` if there is no NUMBER equal
+  the specified number.
+
+- FALL-BACK-PROC (procedure):
+  Markup procedure applied on the result of a recursive `\ekm-number`
+  with the FALL-BACK-STYLE, or `identity`.
 
 
 ### Signs in numbers
@@ -2000,32 +2021,44 @@ a markup procedure.
 Parentheses
 -----------
 
+Parentheses are either symbols from a normal style table, and/or created
+with a markup procedure.
+
 ```scheme
 (parens
   (STYLE
-    (NAME SYMBOL-LEFT . SYMBOL-RIGHT)
-    ...
+    PARENTHESIS
+    BRACKET
+    BRACE
+    ANGLE
+  )
+  (STYLE
+    (FALL-BACK-STYLE . FALL-BACK-PROC)
   )
   ...
 )
 ```
 
 - STYLE (symbol):
-  default, bracket, brace, angle
+  default, ekm, dynamic, hairpin, clef-modifier, fingering, notehead, accidental, ...
 
-- NAME (symbol):
-  accidental, dynamic, hairpin, func, text
+- PARENTHESIS, BRACKET, BRACE, ANGLE:
 
-- SYMBOL:
+  - (SYMBOL-LEFT . SYMBOL-RIGHT)
+  - #f
 
-  - PARENS-SIMPLE
-  - (PARENS Y-ALIGN SIZE)
+  Not all entries are required, but they must be arranged in this order.
 
-- PARENS (EXTEXT):
-  Parenthesis symbol.
+- SYMBOL-LEFT, SYMBOL-RIGHT (EXTEXT):
+  Left and right parenthesis symbol.
 
-- Y-ALIGN, SIZE (number):
-  Transformation values applied to PARENS.
+- FALL-BACK-STYLE (symbol):
+  Style to be used instead of STYLE.
+
+- FALL-BACK-PROC (procedure):
+  Markup procedure applied on the symbols of the FALL-BACK-STYLE,
+  or `ekm:identity`.
+  STYLE `default` uses `\ekm-lily` to draw with LilyPond fonts.
 
 
 Orientation positions

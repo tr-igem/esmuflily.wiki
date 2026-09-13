@@ -149,6 +149,19 @@ Examples:
   ![ekm-line examples](images/basic-markup-commands-ekm-line.svg)
 
 
+## \\ekm-join-line
+
+```lilypond
+\ekm-join-line SEPARATOR ARGS
+```
+Draw the markups in the list ARGS with the markup SEPARATOR in between
+(infix) stacked in a line.
+
+Used properties:
+- `word-space`
+- `text-direction`
+
+
 ## \\ekm-combine
 
 ```lilypond
@@ -199,12 +212,16 @@ either composed of decimal digit symbols,
 or a precomposed number symbol (*),
 or created with a markup procedure.
 
+If there is no precomposed number symbol defined for NUMBER,
+it draws the digits from another style which can be overridden with
+property `fall-back-style`.
+
 A non-integer number is drawn either as a common fraction
-or with integer and fraction part if `mixed` is true.
+or with integer and fraction part if property `mixed` is true.
 A plus sign is inserted if `mixed` is `'plus`.
 
 Numerator and denominator of a fraction are aligned
-according to `fraction-style`:
+according to property `fraction-style`:
 - `'default` or `'vertical`:
   Vertical with a horizontal bar and `y-padding`.
 - `'none`:
@@ -226,10 +243,14 @@ Used properties:
 - `xy-padding` (0.1)
 - `y-padding` (0.1)
 - `word-space`
+- `fall-back-style` ('())
 
 | STYLE |  |
 |-------|-------------|
-| `'default`          | Uses the current font (calls `\simple`)
+| `'default`          | Uses a LilyPond font, see [\\ekm-lily](#ekm-lily)
+| `'sans`             | -''-
+| `'serif`            | -''-
+| `'typewriter`       | -''-
 | `'time`             | Time signature U+E080-U+E089
 |                     | Precomposed fraction U+E097-U+E09B
 | `'time-turned`      | Turned time signature U+ECE0-U+ECE9
@@ -237,13 +258,72 @@ Used properties:
 | `'tuplet`           | Tuplet number U+E880-U+E889
 | `'fingering`        | Fingering U+ED10-U+ED15, U+ED24-U+ED27
 | `'fingering-italic` | Fingering italic U+ED80-U+ED89
+| `'clef-modifier`    | Clef modifier U+E07D, U+E07E or `'fingering-italic` (*)
 | `'fbass`            | Figured bass U+EA50 .. U+EA61
 | `'func`             | Function theory U+EA70-U+EA79
-| `'string`           | Guitar string U+E833-U+E83C, U+E84A-U+E84D (*)
-| `'scale`            | Scale degree U+EF00-U+EF08 (*)
-| `'sans`             | Calls `\sans`
-| `'serif`            | Calls `\roman` in LilyPond 2.24, else `\serif`
-| `'typewriter`       | Calls `\typewriter`
+| `'string`           | Guitar string U+E833-U+E83C, U+E84A-U+E84D or `'sans` (*)
+| `'scale`            | Scale degree U+EF00-U+EF08 or `'sans` (*)
+
+
+## \\ekm-with-parens
+
+```lilypond
+\ekm-with-parens USE-STYLE STYLE ARG
+```
+Draw markup ARG with parenthesis symbols according to USE-STYLE (a symbol)
+and STYLE (a symbol).
+
+A USE-STYLE can draw parenthesis symbols from another style (*)
+which can be overridden with property `fall-back-style`.
+
+Used property:
+- `fall-back-style` ('())
+
+| USE-STYLE |  |
+|-----------|-----------|
+| `'default`          | Uses a LilyPond font, see [\\ekm-lily](#ekm-lily)
+| `'sans`             | -''-
+| `'serif`            | -''-
+| `'typewriter`       | -''-
+| `'dynamic`          | Basic Latin symbols with padding
+| `'hairpin`          | U+E542-U+E545
+| `'clef-modifier`    | `'fingering-italic` (*)
+| `'fingering`        | U+ED28-U+ED2B
+| `'fingering-italic` | U+ED8A-U+ED8D
+| `'time`             | U+E092-U+E093, U+EC82-U+EC83
+| `'chord`            | U+E875-U+E878
+| `'fbass`            | U+EA68-U+EA6B
+| `'func`             | U+EA8F-U+EA94
+| `'notehead`         | U+E0F5-U+E0F6
+| `'accidental`       | U+E26A-U+E26D
+
+| STYLE |  |
+|-------|-----------|
+| `'default`        | `(  )`
+| `'parens`         | `(  )`
+| `'parenthesized`  | `(  )`
+| `'bracket`        | `[  ]`
+| `'bracketed`      | `[  ]`
+| `'brace`          | `{  }`
+| `'angle`          | `<  >`
+
+
+## \\ekm-lily
+
+```lilypond
+\ekm-lily EXTEXT STYLE
+```
+Draw [EXTEXT](Extended-Text) with a LilyPond font according to STYLE (a symbol).
+
+> EXTEXT can be a code point, markup, or `#f`.
+> A list of one or more code points or font features is not supported.
+
+| STYLE |  |
+|-------|-------|
+| `'default`    | Calls `\simple`
+| `'sans`       | Calls `\sans`
+| `'serif`      | Calls `\roman` in LilyPond 2.24, else `\serif`
+| `'typewriter` | Calls `\typewriter`
 
 
 ## \\ekm-def
