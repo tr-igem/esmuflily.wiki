@@ -273,8 +273,8 @@ Used properties:
 Draw markup ARG with parentheses according to USE-STYLE (a symbol)
 and STYLE (a symbol).
 
-A USE-STYLE can draw parenthesis symbols from another style (*)
-which can be overridden with property `fall-back-style`.
+If a USE-STYLE draws symbols from another style (*),
+this can be overridden with property `fall-back-style`.
 
 Used property:
 - `fall-back-style` ('())
