@@ -3,7 +3,7 @@ Some commands accept an EXTEXT value, or a pair or list of EXTEXT values.
 EXTEXT can be:
 
 - A single code point (integer).
-  Calls `\ekm-char`.
+  Calls [\\ekm-char](Basic-Markup-Commands#ekm-char).
 
   ```lilypond
   #xE046
@@ -18,7 +18,7 @@ EXTEXT can be:
     Any other negative number -N draws the outline with thickness N
     scaled to the current font size.
 
-  Calls `\ekm-charf`.
+  Calls [\\ekm-charf](Basic-Markup-Commands#ekm-charf).
 
   ```lilypond
   '(#xE242 "salt 2")
@@ -27,7 +27,7 @@ EXTEXT can be:
   ```
 
 - A list of one or more code points.
-  Calls `\ekm-chars`.
+  Calls [\\ekm-chars](Basic-Markup-Commands#ekm-chars).
 
   ```lilypond
   '(#xE262 #xE566 #xEAA6 #xEAA5)
@@ -35,7 +35,8 @@ EXTEXT can be:
 
 - Any markup.
 
-  > The commands `\ekmTremolo` and `\ekmStem`
+  > The commands [\\ekmTremolo](Tremolo-Marks#ekmtremolo)
+  > and [\\ekmStem](Stem-Decorations#ekmstem)
   > interpret some strings as names of symbols.
 
   ```lilypond

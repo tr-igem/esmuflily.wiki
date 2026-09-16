@@ -247,7 +247,7 @@ Used properties:
 
 | STYLE |  |
 |-------|-------------|
-| `'default`          | Uses a LilyPond font, see [\\ekm-lily](#ekm-lily)
+| `'default`          | Uses a LilyPond font, see [\\ekm-lily](#ekm-lily).
 | `'sans`             | -''-
 | `'serif`            | -''-
 | `'typewriter`       | -''-
@@ -270,7 +270,7 @@ Used properties:
 ```lilypond
 \ekm-with-parens USE-STYLE STYLE ARG
 ```
-Draw markup ARG with parenthesis symbols according to USE-STYLE (a symbol)
+Draw markup ARG with parentheses according to USE-STYLE (a symbol)
 and STYLE (a symbol).
 
 A USE-STYLE can draw parenthesis symbols from another style (*)
@@ -281,7 +281,7 @@ Used property:
 
 | USE-STYLE |  |
 |-----------|-----------|
-| `'default`          | Uses a LilyPond font, see [\\ekm-lily](#ekm-lily)
+| `'default`          | Uses a LilyPond font, see [\\ekm-lily](#ekm-lily).
 | `'sans`             | -''-
 | `'serif`            | -''-
 | `'typewriter`       | -''-
@@ -299,24 +299,23 @@ Used property:
 
 | STYLE |  |
 |-------|-----------|
-| `'default`        | `(  )`
-| `'parens`         | `(  )`
-| `'parenthesized`  | `(  )`
-| `'bracket`        | `[  ]`
-| `'bracketed`      | `[  ]`
-| `'brace`          | `{  }`
-| `'angle`          | `<  >`
+| `'default`        | \(…\)
+| `'parens`         | \(…\)
+| `'parenthesized`  | \(…\)
+| `'bracket`        | \[…\]
+| `'bracketed`      | \[…\]
+| `'brace`          | \{…\}
+| `'angle`          | \<…\>
 
 
 ## \\ekm-lily
 
 ```lilypond
-\ekm-lily EXTEXT STYLE
+\ekm-lily STYLE EXTEXT
 ```
 Draw [EXTEXT](Extended-Text) with a LilyPond font according to STYLE (a symbol).
 
-> EXTEXT can be a code point, markup, or `#f`.
-> A list of one or more code points or font features is not supported.
+> This command cannot draw [paths](Fonts#drawing-paths).
 
 | STYLE |  |
 |-------|-------|

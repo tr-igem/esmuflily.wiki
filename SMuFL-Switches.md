@@ -29,6 +29,7 @@ Any other symbol except the following is silently ignored.
 | `segno`         | [Segno bar lines](Colon-and-Segno-Bar-Lines)
 | `clef`          | [Clefs and clef modifiers](Clefs)
 | `time`          | [Time signatures](Time-Signatures)
+| `metronome`     | [Metronome marks](Metronome-Marks)
 | `notehead`      | [Note heads](Note-Heads)
 | `dot`           | [Augmentation dots](Augmentation-Dots)
 | `flag`          | [Flags and grace note slashes](Flags-and-Grace-Note-Slashes)

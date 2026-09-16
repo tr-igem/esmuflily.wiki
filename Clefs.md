@@ -42,6 +42,27 @@ Draw SMuFL clefs and clef modifiers.
  
 
 
+## Change clefs
+
+They are drawn either with a special glyph
+or with the normal glyph but smaller.
+The relative font size for change clefs can be set with:
+```lilypond
+#(set! ekm:clef-change-font-size '(SPECIAL-SIZE . NORMAL-SIZE))
+```
+The standard value is `(1.5 . -2)`.
+
+| | |
+|-|-|
+| `"G"` | gClefChange |
+| `"F"` | fClefChange |
+| `"C"` | cClefChange |
+
+![Change clefs: G F C](images/clefs-change.svg)
+
+ 
+
+
 ## Clef modifiers
 
 ```lilypond
@@ -68,23 +89,37 @@ special symbols.
 | `"15"` | clef15 |
 
 
-## Change clefs
+## Examples
 
-They are drawn either with a special glyph
-or with the normal glyph but smaller.
-The relative font size for change clefs can be set with:
 ```lilypond
-#(set! ekm:clef-change-font-size '(SPECIAL-SIZE . NORMAL-SIZE))
+\new Staff \with {
+  \ekmSmuflOn #'clef
+}
+\fixed c' {
+  \ekmLigaClefsOn
+
+  \clef "treble_3"
+  c'1
+
+  \cueClef "treble^6"
+  c'1
+
+  \cueClef "bass^8"
+  c1
+
+  \cueClefUnset
+  c'1
+
+  \clef "treble^6"
+  c'1
+
+  \clef "bass^8"
+  c1
+}
 ```
-The standard value is `(1.5 . -2)`.
+![Clef modifiers examples](images/clef-modifiers-examples.svg)
 
-| | |
-|-|-|
-| `"G"` | gClefChange |
-| `"F"` | fClefChange |
-| `"C"` | cClefChange |
-
-![Change clefs: G F C](images/clefs-change.svg)
+ 
 
 
 Clef Markup
@@ -127,5 +162,5 @@ and STYLE (a symbol) as markup.
 | STYLE |  |
 |-------|-----------|
 | `'default`        | No parentheses
-| `'parenthesized`  | `(  )`
-| `'bracketed`      | `[  ]`
+| `'parenthesized`  | \(…\)
+| `'bracketed`      | \[…\]

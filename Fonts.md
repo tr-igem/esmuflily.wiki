@@ -52,6 +52,9 @@ and the side-bearing of the trill span segments, so they do not overlap.
 
   ![Drawing paths examples](images/fonts-drawing-paths.svg)
 
-> The [markup commands](Basic-Markup-Commands) `\ekm-charf` and `\ekm-str`
+> The markup commands [\\ekm-charf](Basic-Markup-Commands#ekm-charf)
+> and [\\ekm-str](Basic-Markup-Commands#ekm-str)
 > can draw paths independent of this global setting,
 > but still require `ekm-path-stencil`.
+
+> The markup command [\\ekm-lily](Basic-Markup-Commands#ekm-lily) cannot draw paths.

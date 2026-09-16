@@ -15,6 +15,7 @@
   - [Colon and Segno Bar Lines](Colon-and-Segno-Bar-Lines)
   - [Clefs](Clefs)
   - [Time Signatures](Time-Signatures)
+  - [Metronome Marks](Metronome-Marks)
   - [Note Heads](Note-Heads)
   - [Augmentation Dots](Augmentation-Dots)
   - [Flags and Grace Note Slashes](Flags-and-Grace-Note-Slashes)

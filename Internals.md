@@ -1957,8 +1957,8 @@ a markup procedure.
   Symbol for NUMBER (not digit).
 
 - PROC (procedure):
-  Markup procedure applied on the decimal digit string (from `number->string`)
-  of the specified number.
+  Markup procedure called (PROC STYLE NUM) where NUM is the decimal digit
+  string of the specified number.
   STYLE `default` uses `\ekm-lily` to draw with LilyPond fonts.
 
 - FALL-BACK-STYLE (symbol):
@@ -1966,8 +1966,8 @@ a markup procedure.
   the specified number.
 
 - FALL-BACK-PROC (procedure):
-  Markup procedure applied on the result of a recursive `\ekm-number`
-  with the FALL-BACK-STYLE, or `identity`.
+  Markup procedure called (FALL-BACK-PROC NUM) where NUM is the result
+  of a recursive `\ekm-number` with FALL-BACK-STYLE.
 
 
 ### Signs in numbers
@@ -2056,8 +2056,8 @@ with a markup procedure.
   Style to be used instead of STYLE.
 
 - FALL-BACK-PROC (procedure):
-  Markup procedure applied on the symbols of the FALL-BACK-STYLE,
-  or `ekm:identity`.
+  Markup procedure called (FALL-BACK-PROC STYLE SYMBOL) where SYMBOL is
+  the left or right parenthesis symbol of FALL-BACK-STYLE.
   STYLE `default` uses `\ekm-lily` to draw with LilyPond fonts.
 
 
