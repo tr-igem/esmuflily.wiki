@@ -842,7 +842,8 @@ modifier, or a ligated clef including the modifier, either precomposed
 or combined with the modifier. The latter is either a special symbol
 for ligating, else the pure clef symbol.
 
-A new font-specific clef can be added to LilyPond's list of supported clefs.
+A new font-specific clef can be added to LilyPond's list of supported clefs,
+where:
 
 - A NAME with the prefix "clefs." or "_" (ligated clef) is ignored.
 - It requires position data. Default is 0, 0, 0.
@@ -887,22 +888,25 @@ A new font-specific clef can be added to LilyPond's list of supported clefs.
   - CLEF-MAIN
   - (CLEF-MAIN MODIFIER-DOWN MODIFIER-UP)
   - (CLEF-MAIN CLEF-POSITION TRANSPOSITION C0-POSITION MODIFIER-DOWN MODIFIER-UP)
+  - #f
+
+  `#f` draws the pure clef symbol if CLEF-MAIN is a ligated clef,
+  else the empty stencil.
 
 - MODIFIER-DOWN, MODIFIER-UP:
 
-  - (MODIFIER-X MODIFIER-X-OFFSET MODIFIER-Y-OFFSET)
+  - (MODIFIER-X-ALIGN MODIFIER-Y-ALIGN MODIFIER-X-OFFSET MODIFIER-Y-OFFSET)
 
-- MODIFIER-X (number):
-  The X alignment of the modifier (CENTER, LEFT, RIGHT).
-  Default is CENTER (0).
+  Default is `(CENTER UP 0 0)` for MODIFIER-DOWN,
+  and `(CENTER DOWN 0 0)` for MODIFIER-UP.
 
-  The Y alignment is UP for modifier transposition < 0, else DOWN.
+- MODIFIER-X-ALIGN, MODIFIER-Y-ALIGN (number):
+  The self-alignment of the modifier.
 
 - MODIFIER-X-OFFSET, MODIFIER-Y-OFFSET (number):
   Offset of the modifier relative to the clef's bottom edge
-  (for MODIFIER-DOWN) or top edge (for MODIFIER-UP),
+  for MODIFIER-DOWN or top edge for MODIFIER-UP,
   in units of half the clef’s width and height, respectively.
-  Default is 0, 0.
 
 - CLEF-POSITION, TRANSPOSITION, C0-POSITION (integer):
   Position data for a new clef. Default is 0, 0, 0.
