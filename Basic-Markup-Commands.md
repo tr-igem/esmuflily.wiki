@@ -13,6 +13,8 @@ Used properties:
 - `font-size` (0)
 - `font-name` (ekm:font-name)
 
+ 
+
 
 ## \\ekm-charf
 
@@ -51,6 +53,8 @@ Examples:
   ```
   ![ekm-charf examples](images/basic-markup-commands-ekm-charf.svg)
 
+ 
+
 
 ## \\ekm-str
 
@@ -63,6 +67,8 @@ independent of [globally drawing paths](Fonts).
 Used properties:
 - `font-size` (0)
 - `font-name` (ekm:font-name)
+
+ 
 
 
 ## \\ekm-chars
@@ -89,6 +95,8 @@ Examples:
   ```
   ![ekm-chars examples](images/basic-markup-commands-ekm-chars.svg)
 
+ 
+
 
 ## \\ekm-text
 
@@ -114,6 +122,8 @@ Examples:
   \ekm-text #'(#xE260 #xE2B4 #xE2B2)
   ```
 
+ 
+
 
 ## \\ekm-concat
 
@@ -122,6 +132,8 @@ Examples:
 ```
 Draw the [EXTEXTs](Extended-Text) in the list
 stacked in a line without padding.
+
+ 
 
 
 ## \\ekm-line
@@ -148,6 +160,8 @@ Examples:
   ```
   ![ekm-line examples](images/basic-markup-commands-ekm-line.svg)
 
+ 
+
 
 ## \\ekm-join-line
 
@@ -160,6 +174,8 @@ Draw the markups in the list ARGS with the markup SEPARATOR in between
 Used properties:
 - `word-space`
 - `text-direction`
+
+ 
 
 
 ## \\ekm-combine
@@ -179,6 +195,8 @@ Examples:
   ```
   ![ekm-combine examples](images/basic-markup-commands-ekm-combine.svg)
 
+ 
+
 
 ## \\ekm-cchar
 
@@ -188,6 +206,8 @@ Examples:
 Draw the glyph of CODEPOINT,
 centered horizontally if CENTER is `CX` or `CXY`,
 and vertically if CENTER is `CY` or `CXY`.
+
+ 
 
 
 ## \\ekm-ctext
@@ -200,6 +220,8 @@ Draw [EXTEXT](Extended-Text) centered like `\ekm-cchar`.
 If CENTER is `STEMCX` or `STEMCXY` (intended to draw symbols on stem) then:
 - a list of code points is centered only horizontally.
 - a single code point (possibly with font features) is never centered.
+
+ 
 
 
 ## \\ekm-number
@@ -264,6 +286,8 @@ Used properties:
 | `'string`           | Guitar string U+E833-U+E83C, U+E84A-U+E84D or `'sans` (*)
 | `'scale`            | Scale degree U+EF00-U+EF08 or `'sans` (*)
 
+ 
+
 
 ## \\ekm-with-parens
 
@@ -285,17 +309,17 @@ Used property:
 | `'sans`             | -''-
 | `'serif`            | -''-
 | `'typewriter`       | -''-
-| `'dynamic`          | Basic Latin symbols with padding
-| `'hairpin`          | U+E542-U+E545
-| `'clef-modifier`    | `'fingering-italic` (*)
-| `'fingering`        | U+ED28-U+ED2B
-| `'fingering-italic` | U+ED8A-U+ED8D
-| `'time`             | U+E092-U+E093, U+EC82-U+EC83
-| `'chord`            | U+E875-U+E878
-| `'fbass`            | U+EA68-U+EA6B
-| `'func`             | U+EA8F-U+EA94
-| `'notehead`         | U+E0F5-U+E0F6
-| `'accidental`       | U+E26A-U+E26D
+| `'dynamic`          | Dynamic mark, draws Basic Latin with padding
+| `'hairpin`          | Dynamic hairpin U+E542-U+E545
+| `'clef-modifier`    | Clef modifier, draws `'fingering-italic` (*)
+| `'fingering`        | Fingering U+ED28-U+ED2B
+| `'fingering-italic` | Fingering italic U+ED8A-U+ED8D
+| `'time`             | Time signature U+E092-U+E093, U+EC82-U+EC83
+| `'chord`            | Chord symbol U+E875-U+E878
+| `'fbass`            | Figured bass U+EA68-U+EA6B
+| `'func`             | Function theory U+EA8F-U+EA94
+| `'notehead`         | Note head U+E0F5-U+E0F6
+| `'accidental`       | Accidental U+E26A-U+E26D
 
 | STYLE |  |
 |-------|-----------|
@@ -306,6 +330,8 @@ Used property:
 | `'bracketed`      | \[…\]
 | `'brace`          | \{…\}
 | `'angle`          | \<…\>
+
+ 
 
 
 ## \\ekm-lily
@@ -323,6 +349,8 @@ Draw [EXTEXT](Extended-Text) with a LilyPond font according to STYLE (a symbol).
 | `'sans`       | Calls `\sans`
 | `'serif`      | Calls `\roman` in LilyPond 2.24, else `\serif`
 | `'typewriter` | Calls `\typewriter`
+
+ 
 
 
 ## \\ekm-def
@@ -364,6 +392,8 @@ Examples:
   ```
   ![ekm-def examples](images/basic-markup-commands-ekm-def.svg)
 
+ 
+
 
 ## \\ekm-label
 
@@ -392,14 +422,15 @@ Examples:
   ```
   ![ekm-label examples](images/basic-markup-commands-ekm-label.svg)
 
+ 
+
 
 ## \\ekm-orient
 
 ```lilypond
 \ekm-orient TYPE STYLE ORIENTATION
 ```
-Draw the symbol of TYPE and STYLE according to [ORIENTATION](Orientation)
-as markup.
+Draw the symbol of TYPE and STYLE according to [ORIENTATION](Orientation).
 
 Examples:
 - ```lilypond
@@ -409,13 +440,15 @@ Examples:
   \ekm-orient #'beater #'timpani-medium #NE
   ```
 
+ 
+
 
 ## \\ekm-script
 
 ```lilypond
 \ekm-script STYLE DIRECTION
 ```
-Draw the musical symbol of TYPE and STYLE according to DIRECTION as markup,
+Draw the musical symbol of TYPE and STYLE according to DIRECTION,
 where TYPE is:
 - `'script` if STYLE is a string.
 - `'spanner` and the edge symbol of the spanner is drawn if STYLE is a symbol.
@@ -429,3 +462,21 @@ Examples:
 - ```lilypond
   \ekm-script #'trill #UP
   ```
+
+ 
+
+
+## \\ekm-toe-heel-tie
+
+```lilypond
+\ekm-toe-heel-tie LEFT RIGHT
+```
+Draw a toe-heel substitute with the [EXTEXTs](Extended-Text) LEFT and RIGHT,
+and `x-padding`, and a tie.
+
+The tie is either a given symbol, or it is drawn with `\tie` and the
+related properties (`shorten-pair`, `height-limit`, `thickness`, `offset`).
+
+Used properties:
+- `direction` (1)
+- `x-padding` (0)

@@ -1,12 +1,11 @@
 ```lilypond
 \ekmSmuflOn #'fingering
 ```
-Draw SMuFL fingering instructions specified with a digit or with `\finger`,
-as well as right-hand fingerings specified with `\rightHandFinger`,
-both using `\ekm-finger`.
+Draw SMuFL fingering instructions specified with a digit, with `\finger`,
+or with `\thumb`, as well as right-hand fingerings specified with
+`\rightHandFinger`, all using `\ekm-finger`.
 
-> The `\thumb` command always produces normal LilyPond output.
-> Use `\finger "th"` to draw the corresponding SMuFL glyph.
+`\thumb` is equivalent to `\finger "th"`.
 
 
 ## \\ekm-finger
@@ -57,15 +56,15 @@ for fingering digits.
 ## \\ekmPlayWith
 
 ```lilypond
-\ekmPlayWith HAND START MUSIC
+\ekmPlayWith HAND DIR MUSIC
 ```
 Draw the symbol for the fingering token `R`, `RE`, `L`, or `LE`
 (see above) alongside the notes in MUSIC.
 
 HAND is `RIGHT` or `LEFT`.
 
-START is `#t` for the start symbol placed to the left,
-or `#f` for the end symbol placed to the right.
+DIR is `START` (`LEFT`) for the start symbol placed to the left,
+or `STOP` (`RIGHT`) for the end symbol placed to the right.
 
 
 ## Examples
@@ -84,10 +83,10 @@ or `#f` for the end symbol placed to the right.
   g \rightHandFinger #3
   c \rightHandFinger #4
 
-  \ekmPlayWith #RIGHT ##t c
-  \ekmPlayWith #RIGHT ##f g
-  \ekmPlayWith #LEFT ##t c
-  \ekmPlayWith #LEFT ##f g
+  \ekmPlayWith #RIGHT #START c
+  \ekmPlayWith #RIGHT #STOP g
+  \ekmPlayWith #LEFT #START c
+  \ekmPlayWith #LEFT #STOP g
 }
 ```
 ![Fingering instructions examples](images/fingering-instructions-examples.svg)

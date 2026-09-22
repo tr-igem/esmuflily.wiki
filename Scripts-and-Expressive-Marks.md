@@ -104,6 +104,24 @@ Produces LilyPond output if `script` [switch](SMuFL-Switches) is off.
 
  
 
+| Toe-Heel substitutes | |
+|-|-|
+| `\rtoeheel` | keyboardPedalToe2 |
+|  | keyboardPedalHeel2 |
+| `\ltoeheel` | keyboardPedalToe1 |
+|  | keyboardPedalHeel1 |
+| `\rheeltoe` | keyboardPedalHeel2 |
+|  | keyboardPedalToe2 |
+| `\lheeltoe` | keyboardPedalHeel1 |
+|  | keyboardPedalToe1 |
+| `\tweak toe-heel-style #'standard …` | |
+| `\rtoeheel` | keyboardPedalToeToHeel |
+| `\rheeltoe` | keyboardPedalHeelToToe |
+
+![Scripts toe heel substitutes: rtoeheel ltoeheel rheeltoe lheeltoe](images/scripts-toe-heel.svg)
+
+ 
+
 | Fermatas and Repeat signs | |
 |-|-|
 | `\fermata` | fermataAbove |

@@ -814,6 +814,8 @@ Used by the commands `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
 
   - (NAME SYMBOL . KERNING)
   - (TOE-HEEL-STYLES . PRECOMPOSED)
+  - (tie TIE)
+  - (tie TIE-DOWN . TIE-UP)
 
 - NAME (symbol):
   toe, vartoe, varheel, heel, heelcircle
@@ -827,11 +829,30 @@ Used by the commands `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
   0 for heelcircle.
 
 - TOE-HEEL-STYLES (list):
-  The elements are entries (pairs) from the `toe-heel-styles` table,
-  e.g. `(heel . ,UP)`.
+
+  - ((ARTICULATION . DIRECTION) ...)
+
+  The elements are entries from LilyPond's `toe-heel-styles` table.
 
 - PRECOMPOSED (EXTEXT):
-  Combined toe-heel symbol.
+  Precomposed toe-heel symbol.
+
+- TIE:
+
+  - TIE-SYMBOL
+  - TIE-PROPERTIES
+
+- TIE-SYMBOL (EXTEXT):
+  Tie symbol for combined toe-heel symbols.
+
+- TIE-PROPERTIES (list):
+
+  - (draw SHORTEN-PAIR HEIGHT-LIMIT THICKNESS OFFSET)
+
+- SHORTEN-PAIR (pair), HEIGHT-LIMIT (number), THICKNESS (number),
+  OFFSET (number):
+  Properties to draw a tie for combined toe-heel symbols. See `\tie`.
+  Default is '(0.85 . 0.85), 1.5, 1.5, 2.5.
 
 
 Clefs
