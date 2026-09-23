@@ -65,6 +65,7 @@ A numerator can contain nested fractions for the SMuFL precomposed glyphs.
 If specified in a pair, e.g. `(1 . 1/2)`, this is treated
 as a single number without a plus sign.
 
+> [!WARNING]
 > This function is deprecated and should be used only with
 > LilyPond prior to 2.26.
 > The Scheme syntax of TIME-SIGNATURE, the style of nested fractions,

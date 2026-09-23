@@ -10,13 +10,20 @@ or with the command line option
 -dekmfont=FONT
 ```
 
-Note that both, Esmuflily and [Ekmelily](https://github.com/tr-igem/ekmelily)
-select a font that way. \
+Both, Esmuflily and [Ekmelily](https://github.com/tr-igem/ekmelily)
+select a font that way.
 Separate fonts for graphical objects can be specified
-with the `font-name` property, such as
+with the property `font-name`, such as
 ```lilypond
 \override NoteHead.font-name = #"FONT"
 ```
+
+> [!CAUTION]
+> The property `font-series` is used internally by Esmuflily
+> for SMuFL support in several graphical objects
+> (`NoteHead`, `Script`, `Fingering`, etc.)
+>
+> Do not override it.
 
 
 Drawing paths
@@ -36,7 +43,7 @@ Such a file can be generated with
 See [ekmelos-paths.ily](https://github.com/tr-igem/ekmelos/blob/main/ly/ekmelos-paths.ily).
 for the Ekmelos font.
 
-Note that paths do not support:
+Paths do not support:
 
 - Spaces and other glyphs without a contour.
 - Font features like stylistic alternates and ligatures.

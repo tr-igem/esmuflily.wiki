@@ -35,13 +35,13 @@ EXTEXT can be:
 
 - Any markup.
 
-  > The commands [\\ekmTremolo](Tremolo-Marks#ekmtremolo)
-  > and [\\ekmStem](Stem-Decorations#ekmstem)
-  > interpret some strings as names of symbols.
-
   ```lilypond
   "poco a poco"
   (markup #:box #:ekm-char #xED19)
   ```
+
+  > The commands [\\ekmTremolo](Tremolo-Marks#ekmtremolo)
+  > and [\\ekmStem](Stem-Decorations#ekmstem)
+  > interpret some strings as names of symbols.
 
 - `#f` which draws the empty-stencil.

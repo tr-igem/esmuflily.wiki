@@ -341,14 +341,14 @@ Used property:
 ```
 Draw [EXTEXT](Extended-Text) with a LilyPond font according to STYLE (a symbol).
 
-> This command cannot draw [paths](Fonts#drawing-paths).
-
 | STYLE |  |
 |-------|-------|
 | `'default`    | Calls `\simple`
 | `'sans`       | Calls `\sans`
 | `'serif`      | Calls `\roman` in LilyPond 2.24, else `\serif`
 | `'typewriter` | Calls `\typewriter`
+
+> This command cannot draw [paths](Fonts#drawing-paths).
 
  
 

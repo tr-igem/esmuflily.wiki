@@ -32,22 +32,15 @@ Esmuflily maintains the musical symbols in hierarchical categories:
 
 ### Examples
 
-- noteheadXHalf (U+E0A8) is associated with
-  type `notehead`, style `cross`, and duration log `1`.
+- flag8thUp (U+E240) has
+  type `'flag`, style `'default`, duration log `3`, and direction `UP`.
 
-- flag8thUp (U+E240) is associated with
-  type `flag`, style `default`, duration log `3`, and direction `UP`.
-
-- keyboardPedalSost (U+E659) is associated with
-  type `pedal`, and token `"Sost."`.
+- keyboardPedalSost (U+E659) has
+  type `'pedal`, and token `"Sost."`.
 
 
 Customize musical symbols
 -------------------------
-
-> All musical symbols are assembled in a single internal table.
-
-> The style `ekm` is reserved for special purpose.
 
 ```lilypond
 \ekmMergeType TYPE TABLE
@@ -61,3 +54,7 @@ See [Internals](Internals) for all types and the table structure.
 If TYPE is `'defaults` or `'glyphs`,
 TABLE is merged into the respective metadata table.
 See [Internals of Metadata](Internals-of-Metadata).
+
+> All musical symbols are assembled in a single internal table.
+
+> The style `ekm` is reserved for special purpose.
