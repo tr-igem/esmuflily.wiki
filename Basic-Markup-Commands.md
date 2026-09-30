@@ -341,12 +341,12 @@ Used property:
 ```
 Draw [EXTEXT](Extended-Text) with a LilyPond font according to STYLE (a symbol).
 
-| STYLE |  |
-|-------|-------|
-| `'default`    | Calls `\simple`
-| `'sans`       | Calls `\sans`
-| `'serif`      | Calls `\roman` in LilyPond 2.24, else `\serif`
-| `'typewriter` | Calls `\typewriter`
+| STYLE         | Draw with |
+|---------------|-----------|
+| `'default`    | `\simple`
+| `'sans`       | `\sans`
+| `'serif`      | `\serif`, or `\roman` in LilyPond 2.24
+| `'typewriter` | `\typewriter`
 
 > This command cannot draw [paths](Fonts#drawing-paths).
 
@@ -480,3 +480,7 @@ related properties (`shorten-pair`, `height-limit`, `thickness`, `offset`).
 Used properties:
 - `direction` (1)
 - `x-padding` (0)
+- `shorten-pair` ((0 . 0))
+- `height-limit` (0.7)
+- `thickness` (1)
+- `offset` (2)

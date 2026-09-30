@@ -84,7 +84,7 @@ special symbols.
 ```
 Set a mode for the subsequent normal, change, and cue clefs.
 
-MODE is one of:
+MODE:
 
 - `'liga`
 
@@ -195,7 +195,7 @@ Clef Markup
 Draw a clef with or without a modifier according to NAME (a string)
 and MODE (a symbol) as markup.
 
-NAME is one of:
+NAME:
 
 - GLYPHNAME \[ _change \]
 - GLYPHNAME_TRANSPOSITION_STYLE \[ _change \]

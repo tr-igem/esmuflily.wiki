@@ -4,10 +4,6 @@
 Draw SMuFL string number indications specified with `\NUMBER`,
 using `\ekm-string-number`.
 
-> `\romanStringNumbers` overrides the SMuFL switch
-> so that reverting with `\arabicStringNumbers`
-> produces normal LilyPond output.
-
 
 ## \\ekm-string-number
 
@@ -21,8 +17,9 @@ For a number or a string representing a number, either the precomposed symbol
 or the number according to `style` with a circle around is drawn.
 Any other string, e.g. a Roman numeral, is drawn in italic style.
 
-Used property:
+Used properties:
 - `style` ('sans), any number style except `'string`.
+- `size` (0) relative to the font size for numbers.
 
 See [\\ekm-number](Basic-Markup-Commands#ekm-number)
 for string number (guitar string) symbols and for number styles.

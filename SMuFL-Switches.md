@@ -53,8 +53,9 @@ Any other symbol except the following is silently ignored.
 
 ## Example
 
-Demonstrates possible places for SMuFL switches:
+Demonstrates possible places for SMuFL switches:\
 a `\with` block, a `\layout` block, and in the music stream.
+
 Note that `\ekmTremolo` works independent of the `tremolo` switch
 which is turned on after that.
 
