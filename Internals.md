@@ -3,6 +3,14 @@ Description of the internal tables used in Esmuflily.
 The musical symbols supported by Esmuflily are SMuFL-compliant glyphs
 given with their Unicode code point.
 
+- [Table structures](#table-structures)
+- [Metadata](#metadata)
+- [Types](#types)
+
+
+Table structures
+----------------
+
 All symbols are assembled in a single internal table `ekm:types`
 arranged according to their type (usage).
 Most of the types correspond to LilyPond's graphical objects,
@@ -19,10 +27,6 @@ An external table can be:
 - in a font-specific file "types-FNAME.scm".
 - in the file "types-template.scm".
 - specified for a single type with the command `\ekmMergeType`.
-
-
-Table structures
-----------------
 
 The table `ekm:types` is an alist of type tables, each containing
 an alist of style tables, each defining related musical symbols,
@@ -342,57 +346,57 @@ to `#t` for subsequent calls.
 Types
 -----
 
-| Type        | Str. | Form | Description |
+| Type        | Str. | Form |  |
 |-------------|------|------|-------------|
-| notehead    | S    | Y    | Note heads
-| cluster     | S    | Y    | Note clusters
-| note        | S    | Y    | Precomposed notes
-| rhythm      | T    | M    | Rhythmic patterns (short, long)
-| flag        | S    | Y    | Flags
-| rest        | S    | M    | Rests (normal, ledgered)
-| mmrest      | S    | X    | Multi-measure rests
-| dot         | S    | N    | Augmentation dots
-| script      | I    | Y    | Scripts, Expressive marks
-| toeheel     | I    | N    | Toe-heel substitutes
-| clef        | I    | M    | Clefs (normal, change)
-| time        | I    | N    | Special time/cadenza signatures
-| colon       | I    | N    | Colon bar glyphs and lines
-| segno       | I    | N    | Segno bar glyphs and lines
-| barline     | I    | N    | Staff dividers
-| separator   | L    | N    | System separator marks
-| dynamic     | T    | N    | Dynamics
-| systemstart | L    | X    | System start delimiter
-| spanner     | S    | X,W  | Multi-segment spanner
-| fingering   | T    | M    | Fingering (normal, italic)
-| pedal       | T    | N    | Piano pedals
-| harp        | T    | N    | Harp pedals
-| ottava      | T    | N    | Ottavation
-| ottavation  | S    | Y    | Ottavation styles
-| tuplet      | I    | N    | Tuplet number special symbols
-| tremolo     | S    | N    | Tremolo marks
-| stem        | I    | N    | Stem decorations
-| grace       | S    | Y    | Grace note slash
-| lv          | L    | Y    | Laissez vibrer
-| arpeggio    | S    | Y    | Arpeggios
-| percent     | I    | N    | Percent repeats
-| fret        | I    | M    | Fret diagrams
-| accordion   | S    | N    | Accordion registers
-| brass       | S    | Y    | Falls and doits
-| fbass       | I    | N    | Figured bass
-| fbass-acc   | I    | N    | Figured bass accidentals
-| lyric       | I    | N    | Lyrics
-| chord       | I    | M    | Chord name symbols (normal, super)
-| analytics   | T    | N    | Analytics
-| func        | T    | N    | Function theory
-| arrow       | O    | N    | Arrows and arrow heads
-| beater      | O    | N    | Percussion beaters
-| level       | S,L  | N,M  | Level display (empty, thumb)
-| misc        | I    | X,N  | Miscellaneous symbols
-| number      | S    | N    | Numbers
+| notehead    | S    | Y    | [Note heads](#note-heads)
+| cluster     | S    | Y    | [Note clusters](#note-clusters)
+| note        | S    | Y    | [Precomposed notes](#precomposed-notes)
+| rhythm      | T    | M    | [Rhythmic patterns](#rhythmic-patterns) (short, long)
+| flag        | S    | Y    | [Flags](#flags)
+| rest        | S    | M    | [Rests](#rests) (normal, ledgered)
+| mmrest      | S    | X    | [Multi-measure rests](#multi-measure-rests)
+| dot         | S    | N    | [Augmentation dots](#augmentation-dots)
+| script      | I    | Y    | [Scripts](#scripts)
+| toeheel     | I    | N    | [Toe-heel substitutes](#toe-heel-substitutes)
+| clef        | I    | M    | [Clefs](#clefs) (normal, change)
+| time        | I    | N    | [Time signatures](#time-signatures)
+| colon       | I    | N    | [Colon bar lines](#bar-lines)
+| segno       | I    | N    | [Segno bar lines](#bar-lines)
+| barline     | I    | N    | [Staff dividers](#staff-dividers)
+| separator   | L    | N    | [System separators](#system-separators)
+| dynamic     | T    | N    | [Dynamics](#dynamics)
+| systemstart | L    | X    | [System start delimiters](#system-start-delimiters)
+| spanner     | S    | X,W  | [Multi-segment spanners](#multi-segment-spanners)
+| fingering   | T    | M    | [Fingering](#fingering) (normal, italic)
+| pedal       | T    | N    | [Piano pedals](#piano-pedals)
+| harp        | T    | N    | [Harp pedals](#harp-pedals)
+| ottava      | T    | N    | [Ottavation](#ottavation)
+| ottavation  | S    | Y    | [Ottavation](#ottavation) styles
+| tuplet      | I    | N    | [Tuplet numbers](#tuplet-numbers)
+| tremolo     | S    | N    | [Tremolo marks](#tremolo-marks)
+| stem        | I    | N    | [Stem decorations](#stem-decorations)
+| grace       | S    | Y    | [Grace note slashes](#grace-note-slashes)
+| lv          | L    | Y    | [Laissez vibrer](#laissez-vibrer)
+| arpeggio    | S    | Y    | [Arpeggios](#arpeggios)
+| percent     | I    | N    | [Percent repeats](#percent-repeats)
+| fret        | I    | M    | [Fret diagrams](#fret-diagrams)
+| accordion   | S    | N    | [Accordion registers](#accordion-registers)
+| brass       | S    | Y    | [Falls and doits](#falls-and-doits)
+| fbass       | I    | N    | [Figured bass](#figured-bass)
+| fbass-acc   | I    | N    | [Figured bass](#figured-bass) accidentals
+| lyric       | I    | N    | [Lyrics](#lyrics)
+| chord       | I    | M    | [Chord names](#chord-names) (normal, super)
+| analytics   | T    | N    | [Analytics](#analytics)
+| func        | T    | N    | [Function theory](#function-theory)
+| arrow       | O    | N    | [Arrows](#arrows)
+| beater      | O    | N    | [Percussion](#percussion)
+| level       | S,L  | N,M  | [Level display](#level-display) (empty, thumb)
+| misc        | I    | X,N  | [Miscellaneous symbols](#miscellaneous)
+| number      | S    | N    | [Numbers](#numbers)
 | sign        | S    | N    | Signs in numbers
 | fraction    | S    | N    | Precomposed fractions
-| parens      | S    | X    | Parentheses
-| shared      | T    | N    | Shared token table
+| parens      | S    | X    | [Parentheses](#parentheses)
+| shared      | T    | N    | Space tokens
 
 ### Structure of the table(s) in a type table
 
@@ -504,7 +508,8 @@ stem-attach-down = (dx . dy)
 Note clusters
 -------------
 
-Implements Henry Cowell's clusters.
+A Henry Cowell's cluster is drawn with the music function
+`\ekmMakeClusters` instead of a chord.
 
 ```scheme
 (cluster
@@ -529,13 +534,13 @@ Implements Henry Cowell's clusters.
 
 - SYMBOL:
 
-  - (NH-1 NH-2 NH-3 NH-TOP NH-MID NH-BOTTOM STEM-POS)
+  - (CLUSTER-1 CLUSTER-2 CLUSTER-3 CLUSTER-SEGMENTS STEM-POS)
 
-- NH-1, NH-2, NH-3 (CP or #f):
+- CLUSTER-1, CLUSTER-2, CLUSTER-3 (CP or #f):
   Note head symbols for unison, second, and third.
 
-- NH-TOP, NH-MID, NH-BOTTOM (CP):
-  Top, middle, and bottom segments for larger intervals.
+- CLUSTER-SEGMENTS (list):
+  [Segments](#segment-bar) for intervals larger than a third.
 
 - STEM-POS (number):
   Added to the `stem-begin-position` property of stem down.
@@ -544,8 +549,8 @@ Implements Henry Cowell's clusters.
 Precomposed notes
 -----------------
 
-Notes consisting of note head, stem, and flags, like SMuFL individual notes
-and metronome marks.
+A precomposed note consists of a note head, a stem, and flags,
+like SMuFL individual notes and metronome marks.
 
 ```scheme
 (note
@@ -583,6 +588,9 @@ and metronome marks.
 
 Rhythmic patterns
 -----------------
+
+A rhythmic pattern is drawn in textual context with the markup command
+`\ekm-rhythm`.
 
 ```scheme
 (rhythm (#t #t
@@ -672,6 +680,8 @@ ekmd:glyphs (
 Rests
 -----
 
+Normal and non-compressed multi-measure rests.
+
 ```scheme
 (rest
   (STYLE
@@ -721,32 +731,20 @@ Rests
 Multi-measure rests
 -------------------
 
+Compressed multi-measure rests.
+
 ```scheme
 (mmrest
-  (STYLE HBAR-MID DRAW HBAR-LEFT . HBAR-RIGHT)
-  (STYLE HBAR-MID DRAW . #f)
+  (STYLE . MMREST-SEGMENTS)
   ...
 )
 ```
 
 - STYLE (symbol):
-  default, ...
+  default
 
-- HBAR-MID (EXTEXT or #f):
-  Middle symbol of horizontal bar.
-
-- DRAW (boolean):
-
-  - `#t` draws one or more middle symbols adjoined in X direction.
-    The symbols are stretched (scaled horizontally) as needed
-    to fit the desired length with a whole number of symbols.
-    This is the default.
-
-  - `#f` draws a horizontal bar with the Y extent of HBAR-MID,
-    or with metadata `hBarThickness` if HBAR-MID is `#f`.
-
-- HBAR-LEFT/RIGHT (EXTEXT):
-  Edge symbol of horizontal bar.
+- MMREST-SEGMENTS (list):
+  [Segments](#segment-bar) of a compressed multi-measure rest.
 
 
 Augmentation dots
@@ -771,8 +769,11 @@ Augmentation dots
   This is used by `\ekm-note-by-number`.
 
 
-Scripts, Expressive marks
--------------------------
+Scripts
+-------
+
+Scripts for expressive marks like articulations, ornamentations,
+performance indications, fermatas, repeat signs, etc.
 
 ```scheme
 (script (#t
@@ -801,7 +802,8 @@ with former Esmuflily.
 Toe-heel substitutes
 --------------------
 
-Used by the commands `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
+A toe-heel substitute is combined with a tie above or below,
+drawn with the music functions `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
 
 ```scheme
 (toeheel (#t
@@ -840,12 +842,12 @@ Used by the commands `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
 - TIE:
 
   - TIE-SYMBOL
-  - TIE-PROPERTIES
+  - TIE-DRAW
 
 - TIE-SYMBOL (EXTEXT):
   Tie symbol for combined toe-heel symbols.
 
-- TIE-PROPERTIES (list):
+- TIE-DRAW:
 
   - (draw SHORTEN-PAIR HEIGHT-LIMIT THICKNESS OFFSET)
 
@@ -858,8 +860,8 @@ Used by the commands `\rtoeheel`, `\ltoeheel`, `\rheeltoe`, `\lheeltoe`.
 Clefs
 -----
 
-A clef is either a pure clef symbol which is drawn separately from the
-modifier, or a ligated clef including the modifier, either precomposed
+A clef is either a pure clef symbol which is drawn separately from
+the modifier, or a ligated clef including the modifier, either precomposed
 or combined with the modifier. The latter is either a special symbol
 for ligating, else the pure clef symbol.
 
@@ -887,6 +889,7 @@ where:
   - "_CLEFNAME_TRANSPOSITION_STYLE"
   - "_CLEFNAME_-1_MODE"
   - "_CLEFNAME_1_MODE"
+  - "__TRANSPOSITION_MODE"
 
 - CLEFNAME:
   clefs.G, clefs.F, clefs.C, semipitched, ...
@@ -900,9 +903,16 @@ where:
   default, parenthesized, bracketed, ...
 
 - MODE:
-  Denotes a clef symbol for ligating with modifiers whose transposition
-  sign is -1 and 1, respectively.
-  `liga` is currently the only value.
+
+  - `liga`, `arrow`:
+    Denotes a clef symbol for ligating with modifiers
+    whose transposition sign is -1 and 1, respectively.
+  - `sorabji`:
+    Denotes a Sorabji octave indicator instead of a usual modifier.
+    CLEFNAME is omitted.
+  - `schaeffer`:
+    Denotes a Schaeffer clef instead of treble or bass.
+    TRANSPOSITION is 0.
 
 - SYMBOL-MAIN:
 
@@ -949,12 +959,14 @@ where:
   Font size of the change clef symbol.
 
 
-Time / Cadenza signatures
--------------------------
+Time signatures
+---------------
+
+Numbers, special symbols, and cadenza signature symbols.
 
 ### Digits
 
-Number table with style `time`.
+[Number table](#numbers) with style `time`.
 
 
 ### Special symbols
@@ -1009,8 +1021,10 @@ Return LIST with sub-fractions replaced by simple fractions required
 for Timing properties.
 
 
-Bar glyphs and Bar lines
-------------------------
+Bar lines
+---------
+
+Symbols for colon and segno bar lines.
 
 ```scheme
 (colon (#t
@@ -1032,13 +1046,13 @@ Bar glyphs and Bar lines
   - (BAR-NAME EOL-NAME BOL-NAME SPAN-NAME)
 
 - NAME (char)
-  Name of a bar glyph. Must be an ASCII character.
+  Name of a bar symbol. Must be an ASCII character.
 
 - BAR (EXTEXT)
-  Bar glyph.
+  Bar symbol.
 
 - SHOW (boolean):
-  `#f` draws an empty glyph with the X-extent of BAR.
+  `#f` draws an empty symbol with the X-extent of BAR.
 
 - SCALE (number or #f):
   Scaling factor for the property `segno-kern`.
@@ -1047,8 +1061,6 @@ Bar glyphs and Bar lines
 - BAR-NAME, EOL-NAME, BOL-NAME, SPAN-NAME (string):
   Name of bar line normal, eol, bol, and span bar.
   `#t` draws BAR-NAME. `#f` draws nothing.
-
-See "scm/bar-line.scm".
 
 
 Staff dividers
@@ -1068,8 +1080,8 @@ Staff dividers
   Staff divider symbol.
 
 
-System separator marks
-----------------------
+System separators
+-----------------
 
 ```scheme
 (separator
@@ -1093,6 +1105,15 @@ System separator marks
 Dynamics
 --------
 
+Absolute dynamic symbols.
+
+This is actually an identifier table, not a token table.
+`\ekm-dynamic` draws either a single symbol for a TOKEN or a concatenation
+of symbols for each letter.
+This is different from the usual interpretation of DEFINITION strings.
+
+See [LSR/Item?id=771](https://lsr.di.unimi.it/LSR/Item?id=771) for `\ekmParensHairpin`.
+
 ```scheme
 (dynamic (#t
   (TOKEN . SYMBOL)
@@ -1104,18 +1125,11 @@ Dynamics
   "p", "m", "f", "r", "s", "z", "n", "mp", ...
 
 - SYMBOL (EXTEXT):
-  Absolute dynamic symbol.
-
-This is actually an identifier table, not a token table.
-`\ekm-dynamic` draws either a single symbol for a TOKEN or a concatenation
-of symbols for each letter.
-This is different from the usual interpretation of DEFINITION strings.
-
-See [LSR/Item?id=771](https://lsr.di.unimi.it/LSR/Item?id=771) for `\ekmParensHairpin`.
+  Dynamic symbol.
 
 
-System start delimiter
-----------------------
+System start delimiters
+-----------------------
 
 The requested height is determined from a `bar-line` delimiter.
 Then, one or more of the following steps are performed to obtain
@@ -1277,8 +1291,10 @@ H   MID   <<           \\   |    |     --    ------    --        --     ---
   `#f` uses the `thickness` property whose default is 0.45 for brackets.
 
 
-Multi-segment spanner
----------------------
+Multi-segment spanners
+----------------------
+
+Text spans and trill spans assembled from multi-segment glyphs.
 
 ```scheme
 (spanner
@@ -1331,10 +1347,10 @@ Fingering
 - TOKEN (string):
   "th", "p", "i", ...
 
+  The fingering symbols p, i, m, a, x are used by the `StrokeFinger` grob.
+
 - SYMBOL (EXTEXT):
   Fingering symbol.
-
-The fingering symbols p, i, m, a, x are used by the `StrokeFinger` grob.
 
 
 Piano pedals
@@ -1410,12 +1426,12 @@ Ottavation
   Ottavation symbol defined as ottava tokens.
 
 
-Tuplet number
--------------
+Tuplet numbers
+--------------
 
 ### Digits
 
-Number table with style `tuplet`.
+[Number table](#numbers) with style `tuplet`.
 
 
 ### Notes
@@ -1437,8 +1453,6 @@ Number table with style `tuplet`.
 
 - SYMBOL (EXTEXT):
   Special tuplet symbol.
-
-See "output-lib.scm".
 
 
 Tremolo marks
@@ -1582,8 +1596,6 @@ Percent repeats
 - SYMBOL (EXTEXT):
   Percent repeat symbol.
 
-See `measure-counter-stencil` in "output-lib.scm".
-
 
 Fret diagrams
 -------------
@@ -1632,6 +1644,8 @@ Fret diagrams
 Accordion registers
 -------------------
 
+The module `(scm accreg)` is not required.
+
 ```scheme
 (accordion
   (ekm
@@ -1648,9 +1662,14 @@ Accordion registers
   Combining accordion dot symbol.
 
 - STYLE (symbol):
-  d (discant), sb (standard bass),
-  sb4 (standard bass, four reed), sb5 (standard bass, five reed),
-  sb6 (standard bass, six reed), fb (free bass), sq (square).
+
+  - d (discant)
+  - sb (standard bass)
+  - sb4 (standard bass, four reed)
+  - sb5 (standard bass, five reed)
+  - sb6 (standard bass, six reed)
+  - fb (free bass)
+  - sq (square)
 
 - ACCORDION-ENTRY:
 
@@ -1668,8 +1687,6 @@ Accordion registers
 
 - DOT-X, DOT-Y (integer):
   Position of ACCREG-DOT in percent of the extent of ACCREG-EMPTY.
-
-> The module `(scm accreg)` is not required.
 
 
 Falls and doits
@@ -1761,8 +1778,11 @@ Lyrics
   Special lyric symbol.
 
 
-Chord name symbols
-------------------
+Chord names
+-----------
+
+[Ekmelily](https://github.com/tr-igem/ekmelily) ("cosmufl.ily")
+draws SMuFL accidentals in chord names.
 
 ```scheme
 (chord (#t
@@ -1806,6 +1826,8 @@ Analytics
 Function theory
 ---------------
 
+See [LSR/Item?id=967](https://lsr.di.unimi.it/LSR/Item?id=967) for `\ekmFunc`.
+
 ```scheme
 (func (#t #t
   (TOKEN SYMBOL)
@@ -1819,11 +1841,12 @@ Function theory
 - SYMBOL (EXTEXT):
   Function theory symbol.
 
-See [LSR/Item?id=967](https://lsr.di.unimi.it/LSR/Item?id=967) for `\ekmFunc`.
 
+Arrows
+------
 
-Arrows and arrow heads
-----------------------
+An arrow or arrow head for a specific orientation is either a given symbol,
+or it is achieved by flipping or rotating through 90° or 45°.
 
 ```scheme
 (arrow
@@ -1856,8 +1879,12 @@ Arrows and arrow heads
   For single AR: CP + 0 to 7  =>  AR-N AR-NE AR-E ... AR-NW
 
 
-Percussion beaters
-------------------
+Percussion
+----------
+
+A percussion beater for a specific orientation is either a given symbol,
+or it is achieved by flipping or rotating through 90° or 30°.
+
 
 ```scheme
 (beater
@@ -1929,8 +1956,8 @@ Electronic music symbols: Volume level, MIDI controller
   Level display symbol.
 
 
-Miscellaneous symbols
----------------------
+Miscellaneous
+-------------
 
 ```scheme
 (misc (#t
@@ -1951,9 +1978,9 @@ Miscellaneous symbols
 Numbers
 -------
 
-Numbers are either composed of digits from an index table,
-or precomposed symbols from a normal style table, and/or created with
-a markup procedure.
+A number is either composed of digits from an index table,
+or a precomposed symbol from a normal style table,
+and/or created with a markup procedure.
 
 ```scheme
 (number
@@ -2046,8 +2073,8 @@ a markup procedure.
 Parentheses
 -----------
 
-Parentheses are either symbols from a normal style table, and/or created
-with a markup procedure.
+A parenthesis is either a symbol from a normal style table,
+and/or created with a markup procedure.
 
 ```scheme
 (parens
@@ -2086,8 +2113,60 @@ with a markup procedure.
   STYLE `default` uses `\ekm-lily` to draw with LilyPond fonts.
 
 
-Orientation positions
----------------------
+Segment bar
+-----------
+
+A segment bar is a horizontal or vertical sequence of a start
+(LEFT or DOWN) symbol, a bar, and a stop (RIGHT or UP) symbol.
+The bar can be drawn in two forms:
+
+- A sequence of adjoined bar symbols.
+  They are stretched (scaled) as needed to fit the desired length
+  with a whole number of symbols.
+
+- A filled box with the thickness given by the extent of a symbol,
+  by an explicit extent, or by metadata (engravingDefaults).
+
+A segment bar is drawn with `\ekm-segment-bar`.
+Used by [compressed multi-measure rests](#multi-measure-rests) in table `mmrest`,
+and [note clusters](#note-clusters) in table `cluster`.
+
+```scheme
+(BAR BAR-START . BAR-STOP)
+```
+
+- BAR:
+
+  - BAR-SYMBOL
+  - BAR-DRAW
+
+- BAR-SYMBOL (EXTEXT):
+  Draws a sequence of BAR-SYMBOL.
+
+- BAR-DRAW:
+  Draws a filled box.
+
+  - (draw BAR-EXTENT-SYMBOL)
+  - (draw . BAR-EXTENT)
+  - (draw . BAR-METADATA)
+
+- HBAR-EXTENT-SYMBOL (EXTEXT):
+  Symbol whose extent is used for the bar.
+
+- HBAR-EXTENT (pair):
+  Extent of the bar.
+
+- HBAR-METADATA (symbol):
+  Metadata name of the bar thickness, e.g. `hBarThickness`.
+
+- BAR-START, BAR-STOP (EXTEXT):
+  Edge symbols of the bar.
+
+
+Orientation
+-----------
+
+Used by `\ekm-label` for the label position.
 
 ```scheme
 ekm-orient-pos '#(
@@ -2099,11 +2178,12 @@ ekm-orient-pos '#(
 - OFFSET-I (pair):
   Offset for the orientation index I = 0 to 7.
 
-Used by `\ekm-label` for the label position.
 
+Staff line positions
+--------------------
 
-Standard staff line positions
------------------------------
+New entries are added as necessary by `ekm-linepos`.
+Used by multi-measure rests.
 
 ```scheme
 ekm-linepos-tab (
@@ -2117,6 +2197,3 @@ ekm-linepos-tab (
 
 - POSITION (integer):
   Standard line position in the range LINES - 1 to - (LINES - 1).
-
-New entries are added as necessary by `ekm-linepos`.
-Used by multi-measure rests.

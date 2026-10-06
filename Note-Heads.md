@@ -414,30 +414,6 @@ The style can be set with
 
  
 
-> For intervals larger than a third (except for `'square`)
-> the drawn cluster is a stack of one bottom segment, M middle segments,
-> and one top segment.
-> Mid and Top are the staff positions of the middle and top segments
-> relative to the bottom segment.
->
-> | Interval | M | Mid     | Top |
-> |-|-|-|-|
-> | 4th      | 0 | -       | 3 |
-> | 5th      | 1 | 2       | 4 |
-> | 6th      | 2 | 2 3     | 5 |
-> | 7th      | 3 | 2 3 4   | 6 |
-> | octave   | 4 | 2 3 4 5 | 7 |
-> | ...      |   |         |   |
->
-> The segment glyphs in [Ekmelos](https://github.com/tr-igem/ekmelos)
-> are designed for these values.
->
-> However, in the implementation notes of [SMuFL](http://www.smufl.org/) "Note clusters",
-> the octave cluster is said to have 3 middle segments,
-> while the 6th cluster has 2 middle segments.
-> The “appropriate number of middle segments” varies apparently
-> depending on the font.
-
 
 Note Markup
 -----------
