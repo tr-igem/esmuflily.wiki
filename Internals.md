@@ -2150,13 +2150,13 @@ and [note clusters](#note-clusters) in table `cluster`.
   - (draw . BAR-EXTENT)
   - (draw . BAR-METADATA)
 
-- HBAR-EXTENT-SYMBOL (EXTEXT):
+- BAR-EXTENT-SYMBOL (EXTEXT):
   Symbol whose extent is used for the bar.
 
-- HBAR-EXTENT (pair):
+- BAR-EXTENT (pair):
   Extent of the bar.
 
-- HBAR-METADATA (symbol):
+- BAR-METADATA (symbol):
   Metadata name of the bar thickness, e.g. `hBarThickness`.
 
 - BAR-START, BAR-STOP (EXTEXT):

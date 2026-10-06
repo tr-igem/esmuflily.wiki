@@ -484,3 +484,21 @@ Used properties:
 - `height-limit` (0.7)
 - `thickness` (1)
 - `offset` (2)
+
+ 
+
+
+## \\ekm-segment-bar
+
+```lilypond
+\ekm-segment-bar SYMBOLS LENGTH AXIS
+```
+Draw a segment bar of LENGTH (a number) according to AXIS from left
+to right or bottom-up.
+
+SYMBOLS (a list) defines its segments.
+See [Segment bar](Internals#segment-bar) for details.
+
+Used properties:
+- `font-size` (0)
+- `padding` (-0.08)
