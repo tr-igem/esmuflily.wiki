@@ -491,12 +491,12 @@ Used properties:
 ## \\ekm-segment-bar
 
 ```lilypond
-\ekm-segment-bar SYMBOLS LENGTH AXIS
+\ekm-segment-bar SEGMENTS LENGTH AXIS
 ```
 Draw a segment bar of LENGTH (a number) according to AXIS from left
 to right or bottom-up.
 
-SYMBOLS (a list) defines its segments.
+SEGMENTS (a list) defines its segments.
 See [Segment bar](Internals#segment-bar) for details.
 
 Used properties:
