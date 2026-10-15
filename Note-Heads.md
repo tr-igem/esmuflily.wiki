@@ -297,6 +297,8 @@ and the reversed shapes for stem up of `\funkHeads`.
 |  | noteShapeTriangleRoundWhite |
 |  | noteShapeTriangleRoundBlack |
 
+ 
+
 
 Note Name Note Heads
 --------------------
@@ -347,17 +349,29 @@ Require `notehead` [switch](SMuFL-Switches) on.
 |  | noteTiHalf |
 |  | noteTiBlack |
 
+ 
 
 
 Note Clusters
 -------------
 
 ```lilypond
-\ekmMakeClusters MUSIC
+\ekmCluster MUSIC
 ```
-Draw clusters instead of chords in MUSIC, consisting of a bottom
-and a top note head, and ignoring inner notes of the chords
-("Cowell clusters").
+Draw note clusters ("Cowell clusters") instead of chords in MUSIC,
+consisting of a bottom and a top note head.
+Inner notes of the chords are ignored.
+
+```lilypond
+\ekmCrossCluster MUSIC
+```
+Draw cross-staff note clusters for each note in MUSIC up to the next
+note above at the same moment.
+For this command, the `Ekm_span_cluster_engraver` must be included
+in the context.
+
+> A chord with two notes in MUSIC is drawn as with `\ekmCluster`
+> but the stem direction is not always correct.
 
 The style can be set with
 ```lilypond
