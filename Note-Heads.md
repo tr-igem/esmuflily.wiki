@@ -428,6 +428,37 @@ The style can be set with
 
  
 
+### Examples
+
+```lilypond
+\new PianoStaff
+\with {
+  \consists #Ekm_span_cluster_engraver
+  \ekmSmuflOn #'notehead
+}
+<<
+  \new Staff {
+    \ekmCluster <c'' g''>4
+    g'2
+    e''8.
+    d''16
+  }
+  \new Staff {
+    \clef bass
+    r4
+    \ekmCrossCluster {
+      c2
+      \override NoteHead.style = #'harmonic
+      e'8.
+      d16
+    }
+  }
+>>
+```
+![Note clusters examples](images/note-clusters-examples.svg)
+
+ 
+
 
 Note Markup
 -----------
@@ -530,7 +561,8 @@ or if DEFINITION has the prefix `*`, the long stem beamed notes and
 
 `(3 ` draws the two glyphs with a space in between.
 
-Examples:
+#### Examples
+
 - ```lilypond
   \ekm-rhythm "*8[ 16+ 32+ 32]"
   ```
