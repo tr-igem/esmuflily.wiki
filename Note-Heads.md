@@ -370,8 +370,7 @@ note above at the same moment.
 For this command, the `Ekm_span_cluster_engraver` must be included
 in the context.
 
-> A chord with two notes in MUSIC is drawn as with `\ekmCluster`
-> but the stem direction is not always correct.
+> A chord with two notes in MUSIC is drawn like `\ekmCluster`.
 
 The style can be set with
 ```lilypond
@@ -449,8 +448,8 @@ The style can be set with
     \ekmCrossCluster {
       c2
       \override NoteHead.style = #'harmonic
-      e'8.
-      d16
+      e8.
+      d'16
     }
   }
 >>
