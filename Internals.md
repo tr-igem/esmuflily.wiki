@@ -534,16 +534,17 @@ A Henry Cowell's cluster is drawn with the music function
 
 - SYMBOL:
 
-  - (CLUSTER-1 CLUSTER-2 CLUSTER-3 CLUSTER-SEGMENTS STEM-POS)
-
-- CLUSTER-1, CLUSTER-2, CLUSTER-3 (CP or #f):
-  Note head symbols for unison, second, and third.
+  - (CLUSTER-SEGMENTS STEM-POS CLUSTER-1 ...)
 
 - CLUSTER-SEGMENTS (list):
   [Segments](#segment-bar) for intervals larger than a third.
 
 - STEM-POS (number):
   Added to the `stem-begin-position` property of stem down.
+
+- CLUSTER-1, ... (CP or #f):
+  Note head symbol for unison and precomposed cluster symbols for the
+  next higher intervals (usually second and third).
 
 
 Precomposed notes
