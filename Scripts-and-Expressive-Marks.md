@@ -6,7 +6,10 @@ like articulations, ornamentations, performance indications,
 fermatas, repeat signs, etc.
 
 
-## \\ekmScript
+Script Music Functions
+----------------------
+
+### \\ekmScript
 
 ```lilypond
 \ekmScript SCRIPT-NAME #'(EXTEXT-UP . EXTEXT-DOWN)
@@ -24,7 +27,7 @@ SCRIPT-NAME is the symbol of an existing script like
 It determines the vertical positioning of the script.
 
 
-## \\ekmScriptSmall
+### \\ekmScriptSmall
 
 ```lilypond
 \ekmScriptSmall SCRIPT-NAME #'(EXTEXT-UP . EXTEXT-DOWN)
@@ -35,7 +38,7 @@ It determines the vertical positioning of the script.
 Create a script with a 3 steps smaller font size. \
 Produces LilyPond output if `script` [switch](SMuFL-Switches) is off.
 
-----
+ 
 
 | Articulations | |
 |-|-|
@@ -147,7 +150,7 @@ Produces LilyPond output if `script` [switch](SMuFL-Switches) is off.
  
 
 
-## Examples
+### Examples
 
 ```lilypond
 marcatoTenuto =
@@ -175,3 +178,51 @@ stringsChangeBowDirection =
 }
 ```
 ![Scripts examples](images/scripts-example.svg)
+
+ 
+
+
+Expressive Mark Markup
+----------------------
+
+### \\ekm-fermata
+
+```lilypond
+\ekm-fermata STYLE
+```
+Draw a fermata as markup.
+
+Used property:
+- `direction`
+
+| STYLE | |
+|-|-|
+| `'default` | fermataAbove |
+|  | fermataBelow |
+| `'short` | fermataShortAbove |
+|  | fermataShortBelow |
+| `'long` | fermataLongAbove |
+|  | fermataLongBelow |
+| `'veryshort` | fermataVeryShortAbove |
+|  | fermataVeryShortBelow |
+| `'verylong` | fermataVeryLongAbove |
+|  | fermataVeryLongBelow |
+| `'henzeshort` | fermataShortHenzeAbove |
+|  | fermataShortHenzeBelow |
+| `'henzelong` | fermataLongHenzeAbove |
+|  | fermataLongHenzeBelow |
+
+
+### \\ekm-eyeglasses
+
+```lilypond
+\ekm-eyeglasses DIRECTION
+```
+Draw eyeglasses as markup.
+
+| DIRECTION | |
+|-|-|
+| any value | miscEyeglasses |
+
+DIRECTION can be used by fonts that provide differently oriented eyeglasses,
+e.g. [Ekmelos](https://github.com/tr-igem/ekmelos).

@@ -48,6 +48,5 @@
   - [Percussion Symbols](Percussion-Symbols)
   - [Electronic Music Symbols](Electronic-Music-Symbols)
   - [Arrows and Arrow Heads](Arrows-and-Arrow-Heads)
-  - [Other Symbols](Other-Symbols)
 - [Internals](Internals)
   - [Internals of Metadata](Internals-of-Metadata)
