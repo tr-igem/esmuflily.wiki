@@ -40,11 +40,11 @@ Some strings are defined as names of symbols:
 
 | | |
 |-|-|
-| `"buzzroll"` | buzzRoll |
-| `"penderecki"` | pendereckiTremolo |
-| `"stockhausen"` | stockhausenTremolo |
-| `"unmeasured"` | unmeasuredTremolo |
-| `"unmeasuredS"` | unmeasuredTremoloSimple |
+| `buzzroll` | buzzRoll |
+| `penderecki` | pendereckiTremolo |
+| `stockhausen` | stockhausenTremolo |
+| `unmeasured` | unmeasuredTremolo |
+| `unmeasuredS` | unmeasuredTremoloSimple |
 
 ![Tremolo mark symbols: buzzroll penderecki stockhausen unmeasured unmeasuredS](images/tremolo-mark-symbols.svg)
 

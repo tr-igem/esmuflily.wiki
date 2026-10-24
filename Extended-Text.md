@@ -3,6 +3,7 @@ Some commands accept an EXTEXT value, or a pair or list of EXTEXT values.
 EXTEXT can be:
 
 - A single code point (integer).
+
   Calls [\\ekm-char](Basic-Markup-Commands#ekm-char).
 
   ```lilypond
@@ -27,6 +28,7 @@ EXTEXT can be:
   ```
 
 - A list of one or more code points.
+
   Calls [\\ekm-chars](Basic-Markup-Commands#ekm-chars).
 
   ```lilypond
@@ -44,4 +46,6 @@ EXTEXT can be:
   > and [\\ekmStem](Stem-Decorations#ekmstem)
   > interpret some strings as names of symbols.
 
-- `#f` which draws the empty-stencil.
+- `#f`
+
+  Draws the empty-stencil.

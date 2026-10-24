@@ -24,7 +24,7 @@ Positive values mean faster (narrower) segments.
 Negative values mean slower (wider) segments.
 A pair `'(A . B)` draws all segments from A through B,
 evenly distributed over the spanner.
-The available range of numbers depends on the style.
+The available range of numbers depends on the style and the [selected font](Fonts).
 
 ATTACHMENT is an [EXTEXT](Extended-Text)
 or a pair `'(EXTEXT-LEFT . EXTEXT-RIGHT)` for the edge symbols.

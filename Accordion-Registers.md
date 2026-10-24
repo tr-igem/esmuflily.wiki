@@ -7,8 +7,8 @@ Draw an accordion register symbol as markup.
 Most of the symbols use precomposed glyphs.
 The others are composed using accdnCombRH3RanksEmpty etc.
 
-NAME has a prefix for the register style separated by a space.
-`"d"` (discant) is the default and can be omitted.
+NAME (a string) has an optional prefix for the register style
+separated by a space. Default is `d` (discant).
 
 > The module `(scm accreg)` is not required.
 

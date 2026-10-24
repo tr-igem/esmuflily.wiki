@@ -496,9 +496,22 @@ Used properties:
 Draw a segment bar of LENGTH (a number) according to AXIS from left
 to right or bottom-up.
 
-SEGMENTS (a list) defines its segments.
+SEGMENTS is a list `(BAR SYMBOL-START . SYMBOL-STOP)` that defines the segments.
 See [Segment bar](Internals#segment-bar) for details.
 
 Used properties:
 - `font-size` (0)
 - `padding` (-0.08)
+
+ 
+
+
+## \\ekm-hspace
+
+```lilypond
+\ekm-hspace WIDTH
+```
+Draw a horizontal space of WIDTH scaled by font size.
+
+Used property:
+- `font-size` (0)

@@ -367,8 +367,10 @@ Inner notes of the chords are ignored.
 ```
 Draw cross-staff note clusters for each note in MUSIC up to the next
 note above at the same moment.
-For this command, the `Ekm_span_cluster_engraver` must be included
-in the context.
+
+> [!IMPORTANT]
+> The `Ekm_span_cluster_engraver` must be included in the context
+> for this command.
 
 > A chord with two notes in MUSIC is drawn like `\ekmCluster`.
 

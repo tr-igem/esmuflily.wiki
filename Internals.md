@@ -508,8 +508,10 @@ stem-attach-down = (dx . dy)
 Note clusters
 -------------
 
-A Henry Cowell's cluster is drawn with the music function
-`\ekmMakeClusters` instead of a chord.
+A note cluster (Cowell cluster) consists of a bottom and a top note head,
+and a connecting bar.
+It is either a precomposed symbol or drawn of [segment symbols](#segment-bar)
+with `\ekm-segment-bar`.
 
 ```scheme
 (cluster
@@ -522,7 +524,7 @@ A Henry Cowell's cluster is drawn with the music function
 ```
 
 - STYLE (symbol):
-  default, harmonic, diamond, square
+  default, harmonic, square
 
 - CLUSTER-ENTRY:
 
@@ -534,17 +536,21 @@ A Henry Cowell's cluster is drawn with the music function
 
 - SYMBOL:
 
-  - (CLUSTER-SEGMENTS STEM-POS CLUSTER-1 ...)
+  - (CLUSTER-SEGMENTS STEM-POS NH)
+  - (CLUSTER-SEGMENTS STEM-POS NH CLUSTER-2 ...)
 
 - CLUSTER-SEGMENTS (list):
-  [Segments](#segment-bar) for intervals larger than a third.
+  [Segments](#segment-bar) for intervals without a precomposed symbol,
+  usually larger than a third.
 
 - STEM-POS (number):
   Added to the `stem-begin-position` property of stem down.
 
-- CLUSTER-1, ... (CP or #f):
-  Note head symbol for unison and precomposed cluster symbols for the
-  next higher intervals (usually second and third).
+- NH (CP):
+  Note head symbol for unison.
+
+- CLUSTER-2, ... (CP or #f):
+  Precomposed cluster symbols for second and larger intervals.
 
 
 Precomposed notes
@@ -1830,10 +1836,13 @@ Function theory
 See [LSR/Item?id=967](https://lsr.di.unimi.it/LSR/Item?id=967) for `\ekmFunc`.
 
 ```scheme
-(func (#t #t
-  (TOKEN SYMBOL)
-  ...
-))
+(func
+  (#t #t
+    (TOKEN SYMBOL)
+    ...
+  )
+  (pivot . PIVOT-SEGMENTS)
+)
 ```
 
 - TOKEN (string):
@@ -1841,6 +1850,9 @@ See [LSR/Item?id=967](https://lsr.di.unimi.it/LSR/Item?id=967) for `\ekmFunc`.
 
 - SYMBOL (EXTEXT):
   Function theory symbol.
+
+- PIVOT-SEGMENTS (list):
+  [Segments](#segment-bar) of a pivot chord symbol.
 
 
 Arrows
@@ -2129,11 +2141,12 @@ The bar can be drawn in two forms:
   by an explicit extent, or by metadata (engravingDefaults).
 
 A segment bar is drawn with `\ekm-segment-bar`.
-Used by [compressed multi-measure rests](#multi-measure-rests) in table `mmrest`,
-and [note clusters](#note-clusters) in table `cluster`.
+Used by [note clusters](#note-clusters) in table `cluster`,
+[compressed multi-measure rests](#multi-measure-rests) in table `mmrest`,
+and [pivot chord symbols](#function-theory) in table `func`.
 
 ```scheme
-(BAR BAR-START . BAR-STOP)
+(BAR SYMBOL-START . SYMBOL-STOP)
 ```
 
 - BAR:
@@ -2160,7 +2173,7 @@ and [note clusters](#note-clusters) in table `cluster`.
 - BAR-METADATA (symbol):
   Metadata name of the bar thickness, e.g. `hBarThickness`.
 
-- BAR-START, BAR-STOP (EXTEXT):
+- SYMBOL-START, SYMBOL-STOP (EXTEXT):
   Edge symbols of the bar.
 
 

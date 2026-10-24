@@ -26,7 +26,7 @@ Esmuflily maintains the musical symbols in hierarchical categories:
   duration log,
   direction,
   name (identifier),
-  token (for definition strings),
+  token (for [definition strings](Definition-String)),
   maximum size,
   and others.
 
