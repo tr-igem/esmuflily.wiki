@@ -501,7 +501,7 @@ See [Segment bar](Internals#segment-bar) for details.
 
 Used properties:
 - `font-size` (0)
-- `padding` (-0.08)
+- `bar-padding` (-0.08)
 
  
 
