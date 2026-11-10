@@ -429,7 +429,7 @@ The style can be set with
 
  
 
-### Examples
+### Example
 
 ```lilypond
 \new PianoStaff
@@ -456,7 +456,7 @@ The style can be set with
   }
 >>
 ```
-![Note clusters examples](images/note-clusters-examples.svg)
+![Note clusters example](images/note-clusters-examples.svg)
 
  
 

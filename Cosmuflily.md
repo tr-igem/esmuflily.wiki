@@ -65,3 +65,28 @@ and calls `\ekmStyle`, `\language`, and `\ekmSmuflOn` (in the Score context).
 - Set tuning 72, Sims style, language `svenska`,
   and all switches except for colon and segno bar lines. \
   `ekmUse = #'(72 sims svenska - colon segno)`
+
+
+Example
+-------
+
+Adaption of a sample from [LilySMuFL](https://github.com/backseatviolist/lilysmufl)
+by Nathan Ho, Joram Berger
+where `\niente` is replaced with `\n`.
+
+```lilypond
+\include "cosmufl.ily"
+
+\relative c' {
+  \clef alto
+  \time 3/4
+  c4-.(\f\< d4-. es4-.) |
+  \time 4/4
+  fis8.---\trill\sfz\> e!16\downbow d16->\n r16 r8 c2-\prall |
+  \time 2/2
+  \clef treble
+  r2-\fermata c8( eeh8)-^ \tuplet 3/2 { eeh8( gisih8 b')-! } |
+  c,,4. c8 c4.. c16 |
+}
+```
+![Cosmuflily example](images/cosmuflily-example-1.svg)

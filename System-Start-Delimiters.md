@@ -19,3 +19,29 @@ Used property:
 | `'brace` | brace |
 | `'bracket` | bracketTop |
 |  | bracketBottom |
+
+
+## Example
+
+```lilypond
+\new GrandStaff
+<<
+  \new StaffGroup
+  <<
+    \new Staff { c''1 }
+    \new Staff { c''1 }
+  >>
+  \new Staff { c''1 }
+  \new Staff { c''1 }
+>>
+
+\layout {
+  \context {
+    \Score
+    \ekmSmuflOn #'systemstart
+    \omit Clef
+    \omit TimeSignature
+  }
+}
+```
+![System start delimiters example](images/system-start-delimiters-example.svg)

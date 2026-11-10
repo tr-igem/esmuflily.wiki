@@ -175,9 +175,9 @@ for function theory digits.
  
 
 
-## Examples
+## Example 1
 
-Use `\ekm-func` and `\ekm-func-column` in text scripts to attach
+Uses `\ekm-func` and `\ekm-func-column` in text scripts to attach
 function theory symbols to chords and spacer rest.
 It sets `\textLengthOn` and `TextScript.staff-padding` for a consistent
 vertical alignment.
@@ -203,4 +203,130 @@ vertical alignment.
   <e a c'>2 _ \markup \ekm-func "[i^4^6]"
 }
 ```
-![Function theory symbols example](images/function-theory-symbols-example-1.svg)
+![Function theory symbols example 1](images/function-theory-symbols-example-1.svg)
+
+ 
+
+
+## Example 2
+
+Uses `\ekmFuncList` in a Lyrics context to synchronise function theory
+symbols to music. The context is aligned to a NullVoice context.
+It requires the `Text_spanner_engraver` to draw a pivot chord symbol
+spanned over several notes.
+
+```lilypond
+\score {
+<<
+  \new ChordNames \chordmode {
+    c2 f g
+    e:m a:m
+    d g1
+  }
+
+  \new Staff
+    \new Voice \fixed c' {
+      <c e g>2 <c f a> <b, d g>
+      <b, e g> <c e a>
+      <d fis a> <d g b>1
+    }
+
+  \new Staff
+  <<
+    \new Voice \fixed c {
+      \clef bass
+      c2 f g
+      e a
+      d g,1
+    }
+    \new NullVoice = "funcaligner" \fixed c {
+      c2 f g4
+      g
+      e2 a
+      d g1
+    }
+    \new Lyrics \lyricsto "funcaligner" {
+      \ekmFuncList #'(
+        "C:|+"
+        "I|" "IV|" "V__|"
+        "|G:~"
+        "iii|vi" "vi|ii."
+        "|V" "|I"
+      )
+    }
+  >>
+>>
+}
+
+\layout {
+  \context {
+    \Lyrics
+    \consists "Text_spanner_engraver"
+  }
+}
+```
+![Function theory symbols example 2](images/function-theory-symbols-example-2.svg)
+
+ 
+
+
+## Example 3
+
+J.S.Bach, BWV 851
+
+Uses `\ekmFuncList` in a Lyrics context like [Example 2](#example-2).
+
+```lilypond
+\score {
+  \new GrandStaff
+  <<
+    \new Staff
+    <<
+      \new Voice \relative c' {
+        \key d \minor
+        \time 3/4
+        \voiceOne
+        f8 d'~ d16[ c bes a] c[ bes a g]
+        a4
+      }
+      \new Voice \relative c' {
+        \voiceTwo
+        d4 r r
+        r8 f
+      }
+    >>
+
+    \new Staff
+    <<
+      \new Voice \relative c {
+        \clef bass
+        \key d \minor
+        \time 3/4
+        r8 d e[ f g e]
+        f16 d cis d
+      }
+      \new NullVoice = "funcaligner" {
+        d8 r e f g r
+        f r
+      }
+      \new Lyrics \lyricsto "funcaligner" {
+        \ekmFuncList #'(
+          "d:i"
+          "bVII^5^6|F:V^5^6~"
+          "bIII|I"
+          "bVII^5^6|V^5^6"
+          "i|vi."
+        )
+      }
+    >>
+  >>
+}
+
+\layout {
+  \context {
+    \Lyrics
+    \consists "Text_spanner_engraver"
+  }
+}
+```
+![Function theory symbols example 3](images/function-theory-symbols-example-3.svg)
