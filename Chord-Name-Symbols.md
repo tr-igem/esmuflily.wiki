@@ -11,6 +11,8 @@ Draw SMuFL chord name symbols.
 | `aug` | csymAugmented |
 | `-` | csymMinor |
 
+ 
+
 
 ## Examples
 

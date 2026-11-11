@@ -27,6 +27,8 @@ Used properties:
 | `x` | fretboardX |
 | `o` | fretboardO |
 
+ 
+
 
 ## Examples
 
@@ -46,6 +48,8 @@ Used properties:
                       (finger-style . fingering)))
         \ekm-fret-diagram-terse #"1-1-(;3-3;3-4;2-2;1-1;1-1-);"
       }
+
+  dis1 ^ \markup \ekm-fret-diagram-terse #"o;3-2-(;3-2-);"
 }
 ```
 ![Fret diagrams examples](images/fret-diagrams-examples.svg)
