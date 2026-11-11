@@ -123,6 +123,8 @@ or `trill` [switch](SMuFL-Switches) turned on.
 | `-7` | beamAccelRit1 |
 | right | beamAccelRitFinal |
 
+ 
+
 
 ## Examples
 

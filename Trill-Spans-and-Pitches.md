@@ -44,6 +44,8 @@ For variable accidentals on AUXILIARY-NOTE see [Cosmuflily](Cosmuflily).
 
 ![Trill spans and pitches parens: default bracket](images/trill-spans-and-pitches-parens.svg)
 
+ 
+
 
 ## Example
 

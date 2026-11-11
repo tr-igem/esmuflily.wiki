@@ -40,7 +40,8 @@ ekm-tuplet-number::calc-fraction-text
 The last three functions draw `'metronome` style notes
 for the specified durations.
 
-----
+ 
+
 
 ```lilypond
 (ekm-tuplet-number NUM DENOM)
@@ -55,6 +56,9 @@ i.e. they are equivalent to:
 (ekm-tuplet-number NUM 0)
 (ekm-tuplet-number NUM DENOM)
 ```
+
+ 
+
 
 ## Examples
 

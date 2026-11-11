@@ -52,6 +52,8 @@ If DEFINITION has the prefix `*` the italic style of some symbols
 See [\\ekm-number](Basic-Markup-Commands#ekm-number)
 for fingering digits.
 
+ 
+
 
 ## \\ekmPlayWith
 
@@ -65,6 +67,8 @@ HAND is `RIGHT` or `LEFT`.
 
 DIR is `START` (`LEFT`) for the start symbol placed to the left,
 or `STOP` (`RIGHT`) for the end symbol placed to the right.
+
+ 
 
 
 ## Examples
