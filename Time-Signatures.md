@@ -4,10 +4,13 @@
 Draw SMuFL time signatures.
 
 > It supports fractional and complex time signatures,
-> and the Scheme syntax as introduced in LilyPond 2.26.
-> Esmuflily's own previous syntax is still available for older LilyPond.
+> and the Scheme syntax as introduced in LilyPond 2.26,
+> and multiple C time signatures introduced in LilyPond 2.27.
 >
+> Esmuflily's own previous syntax is still available for older LilyPond.
 > See `\ekmCompoundMeter` further below.
+
+ 
 
 
 ## \\ekm-compound-meter
@@ -54,6 +57,19 @@ See [\\ekm-number](Basic-Markup-Commands#ekm-number)
 for time signature digits and precomposed fractions,
 and for the properties `bar-thickness` and `xy-padding`.
 
+ 
+
+
+## \\ekmSenzaMisuraTimeSignature
+
+```lilypond
+\ekmSenzaMisuraTimeSignature STYLE
+```
+Set a SMuFL time signature for `\senzaMisura`.
+See [\\ekmCadenzaOn](#cadenza-signatures) for STYLE (usually `"X"`).
+
+ 
+
 
 ## \\ekmCompoundMeter
 
@@ -84,6 +100,8 @@ can be achieved for LilyPond 2.26 with
 \set Timing.beatBase = #1/8
 \set Timing.beatStructure = 4,3
 ```
+
+ 
 
 
 ## Examples
@@ -127,6 +145,8 @@ can be achieved for LilyPond 2.26 with
 ```
 ![Time signatures example 2](images/time-signatures-example-2.svg)
 
+ 
+
 
 Cadenza Signatures
 ------------------
@@ -134,7 +154,7 @@ Cadenza Signatures
 ```lilypond
 \ekmCadenzaOn STYLE
 ```
-Start a cadenza like `\cadenzaOn` and set a SMuFL signature.
+Start a cadenza like `\cadenzaOn` and set a SMuFL time signature.
 
 | STYLE | |
 |-|-|

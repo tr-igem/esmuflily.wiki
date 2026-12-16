@@ -64,6 +64,9 @@ They are intended for use in a Lyrics context.
 > [!IMPORTANT]
 > The `Text_spanner_engraver` must be included to draw lines or pivot spans.
 
+ 
+
+
 ### \\ekmFunc
 
 ```lilypond
@@ -82,8 +85,8 @@ DEFINITION can have an additional suffix:
 - `~` starts a pivot span. Requires a column of two symbols.
 - `.` stops a line or pivot span at the symbol.
 - `!` draws a pivot. Requires a column of two symbols.
-- `+` inserts the symbol between notes with `\set stanza`.
-- `*` dito but with the font size of `\ekm-func`.
+- `+` inserts the symbol between notes with [\\ekmFuncInsert](#ekmFuncInsert).
+- `*` dito but with the font size of [\\ekm-func](#ekm-func).
 
 The font size relative to [\\ekm-func](#ekm-func) (except for suffix `*`)
 can be set with:
@@ -104,6 +107,16 @@ Set a sequence of function theory symbols as music expressions.
 
 DEFINITION-LIST is a list of [DEFINITIONs](Definition-String)
 as with [\\ekmFunc](#ekmFunc).
+
+ 
+
+
+### \\ekmFuncInsert
+
+```lilypond
+\ekmFuncInsert ARG
+```
+Insert markup ARG between notes like a stanza number.
 
  
 

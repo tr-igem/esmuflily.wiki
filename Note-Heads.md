@@ -480,6 +480,8 @@ only the sign of DIRECTION is respected, and `flag-style` is ignored.
 Used properties:
 See `\ekm-note-by-number`.
 
+ 
+
 
 ### \\ekm-note-by-number
 
@@ -509,6 +511,8 @@ Precomposed notes:
 |  | metNote1024thDown |
 
 ![Note precomposed: note metronome](images/note-precomposed.svg)
+
+ 
 
 
 ### \\ekm-rhythm
@@ -557,10 +561,17 @@ or if DEFINITION has the prefix `*`, the long stem beamed notes and
 | `)` | textTupletBracketEndShortStem |
 | `~` | textTie |
 | `=` | timeSigEquals |
+| `|` | barlineSingle |
+| `||` | barlineDouble |
+| `|.` | barlineFinal |
+| `;` | barlineDotted |
+| `!` | barlineDashed |
+| `'` | barlineTick |
+| `,` | barlineShort |
 
-`= ` draws the equal sign with space around.
+`(3` is drawn with a space in between.
 
-`(3 ` draws the two glyphs with a space in between.
+`=` and all bar lines are drawn with a horizontal padding.
 
 #### Examples
 

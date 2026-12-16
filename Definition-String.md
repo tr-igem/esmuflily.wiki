@@ -9,6 +9,7 @@ See also [\\ekm-def](Basic-Markup-Commands#ekm-def).
 Some tokens are always applicable:
 
 - Number tokens:
+
   A sequence of digits and `/` (for integer or rational number)
   is drawn with [\\ekm-number](Basic-Markup-Commands#ekm-number)
   in a style according to the respective command
@@ -17,13 +18,14 @@ Some tokens are always applicable:
   or to the property `number-style`.
 
 - Space tokens:
+
   Their default symbols emulate some Unicode whitespace.
 
-  | Token     | Default symbol  | Unicode |
-  |-----------|-----------------|---------|
-  | \<space\> | `\hspace #1`    | SPACE
-  | `_`       | `\hspace #0.17` | HAIR SPACE
-  | `__`      | `\hspace #0.78` | THIN SPACE
-  | `___`     | `\hspace #2`    | EN SPACE
-  | `____`    | `\hspace #4`    | EM SPACE
-  | `'`       | `#f` (nothing)  | ZERO WIDTH NO-BREAK SPACE
+  | Token     | Default symbol      | Unicode |
+  |-----------|---------------------|---------|
+  | \<space\> | `\ekm-hspace #1`    | SPACE
+  | `_`       | `\ekm-hspace #0.17` | HAIR SPACE
+  | `__`      | `\ekm-hspace #0.78` | THIN SPACE
+  | `___`     | `\ekm-hspace #2`    | EN SPACE
+  | `____`    | `\ekm-hspace #4`    | EM SPACE
+  | `'`       | `#f` (nothing)      | ZERO WIDTH NO-BREAK SPACE

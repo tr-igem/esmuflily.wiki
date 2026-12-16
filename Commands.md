@@ -16,4 +16,4 @@ Some commands and properties accept a special value:
 - [DEFINITION](Definition-String): A string of tokens.
 - [ORIENTATION](Orientation): Sum of axis and direction.
 
-All commands have the prefix `ekm` or `ekm-`.
+All commands have the prefix `ekm`.

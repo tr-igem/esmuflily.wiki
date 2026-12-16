@@ -506,6 +506,21 @@ Used properties:
  
 
 
+## \\ekm-bar-line
+
+```lilypond
+\ekm-bar-line EXTEXT
+```
+Draw [EXTEXT](Extended-Text) with a vertical offset and a horizontal padding.
+Intended for bar lines in [\\ekm-rhythm](Note-Heads#ekm-rhythm).
+
+Used properties:
+- `offset` (-0.5)
+- `x-padding` (0.75)
+
+ 
+
+
 ## \\ekm-hspace
 
 ```lilypond
