@@ -561,9 +561,9 @@ or if DEFINITION has the prefix `*`, the long stem beamed notes and
 | `)` | textTupletBracketEndShortStem |
 | `~` | textTie |
 | `=` | timeSigEquals |
-| `|` | barlineSingle |
-| `||` | barlineDouble |
-| `|.` | barlineFinal |
+| `\|` | barlineSingle |
+| `\|\|` | barlineDouble |
+| `\|.` | barlineFinal |
 | `;` | barlineDotted |
 | `!` | barlineDashed |
 | `'` | barlineTick |
