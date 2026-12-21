@@ -360,8 +360,8 @@ Types
 | toeheel     | I    | N    | [Toe-heel substitutes](#toe-heel-substitutes)
 | clef        | I    | M    | [Clefs](#clefs) (normal, change)
 | time        | I    | N    | [Time signatures](#time-signatures)
-| colon       | I    | N    | [Colon bar lines](#bar-lines)
-| segno       | I    | N    | [Segno bar lines](#bar-lines)
+| colon       | I    | N    | [Colon bar lines](#colon-bar-lines)
+| segno       | I    | N    | [Segno bar lines](#segno-bar-lines)
 | barline     | I    | N    | [Staff dividers](#staff-dividers)
 | separator   | L    | N    | [System separators](#system-separators)
 | dynamic     | T    | N    | [Dynamics](#dynamics)
@@ -1028,34 +1028,55 @@ Return LIST with sub-fractions replaced by simple fractions required
 for Timing properties.
 
 
-Bar lines
----------
-
-Symbols for colon and segno bar lines.
+Colon bar lines
+---------------
 
 ```scheme
 (colon (#t
-  BAR-ENTRY
+  COLON-BAR-ENTRY
   ...
 ))
 ```
+
+- COLON-BAR-ENTRY:
+
+  - (NAME DOT . COLON)
+  - (BAR-NAME EOL-NAME BOL-NAME SPAN-NAME)
+
+- NAME (char):
+  Name of a bar symbol. Must be an ASCII character, usually `#\:`.
+
+- DOT (EXTEXT):
+  Single dot symbol.
+
+- COLON (EXTEXT):
+  Precomposed double-dot symbol used for bars without staff or staff lines.
+  `#f` draws 2 DOT symbols.
+
+- BAR-NAME, EOL-NAME, BOL-NAME, SPAN-NAME (string):
+  Name of bar line normal, eol, bol, and span bar.
+  `#t` draws BAR-NAME. `#f` draws nothing.
+
+
+Segno bar lines
+---------------
 
 ```scheme
 (segno (#t
-  BAR-ENTRY
+  SEGNO-BAR-ENTRY
   ...
 ))
 ```
 
-- BAR-ENTRY:
+- SEGNO-BAR-ENTRY:
 
   - (NAME BAR SHOW SCALE)
   - (BAR-NAME EOL-NAME BOL-NAME SPAN-NAME)
 
-- NAME (char)
+- NAME (char):
   Name of a bar symbol. Must be an ASCII character.
 
-- BAR (EXTEXT)
+- BAR (EXTEXT):
   Bar symbol.
 
 - SHOW (boolean):
